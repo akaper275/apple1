@@ -82,7 +82,7 @@ remains open, alongside the [physical integration record](../docs/STATUS.md#phys
 The [next-agent handoff](../cf-card/HARDWARE-HANDOFF.md) gives the exact remaining
 reader/BASIC trials, photo/video checklist and publication steps for the finished
 setup. The card installation is complete; the serial fault remains separate in
-[repair issue #17](https://github.com/SquirmyWormy275/apple1/issues/17) and the
+[repair issue #17](https://github.com/akaper275/apple1/issues/17) and the
 [bounded repair plan](../docs/hardware/replica-repair-plan.md).
 
 [Wiki home](Home.md) · [Builder guide](For-Builders.md) ·

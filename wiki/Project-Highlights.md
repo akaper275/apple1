@@ -1,6 +1,6 @@
 # Project highlights: engineering and evidence
 
-**Project by [Alex Kaper](https://github.com/SquirmyWormy275).** This page is a
+**Project by [Alex Kaper](https://github.com/akaper275).** This page is a
 short technical review of the problem, the implemented work, and the evidence
 available to inspect. Start with the [demonstration](../docs/neural1/getting-started.md)
 if you want to run an example first.
@@ -40,7 +40,7 @@ original project inventions.
 The [architecture guide](Architecture.md) connects these modules into one flow.
 The [off-device CI workflow](../.github/workflows/ci.yml) checks lint, types,
 tests, repository links/schemas/provenance, a deterministic demo, and tracked-file
-cleanliness. [GitHub Actions](https://github.com/SquirmyWormy275/apple1/actions/workflows/ci.yml)
+cleanliness. [GitHub Actions](https://github.com/akaper275/apple1/actions/workflows/ci.yml)
 provides the run-specific results.
 
 ## Recorded outcomes

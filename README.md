@@ -2,7 +2,7 @@
 
 **Explore early computing. Build constrained AI experiments. Check what actually happened.**
 
-A project by [Alex Kaper](https://github.com/SquirmyWormy275) combining an
+A project by [Alex Kaper](https://github.com/akaper275) combining an
 Apple-1 replica collection, programming lessons, and a Python research lab.
 The central question: **what can a small language model do when its tools are
 limited to the memory and commands of an early personal computer?**
@@ -34,7 +34,7 @@ You need **Python 3.12 or newer**, Git, and a terminal. The demonstration needs
 no model download, Pi, GPU, or physical Apple-1 connection. On Linux or macOS:
 
 ```bash
-git clone https://github.com/SquirmyWormy275/apple1.git
+git clone https://github.com/akaper275/apple1.git
 cd apple1
 python3 -m venv .venv
 source .venv/bin/activate
@@ -132,7 +132,7 @@ Linux deployment, experimental methods, and technical education.
 | Keep results traceable | [Persistent META/1 records](neural1/meta_store.py), [historical Pilot 001](docs/neural1/research/pilot-001/README.md), and [public acceptance extracts](docs/neural1/operations/evidence/pi-closeout-2026-09-10/README.md) |
 
 For a concise technical review, read the [project highlights](wiki/Project-Highlights.md).
-For automated checks, see [GitHub Actions](https://github.com/SquirmyWormy275/apple1/actions/workflows/ci.yml).
+For automated checks, see [GitHub Actions](https://github.com/akaper275/apple1/actions/workflows/ci.yml).
 The virtual execution harness builds on [Py65](https://github.com/mnaberez/py65);
 third-party sources and artwork retain their attribution and rights boundaries.
 
@@ -143,7 +143,7 @@ third-party sources and artwork retain their attribution and rights boundaries.
 | Virtual software | Runtime, five experiment paths, campaign tooling, META/1, lessons, and deterministic demonstrations are implemented. |
 | Raspberry Pi deployment | The September 10 closeout records native local inference, SSD persistence, cancellation/resume, and post-boot operation. |
 | CF-card media | Combined edition installed and checksum-verified; the six original files are unchanged. [Inventory and receipt](cf-card/AUDIT-2026-10-28.md). |
-| Physical Replica integration | Serial corruption remains unresolved. The [bounded repair plan](docs/hardware/replica-repair-plan.md) consolidates chat history, eight recovered photos and the spare-EEPROM route, with a [built recovery package](firmware/recovery/110REV03-2026-10-28/README.md); [issue #17](https://github.com/SquirmyWormy275/apple1/issues/17) tracks execution. Physical CF acceptance remains separate. |
+| Physical Replica integration | Serial corruption remains unresolved. The [bounded repair plan](docs/hardware/replica-repair-plan.md) consolidates chat history, eight recovered photos and the spare-EEPROM route, with a [built recovery package](firmware/recovery/110REV03-2026-10-28/README.md); [issue #17](https://github.com/akaper275/apple1/issues/17) tracks execution. Physical CF acceptance remains separate. |
 | Scientific conclusions | Completed execution can include rejected candidates and negative results. No autonomous discovery is claimed. |
 | Wooden enclosure | [R04 is the design reference](docs/hardware/enclosure/README.md); component fit and assembly details retain open checks. |
 
