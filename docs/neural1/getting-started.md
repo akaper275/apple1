@@ -13,7 +13,7 @@ Pi, model download, or physical Apple-1 connection.
 If you have not downloaded the project, start with:
 
 ```bash
-git clone https://github.com/SquirmyWormy275/apple1.git
+git clone https://github.com/akaper275/apple1.git
 cd apple1
 ```
 

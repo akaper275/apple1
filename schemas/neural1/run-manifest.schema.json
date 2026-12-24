@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/SquirmyWormy275/apple1/schemas/neural1/run-manifest.schema.json",
+  "$id": "https://github.com/akaper275/apple1/schemas/neural1/run-manifest.schema.json",
   "title": "NEURAL1 run manifest",
   "type": "object",
   "required": ["schema_version", "run_id", "experiment_id", "seed", "target", "maturity", "model", "config"],
