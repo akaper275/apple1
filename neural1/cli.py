@@ -11,11 +11,13 @@ from pathlib import Path
 
 from .bundle import export_bundle, verify_bundle
 from .campaign import CampaignEngine, CampaignSpec
+from .challenges import list_challenges, run_challenge
 from .console_ui import friendly_error
 from .core import Neural1Error
 from .drivers import objective, parse_commands
 from .evaluation import evaluate_campaign
 from .history import research_status
+from .models import FakeProvider, ModelProvider
 from .pilot_report import generate_pilot_001
 from .provider_factory import provider_for
 from .qualification import qualify_registry
@@ -62,6 +64,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     qualify.add_argument("destination", type=Path)
     history = commands.add_parser("history-status")
     history.add_argument("index", type=Path, nargs="?", default=Path("data/neural1/history/1976-research-index.json"))
+    commands.add_parser("list-challenges")
+    challenge = commands.add_parser("run-challenge")
+    challenge.add_argument("challenge_id")
+    challenge.add_argument("--registry", type=Path)
+    challenge.add_argument("--model")
+    challenge.add_argument("--fake-script", type=Path)
+    challenge.add_argument("--max-turns", type=int, default=6)
+    challenge.add_argument("--seed", type=int, default=1)
+    challenge.add_argument("--output", type=Path)
     for command_parser in commands.choices.values():
         command_parser.add_argument("--debug", action="store_true", default=argparse.SUPPRESS, help="show tracebacks for troubleshooting")
     args = parser.parse_args(arguments)
@@ -113,9 +124,66 @@ def execute(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     if args.command == "history-status":
         print(json.dumps(research_status(args.index), indent=2, sort_keys=True))
         return 0
+    if args.command == "list-challenges":
+        print(json.dumps(list_challenges(), indent=2, sort_keys=True))
+        return 0
+    if args.command == "run-challenge":
+        provider = _challenge_provider(args, parser)
+        challenge_result = run_challenge(
+            args.challenge_id,
+            provider,
+            max_turns=args.max_turns,
+            seed=args.seed,
+        )
+        payload = json.dumps(asdict(challenge_result), indent=2, sort_keys=True) + "\n"
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(payload, encoding="utf-8")
+        print(payload, end="")
+        return 0 if challenge_result.passed else 2
     verification = verify_bundle(args.bundle)
     print(json.dumps(asdict(verification), indent=2, sort_keys=True))
     return 0 if verification.valid else 1
+
+
+def _challenge_provider(args: argparse.Namespace, parser: argparse.ArgumentParser) -> ModelProvider:
+    use_fake = args.fake_script is not None
+    use_model = args.registry is not None or args.model is not None
+    if use_fake == use_model:
+        parser.error("run-challenge requires either --fake-script or both --registry and --model")
+    if use_fake:
+        raw = json.loads(args.fake_script.read_text(encoding="utf-8"))
+        if isinstance(raw, list):
+            script_map: dict[str, list[str]] = {"*": [str(item) for item in raw]}
+        elif isinstance(raw, dict):
+            script_map = {str(key): [str(item) for item in value] for key, value in raw.items()}
+        else:
+            raise Neural1Error("fake-script must be a JSON list or an object mapping agent IDs to response lists")
+        return _ScriptedProvider(script_map)
+    if args.registry is None or not args.model:
+        parser.error("run-challenge requires both --registry and --model when not using --fake-script")
+    registry = ModelRegistry.load(args.registry)
+    return provider_for(registry.require(args.model))
+
+
+class _ScriptedProvider(FakeProvider):
+    """Deterministic sequential provider for offline CLI challenge verification."""
+
+    def __init__(self, scripts: dict[str, list[str]]) -> None:
+        super().__init__()
+        self._scripts = {key: list(values) for key, values in scripts.items()}
+        self._cursors: dict[str, int] = {}
+
+    def generate(self, prompt: str, *, agent_id: str, seed: int):
+        key = agent_id if agent_id in self._scripts else "*"
+        values = self._scripts.get(key, [])
+        index = self._cursors.get(key, 0)
+        self._cursors[key] = index + 1
+        text = values[index] if index < len(values) else ""
+        return super().generate(prompt, agent_id=agent_id, seed=seed).__class__(
+            text=text,
+            provider_metadata={"agent_id": agent_id, "seed": seed, "script_index": index},
+        )
 
 
 if __name__ == "__main__":

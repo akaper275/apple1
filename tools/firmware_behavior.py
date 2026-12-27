@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Deque
 
 from tools.apple1_text import TextContractError
 
@@ -40,8 +39,8 @@ class SingleWriterQueue:
 
     capacity: int
     event_limit: int = 256
-    _pending: Deque[tuple[str, bytes]] = field(default_factory=deque, init=False)
-    events: Deque[dict[str, object]] = field(default_factory=deque, init=False)
+    _pending: deque[tuple[str, bytes]] = field(default_factory=deque, init=False)
+    events: deque[dict[str, object]] = field(default_factory=deque, init=False)
 
     def __post_init__(self) -> None:
         if self.capacity < 1:

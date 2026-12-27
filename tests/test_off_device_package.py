@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import zipfile
 from pathlib import Path
 
@@ -10,7 +10,6 @@ import pytest
 from tools.apple1_text import TextContractError, format_for_apple1
 from tools.firmware_behavior import QueueFullStop, SingleWriterQueue, serial_stimulus
 from tools.support_bundle import SupportBundleError, build_support_bundle
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

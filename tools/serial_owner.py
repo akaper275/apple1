@@ -9,12 +9,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import tempfile
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable, Protocol
-
+from typing import Any, Protocol
 
 DEFAULT_BY_ID = Path("/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_00000000-if00-port0")
 DEFAULT_BY_PATH = Path("/dev/serial/by-path/platform-xhci-hcd.0-usbv2-0:2:1.0-port0")
@@ -92,7 +93,7 @@ class PySerialTransport:
 
     def __init__(self, device: Path) -> None:
         self.device = device
-        self._serial: object | None = None
+        self._serial: Any = None
 
     def configure(self, **settings: object) -> None:
         try:
@@ -117,12 +118,12 @@ class PySerialTransport:
     def read_available(self) -> bytes:
         if self._serial is None:
             raise RuntimeError("transport is not configured")
-        return self._serial.read(self._serial.in_waiting)
+        return bytes(self._serial.read(self._serial.in_waiting))
 
     def write(self, payload: bytes) -> int:
         if self._serial is None:
             raise RuntimeError("transport is not configured")
-        return self._serial.write(payload)
+        return int(self._serial.write(payload))
 
 
 class SerialOwner:
@@ -217,7 +218,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("command", choices=("probe", "session"))
     parser.add_argument("--by-id", type=Path, default=DEFAULT_BY_ID)
     parser.add_argument("--by-path", type=Path, default=DEFAULT_BY_PATH)
-    parser.add_argument("--lock", type=Path, default=Path("/tmp/apple1-serial-owner.lock"))
+    parser.add_argument("--lock", type=Path, default=Path(tempfile.gettempdir()) / "apple1-serial-owner.lock")
     parser.add_argument("--capture", type=Path, default=Path("captures/serial-owner.jsonl"))
     parser.add_argument("--transmit", type=str, help="Explicit text to transmit during a session")
     return parser.parse_args()

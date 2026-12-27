@@ -215,8 +215,8 @@ def _install(args: argparse.Namespace) -> dict[str, Any]:
             command(['git', '-C', str(source), 'archive', '--format=tar', '-o', str(archive), revision])
             tree = temporary / 'tree'
             tree.mkdir()
-            with tarfile.open(archive) as stream:
-                stream.extractall(tree, filter='data')  # noqa: S202 - Python safe data extraction filter
+            with tarfile.open(archive) as tar_stream:
+                tar_stream.extractall(tree, filter='data')  # noqa: S202 - Python safe data extraction filter
             files = {str(path.relative_to(tree)): hashlib.sha256(path.read_bytes()).hexdigest() for path in tree.rglob('*') if path.is_file()}
             (tree / '.neural1-files.json').write_text(json.dumps(files, sort_keys=True) + '\n')
             (tree / '.neural1-revision').write_text(revision + '\n')

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 import neural1.application as application
-from neural1.application import Application, ApplicationConfig, _verified_worker_running, preset
+from neural1.application import Application, ApplicationConfig, _proc_state_and_start, _verified_worker_running, preset
 from neural1.registry import ModelRegistry, RegisteredModel
 
 
@@ -85,3 +85,17 @@ def test_running_summary_alone_is_not_process_evidence(tmp_path, monkeypatch):
     assert row['status'] == 'INTERRUPTED'
     assert row['recorded_status'] == 'RUNNING'
     assert not row['worker_active']
+
+
+def test_proc_stat_helper_and_cancel_handle_spaces_and_parens(tmp_path, monkeypatch):
+    app, root, pid, proc = fixture(tmp_path, monkeypatch)
+    fields = ['S'] + ['0'] * 18 + ['456'] + ['0'] * 10
+    stat_text = '123 (python 3 (v)) ' + ' '.join(fields)
+    assert _proc_state_and_start(stat_text) == ('S', '456')
+    (pid / 'stat').write_text(stat_text)
+    assert _verified_worker_running(root, app.config.path, proc_root=proc)
+    killed: list[tuple[int, int]] = []
+    monkeypatch.setattr(application.os, 'kill', lambda target_pid, sig: killed.append((target_pid, sig)))
+    result = app.cancel(root.name, proc_root=proc)
+    assert result['cancellation_requested'] is True
+    assert killed == [(123, application.signal.SIGTERM)]

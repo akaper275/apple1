@@ -14,6 +14,7 @@ import subprocess
 import sys
 import textwrap
 from pathlib import Path
+from typing import Any
 
 from tools.textbook_support import ROOT
 
@@ -89,7 +90,9 @@ def capture(destination: Path, *, images: bool) -> None:
         if importlib.util.find_spec("PIL") is None:
             raise ValueError("Images require: python -m pip install -e '.[textbook]'")
     destination.mkdir(parents=True)
-    manifest = {"schema_version": 1, "target": "OFF_DEVICE", "model_inference": False, "records": [], "source_sha256": {}}
+    records: list[dict[str, Any]] = []
+    source_sha256: dict[str, str] = {}
+    manifest: dict[str, Any] = {"schema_version": 1, "target": "OFF_DEVICE", "model_inference": False, "records": records, "source_sha256": source_sha256}
     sources = [
         BOOK / "catalog.json",
         *sorted((BOOK / "examples").glob("*.py")),
@@ -115,7 +118,7 @@ def capture(destination: Path, *, images: bool) -> None:
         *[p for p in sorted((ROOT / "docs/field-library").rglob("*.md")) if p.name != "WORKED.md"],
     ]
     for path in sources:
-        manifest["source_sha256"][path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+        source_sha256[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     for record in catalog():
         identifier = record["id"]
         environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
@@ -131,7 +134,7 @@ def capture(destination: Path, *, images: bool) -> None:
             picture = destination / f"{identifier}.png"
             render_capture(result.stdout, picture)
             entry["image_sha256"] = hashlib.sha256(picture.read_bytes()).hexdigest()
-        manifest["records"].append(entry)
+        records.append(entry)
         print(f"{identifier}: captured")
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 

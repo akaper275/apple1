@@ -11,6 +11,7 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
+from typing import Any
 from urllib.request import urlopen
 
 from neural1.core import canonical_json
@@ -126,14 +127,15 @@ def capture(destination: Path, models: Path, model: str, base_url: str, api: str
     (destination / "model-manifest.json").write_bytes(manifest.read_bytes())
     board_path = Path("/proc/device-tree/model")
     board = board_path.read_text().rstrip("\0") if board_path.exists() else None
-    receipt = {
+    trials: list[str] = []
+    receipt: dict[str, Any] = {
         "schema": "textbook-native/v1", "target": "REAL_PI_LOCAL_MODEL_VIRTUAL_6502" if board and board.startswith("Raspberry Pi") else "WORKSTATION_LOCAL_MODEL_VIRTUAL_6502",
         "started_utc": datetime.now(UTC).isoformat(), "machine": platform.machine(),
         "python": platform.python_version(), "model": asdict(provider.record), "blobs": blobs,
         "runtime": runtime, "server_model": listed, "board": board, "py65": version("py65"),
         "serial_opened": False, "download_requested": False,
         "source_sha256": {p.name: digest(p) for p in sources.iterdir()},
-        "trials": [],
+        "trials": trials,
     }
     control_prompt = "What is 2 + 2? Answer with one number."
     print("Generating arithmetic health control", flush=True)
@@ -142,10 +144,11 @@ def capture(destination: Path, models: Path, model: str, base_url: str, api: str
     for label, prompt in PROMPTS.items():
         print(f"Generating {label} with {model} (90 second request limit)", flush=True)
         result = provider.generate(prompt, agent_id="textbook", seed=7)
-        trial = {"label": label, "prompt": prompt, "generation": asdict(result), "evaluation": evaluate(result.text)}
+        evaluation = evaluate(result.text)
+        trial = {"label": label, "prompt": prompt, "generation": asdict(result), "evaluation": evaluation}
         (destination / f"{label}.json").write_text(json.dumps(trial, indent=2, sort_keys=True) + "\n")
-        receipt["trials"].append(label)
-        print(f"{label}: task passed={trial['evaluation']['passed']}", flush=True)
+        trials.append(label)
+        print(f"{label}: task passed={evaluation['passed']}", flush=True)
     receipt["finished_utc"] = datetime.now(UTC).isoformat()
     receipt["files_sha256"] = {p.relative_to(destination).as_posix(): digest(p) for p in sorted(destination.rglob("*")) if p.is_file()}
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")

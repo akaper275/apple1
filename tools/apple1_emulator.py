@@ -9,14 +9,13 @@ Propeller, serial hardware, or an Apple-1 ROM image.
 from __future__ import annotations
 
 import argparse
-from collections import deque
-from dataclasses import dataclass
 import json
+from collections import deque
+from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
 
 from py65.devices.mpu6502 import MPU
-
 
 PROGRAM_ADDRESS = 0x0300
 KEYBOARD_DATA = 0xD010
