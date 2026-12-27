@@ -1,83 +1,47 @@
-# Replica 1 Plus serial troubleshooting record
+# Replica 1 Plus serial troubleshooting log
 
-## Current position — reviewed October 28, 2026
+## Current status
 
-Serial-open display corruption remains unresolved. The latest executed test is
-September 2; a working Pi and verified CF installation do not repair this link.
-[Issue #17](https://github.com/SquirmyWormy275/apple1/issues/17) now tracks the
-[bounded repair plan](hardware/replica-repair-plan.md) and its
-[history/source register with eight recovered photographs](hardware/repair-context-2026-10-28/README.md).
+Serial-open display corruption is still unresolved (last live test: September 2,
+2026). The active plan is [docs/hardware/replica-repair-plan.md](hardware/replica-repair-plan.md)
+([issue #17](https://github.com/akaper275/apple1/issues/17)): check 5 V /
+3.3 V rails, try the offline-verified
+[`110REV03` recovery kit](../firmware/recovery/110REV03-2026-10-28/README.md)
+on a spare 24LC256 EEPROM while keeping the original untouched, allow at most
+one further swap, and use vendor repair if it still fails. Eight board photos
+are indexed in [repair-context-2026-10-28](hardware/repair-context-2026-10-28/README.md).
 
-The later September 12–13 conversation revised the earlier measurement-first
-strategy: basic power/selector checks, compatible firmware recovery using a
-spare EEPROM while preserving the original, at most one justified further
-substitution, then vendor repair/replacement. No oscilloscope purchase or
-complete root-cause diagnosis is required before that controlled repair route.
-The [recovery software package](../firmware/recovery/110REV03-2026-10-28/README.md)
-is now built and verified off-device, with exact loading/rollback instructions;
-current physical compatibility and execution remain pending. Finite acceptance is three cold boots, five normal serial
-connections, keyboard/both serial directions and a short CFFA1 operation.
+[PR #6](https://github.com/akaper275/apple1/pull/6) holds optional
+logic-analyzer capture automation if deeper reset measurements are ever needed.
 
-[PR #6](https://github.com/SquirmyWormy275/apple1/pull/6) preserves real runner and
-host/Pi preparation. It does not establish probe qualification, a completed new
-capture or unattended authority. The optional measurement route remains in the
-new plan. No new reading, reset trace, firmware load or live serial action was
-performed by this documentation update.
+---
 
-The dated observations below remain unchanged. Their session-specific STOP and
-spent-open records are historical evidence, not a requirement to finish an
-unlimited diagnostic campaign before considering the later preserved-original
-repair strategy. Any next physical session uses its own reviewed procedure;
-this consolidation does not execute it. See [current status](STATUS.md) for the
-separate Pi and CF work.
+## 2026-08-27: FT232R open with no transmit
 
-## 2026-08-27 — FT232R open with no transmit
+- **Symptom:** Video output turned to garbage as soon as the Pi opened the
+  FT232R USB-serial port, with zero bytes transmitted.
+- **Test:** `serial_owner.py` verified both `/dev/serial/by-id` and `by-path`,
+  requested `DTR=False` and `RTS=False` before opening, waited ~0.2 s, drained
+  startup bytes, and closed
+  ([`captures/2026-08-27-open-no-transmit-retry1.jsonl`](captures/2026-08-27-open-no-transmit-retry1.jsonl)).
+- **Result:** Opened cleanly at `2026-08-27T16:42:20.901092+00:00`, drained 0
+  bytes, and closed normally, yet the screen garbled immediately. Pressing
+  physical Reset restored the Monitor prompt and flashing `@` cursor.
+- **Takeaway (`STOP`):** Merely opening the USB-serial device disturbs the
+  board. Stopped all transmit/firmware trials until we could measure the lines.
 
-**Symptom**
+## 2026-09-02: Logic-analyzer capture of the open event
 
-The Replica display became garbage when the Pi opened the FT232R. No payload
-was transmitted.
-
-**Hypothesis**
-
-Opening the host serial device changes an FT232R/board control path that
-disturbs the Replica; the precise electrical mechanism is unknown.
-
-**Test**
-
-The exclusive owner validated both recorded USB identities, requested DTR and
-RTS low before the pyserial open, held the session for about 0.2 seconds,
-drained startup bytes, and closed. Raw owner evidence is
-`captures/2026-08-27-open-no-transmit-retry1.jsonl`.
-
-**Result**
-
-The owner opened at `2026-08-27T16:42:20.901092+00:00`, drained no bytes, and
-closed normally. The display became garbage. A physical Reset restored a stable
-monitor prompt and flashing `@` cursor.
-
-**Conclusion**
-
-**STOP.** A host serial open alone is sufficient to disturb this board. The
-record does not prove whether DTR, RTS, reset routing, another FT232R control
-line, or board power behavior caused it; no scope or logic-analyzer measurement
-was available. Do not transmit, adjust pacing, load Propeller RAM, program
-EEPROM, or repeat an open until the board-path investigation has measurement
-coverage.
-
-## 2026-09-02 — instrumented FT232R open with no transmit
-
-**Result:** The one authorized controlled open reproduced dense display
-corruption. The owner log records DTR and RTS requested false, an empty startup
-drain, no transmit event, and a 202.5 ms session. Across the complete 30-second,
-4 MS/s capture, TX-O and RX-I remained digitally high with zero threshold
-crossings. Physical Reset restored a live cursor while stale display garbage
-remained; CLEAR was not pressed.
-
-**Conclusion:** Execution is `COMPLETE`; the root-cause result is
-`INCONCLUSIVE`; the packet is `COMPLETE_WITH_EXTERNAL_MEDIA`. UART-data
-transitions and wired DTR/RTS through the installed four-conductor interconnect
-are unsupported as the mechanism. Unobserved `RESn` and analog power/ground,
-regulator, sub-threshold, and shared CFFA1 load effects remain unresolved. The
-controlled open is spent and no follow-on live action is authorized. See the
-[evidence packet](captures/2026-09-02-ft232r-open-analyzer/README.md).
+- **Test:** One controlled open under the same `DTR=False` / `RTS=False`
+  policy (202.5 ms open, 0 bytes drained, 0 bytes sent), logged with a logic
+  analyzer for 30 seconds at 4 MS/s on `TX-O` and `RX-I`
+  ([evidence packet](captures/2026-09-02-ft232r-open-analyzer/README.md)).
+- **Result:** Dense display corruption reproduced immediately. Across all
+  120 million samples, both `TX-O` and `RX-I` stayed digitally high with zero
+  threshold crossings. Physical Reset restored a live cursor over stale screen
+  garbage (`CLEAR` was not pressed).
+- **Takeaway (`INCONCLUSIVE`):** UART data transitions and wired DTR/RTS over
+  the four-conductor interconnect do not explain the glitch. Unmeasured `RESn`
+  coupling, analog supply/ground dips, CFFA1 load, or installed firmware remain
+  the live candidates, which is why the Oct 28 plan pivots to a capped rail
+  check plus spare-EEPROM trial instead of an open-ended scope hunt.

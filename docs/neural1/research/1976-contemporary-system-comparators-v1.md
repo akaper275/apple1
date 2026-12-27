@@ -11,7 +11,7 @@ A second important rule emerged during source collection: **market prices can mo
 
 ---
 
-## SYS-001 — MITS Altair 8800
+## SYS-001: MITS Altair 8800
 
 **Primary price-list date:** 1975-04-01  
 **CPU:** Intel 8080  
@@ -34,7 +34,7 @@ This arithmetic is a package comparison, not a claim about equivalent functional
 
 ---
 
-## SYS-002 — JOLT 6502
+## SYS-002: JOLT 6502
 
 **Period source:** January 1976 BYTE  
 **CPU:** MOS Technology 6502  
@@ -54,10 +54,10 @@ The direct JOLT advertisement describes the CPU card as using a MOS Technology 6
 
 A JAMES Electronics advertisement in the same January 1976 issue lists JOLT modules at materially different prices, including approximately:
 
-- JOLT CPU kit — $159.95;
-- JOLT RAM kit — $199.95;
-- JOLT I/O kit — $95.50;
-- JOLT power-supply kit — $99.95.
+- JOLT CPU kit: $159.95;
+- JOLT RAM kit: $199.95;
+- JOLT I/O kit: $95.50;
+- JOLT power-supply kit: $99.95.
 
 This is a valuable warning: **seller/channel is part of the historical price identity.** Do not average these figures or silently select the lower quote. The exact configuration, promotion, and fulfillment terms must remain attached to each source record.
 
@@ -67,7 +67,7 @@ JOLT's architecture, included RAM, I/O, and display requirements differ material
 
 ---
 
-## SYS-003 — SWTPC 6800
+## SYS-003: SWTPC 6800
 
 **CPU:** Motorola 6800  
 **Included:** serial interface and 2,048 words of memory  
@@ -102,7 +102,7 @@ Unlike the Apple-1, the SWTPC base computer expected an external TTY or video te
 
 ---
 
-## SYS-004 — MITS Altair 680
+## SYS-004: MITS Altair 680
 
 **Period source:** February 1976 BYTE  
 **CPU:** Motorola 6800  
@@ -119,7 +119,7 @@ The $293 value is explicitly an introductory offer ending December 31, 1975. Pre
 
 ---
 
-## SYS-005 — Apple-1
+## SYS-005: Apple-1
 
 **Retail baseline:** $666.66  
 **Base RAM:** 4K  
@@ -139,7 +139,7 @@ The Byte Shop wholesale order required assembled computers. Apple advertising la
 
 ---
 
-## SYS-006 — Micro-Sphere 200
+## SYS-006: Micro-Sphere 200
 
 **Period source:** March 1976 BYTE  
 **Processor:** described in advertisement as a 6800-type microcomputer  

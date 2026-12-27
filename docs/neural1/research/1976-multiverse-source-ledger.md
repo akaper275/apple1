@@ -17,9 +17,9 @@ A component, price, availability date, electrical specification, architecture fa
 
 The Apple-1 processor schematic reproduced by the Computer History Museum carries:
 
-- **Design engineer:** S. Wozniak — **1976-03-10**
-- **Project engineer:** S. Jobs — **1976-03-10**
-- **Drawn by:** R. Wayne — **1976-04-02**
+- **Design engineer:** S. Wozniak: **1976-03-10**
+- **Project engineer:** S. Jobs: **1976-03-10**
+- **Drawn by:** R. Wayne: **1976-04-02**
 
 Source:
 
@@ -58,7 +58,7 @@ Never move a cutoff merely to admit a desired component.
 
 | Class | Meaning |
 |---|---|
-| H0 | model memory / unsourced statement — prohibited as authoritative data |
+| H0 | model memory / unsourced statement: prohibited as authoritative data |
 | H1 | modern secondary account |
 | H2 | reputable curator/archive description of a primary artifact |
 | H3 | period trade publication / period advertisement / period manual |
@@ -80,7 +80,7 @@ Prices are especially easy to misuse. Keep different price concepts separate.
 | P2 | period trade-press quoted price |
 | P3 | period distributor / dealer retail price |
 | P4 | documented real transaction / invoice / cancelled check |
-| P5 | inferred procurement cost — **not permitted** unless methodology is separately justified |
+| P5 | inferred procurement cost: **not permitted** unless methodology is separately justified |
 
 Never compare a P1 manufacturer quantity price against a P4 retail transaction as though they were the same economic quantity.
 
@@ -97,7 +97,7 @@ Every cost field must record:
 
 # 3. Source ledger
 
-## A76-001 — Apple-1 Operation Manual
+## A76-001: Apple-1 Operation Manual
 
 **Title:** *Apple-1 Operation Manual*  
 **Date:** 1976  
@@ -133,7 +133,7 @@ Use as cited historical source. Do not assume scan redistribution rights beyond 
 
 ---
 
-## A76-002 — Apple-1 processor schematic / drawing 00101
+## A76-002: Apple-1 processor schematic / drawing 00101
 
 **Title:** Apple Computer Company schematic diagram, Apple-1 processor section, Drawing 00101 Rev A  
 **Original dates visible:** design/project engineering 1976-03-10; drawing 1976-04-02  
@@ -157,9 +157,9 @@ The 6800 is not an arbitrary modern counterfactual. The Apple schematic itself c
 
 ---
 
-## A76-003 — Computer History Museum Apple-1 object record
+## A76-003: Computer History Museum Apple-1 object record
 
-**Title:** Apple-1 operation manual — CHM Revolution  
+**Title:** Apple-1 operation manual: CHM Revolution  
 **URL:** https://www.computerhistory.org/revolution/personal-computers/17/300/1051  
 **Evidence class:** H2 curator description  
 **Status:** READY as provenance/identity support, not as component electrical data  
@@ -168,7 +168,7 @@ CHM identifies the manual as a 1976 Apple Computer Company artifact and notes th
 
 ---
 
-## MOS-001 — MCS6500 Hardware Manual
+## MOS-001: MCS6500 Hardware Manual
 
 **Title:** `6500-10A_MCS6500hwMan_Jan76.pdf`  
 **Date:** January 1976  
@@ -191,7 +191,7 @@ Eligible in principle for `DESIGN_1976_03_10` because the manual is dated Januar
 
 ---
 
-## MOS-002 — MCS6500 Programming Manual
+## MOS-002: MCS6500 Programming Manual
 
 **Title:** *MCS6500 Microcomputer Family Programming Manual*, Publication 6500-50A, Second Edition  
 **Date:** January 1976  
@@ -204,7 +204,7 @@ The scan identifies itself as MOS Technology copyright 1976, January 1976, Revis
 
 ---
 
-## MOS-003 — MOS 6501/6502 introductory advertisement
+## MOS-003: MOS 6501/6502 introductory advertisement
 
 **Artifact:** MOS Technology advertisement from *IEEE Computer*, September 1975  
 **Period:** September 1975 / WESCON introduction  
@@ -225,7 +225,7 @@ The Commons record marks this particular 1975 advertisement image as public doma
 
 ---
 
-## MOT-001 — M6800 Microprocessor Applications Manual
+## MOT-001: M6800 Microprocessor Applications Manual
 
 **Title:** `M6800_Microprocessor_Applications_Manual_1975.pdf`  
 **Date:** 1975  
@@ -238,7 +238,7 @@ Eligible for strict March-1976 experiments once relevant fields are extracted.
 
 ---
 
-## MOT-002 — MC6800 Microcomputer System Design Data
+## MOT-002: MC6800 Microcomputer System Design Data
 
 **Title:** *MC6800 Microcomputer System Design Data*  
 **Date:** 1976  
@@ -251,7 +251,7 @@ Contains system-family technical data including clock, memory, PIA and interface
 
 ---
 
-## MOT-003 — November 1976 M6800-family commercial pricing
+## MOT-003: November 1976 M6800-family commercial pricing
 
 **Title:** *Microcomputer Digest*, Vol. 3 No. 5, November 1976  
 **URL:** https://bitsavers.org/magazines/Microcomputer_Digest/Microcomputer_Digest_v03n05_Nov76.pdf  
@@ -270,7 +270,7 @@ These are November-1976 data and must not be projected backward to March without
 
 ---
 
-## INTEL-001 — Intel Data Catalog 1975
+## INTEL-001: Intel Data Catalog 1975
 
 **Title:** *Intel Data Catalog*  
 **Date:** 1975  
@@ -282,7 +282,7 @@ Observed catalog coverage includes the 2101 and 2102 static RAM families plus RO
 
 ---
 
-## INTEL-002 — Intel Data Catalog 1976
+## INTEL-002: Intel Data Catalog 1976
 
 **Title:** *Intel Data Catalog*  
 **Date:** 1976  
@@ -294,7 +294,7 @@ The catalog describes the 8080A family and 1976 Intel memory products.
 
 ---
 
-## SIG-001 — Signetics 2513/2514 character generator documentation
+## SIG-001: Signetics 2513/2514 character generator documentation
 
 **Source:** Signetics MOS data literature scan  
 **Archive URL:** https://www.bitsavers.org/components/signetics/_dataBooks/1971_Signetics_MOS.pdf  
@@ -309,7 +309,7 @@ This establishes that the 2513 family predates the Apple-1 design by several yea
 
 ---
 
-## SIG-002 — Signetics Data Manual 1976
+## SIG-002: Signetics Data Manual 1976
 
 **Title:** `1976_Signetics_Data_Manual.pdf`  
 **Archive index:** https://www.bitsavers.org/components/signetics/_dataBooks/  
@@ -328,7 +328,7 @@ Do not assume every device in a 1976 manual was available by March 10 without in
 
 ---
 
-## TI-001 — TI Semiconductor Memory Data Book
+## TI-001: TI Semiconductor Memory Data Book
 
 **Title:** *The Semiconductor Memory Data Book*  
 **Date:** 1975  
@@ -338,7 +338,7 @@ Do not assume every device in a 1976 manual was available by March 10 without in
 
 ---
 
-## TI-002 — TI TTL Data Book, 2nd edition
+## TI-002: TI TTL Data Book, 2nd edition
 
 **Title:** *The TTL Data Book*, second edition  
 **Date:** 1976  
@@ -350,7 +350,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## NS-001 — National Semiconductor Memory Databook
+## NS-001: National Semiconductor Memory Databook
 
 **Date:** 1976  
 **Archive index:** https://www.bitsavers.org/components/national/_dataBooks/  
@@ -359,7 +359,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## NS-002 — National Semiconductor TTL Databook
+## NS-002: National Semiconductor TTL Databook
 
 **Date:** 1976  
 **Archive index:** https://www.bitsavers.org/components/national/_dataBooks/  
@@ -368,7 +368,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## FAIR-001 — Fairchild F8 source set
+## FAIR-001: Fairchild F8 source set
 
 **Primary archive:** https://www.bitsavers.org/components/fairchild/f8/  
 **Relevant period documents include:**
@@ -384,7 +384,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## TI-003 — TMS1000 series
+## TI-003: TMS1000 series
 
 **Archive:** https://www.bitsavers.org/components/ti/TMS1000/  
 **Relevant documents:** 1975 and February 1976 data/programming manuals  
@@ -393,7 +393,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## EA-001 — Electronic Arrays keyboard encoders
+## EA-001: Electronic Arrays keyboard encoders
 
 **Archive:** https://www.bitsavers.org/components/electronicArrays/  
 **Documents:**
@@ -406,7 +406,7 @@ Publication timing must be resolved before using a device as evidence of March-1
 
 ---
 
-## A1REG-001 — Apple-1 Registry component evidence
+## A1REG-001: Apple-1 Registry component evidence
 
 **Site:** Apple-1 Registry  
 **Document/software index:** https://www.apple1registry.com/en/soft.html  
@@ -426,7 +426,7 @@ Examples currently observed in Registry records include original/period Apple-1 
 
 ---
 
-## A1REG-002 — Apple-1 transaction evidence
+## A1REG-002: Apple-1 transaction evidence
 
 The Apple-1 Registry records several primary transaction artifacts, including:
 
@@ -491,7 +491,7 @@ META/1 and the Multiverse scorer must represent these as unavailable rather than
 
 # 6. Acquisition priorities
 
-## Priority 1 — exact Apple-1 baseline
+## Priority 1: exact Apple-1 baseline
 
 - extract all three original schematic sheets at sufficient resolution;
 - create a source-linked component/net inventory;
@@ -499,7 +499,7 @@ META/1 and the Multiverse scorer must represent these as unavailable rather than
 - map each part to a manufacturer-neutral functional role;
 - preserve drawing note numbers and source locations.
 
-## Priority 2 — video subsystem
+## Priority 2: video subsystem
 
 Acquire/extract period Signetics documentation for:
 
@@ -509,7 +509,7 @@ Acquire/extract period Signetics documentation for:
 
 This is essential because Woz's video architecture is one of the most interesting parts of the Multiverse search.
 
-## Priority 3 — memory alternatives
+## Priority 3: memory alternatives
 
 Build dated records for:
 
@@ -518,7 +518,7 @@ Build dated records for:
 - period 4K dynamic alternatives;
 - support/refresh requirements.
 
-## Priority 4 — CPU/peripheral alternatives
+## Priority 4: CPU/peripheral alternatives
 
 First direct comparison:
 
@@ -532,7 +532,7 @@ Then consider:
 - Zilog Z80 only in cutoffs where availability is independently established;
 - other architectures only with explicit research justification.
 
-## Priority 5 — period pricing
+## Priority 5: period pricing
 
 Search period:
 
@@ -581,13 +581,13 @@ If `available_by` is uncertain, the record must not pass a strict historical cut
 
 # 8. Source repositories currently judged useful
 
-- Computer History Museum — original Apple-1 documentation and curated history:  
+- Computer History Museum: original Apple-1 documentation and curated history:  
   https://www.computerhistory.org/
-- Bitsavers — period manufacturer manuals/catalogs and period technical publications:  
+- Bitsavers: period manufacturer manuals/catalogs and period technical publications:  
   https://bitsavers.org/
-- Apple-1 Registry — specialist secondary registry and locator for primary artifacts:  
+- Apple-1 Registry: specialist secondary registry and locator for primary artifacts:  
   https://www.apple1registry.com/
-- Wikimedia Commons — only for specific artifacts with independently reviewed source/rights metadata, such as the 1975 MOS advertisement; never treat Commons generally as authoritative technical evidence.
+- Wikimedia Commons: only for specific artifacts with independently reviewed source/rights metadata, such as the 1975 MOS advertisement; never treat Commons generally as authoritative technical evidence.
 
 ---
 

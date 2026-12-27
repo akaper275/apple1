@@ -11,7 +11,7 @@ A price is only comparable when its acquisition context is preserved.
 
 MULTIVERSE must therefore score candidate machines under explicitly selected economic regimes rather than collapsing every period price into one table.
 
-## Regime R1 — Hobbyist advertised retail
+## Regime R1: Hobbyist advertised retail
 
 Use period advertisements and catalogs aimed at individual builders or small buyers.
 
@@ -36,7 +36,7 @@ Use case:
 
 Do not silently infer that Steve Wozniak or Apple actually paid these prices.
 
-## Regime R2 — Manufacturer low-quantity list price
+## Regime R2: Manufacturer low-quantity list price
 
 Use manufacturer advertisements, price announcements, and data-book price tables where the quantity tier is approximately one to tens of units.
 
@@ -44,7 +44,7 @@ Use case:
 
 > Compare component families using contemporary manufacturer pricing at modest quantities.
 
-## Regime R3 — Production / volume pricing
+## Regime R3: Production / volume pricing
 
 Use explicitly stated manufacturer/distributor quantity tiers such as 100, 250, 1000, etc.
 
@@ -54,7 +54,7 @@ Use case:
 
 Never compare R3 directly to R1 without labeling the difference.
 
-## Regime R4 — Documented Apple procurement
+## Regime R4: Documented Apple procurement
 
 Use only evidence of what Apple/Wozniak/Jobs/Byte Shop actually paid or were quoted for specific components.
 
@@ -62,7 +62,7 @@ This is the highest-value regime for reconstructing real Apple economics but is 
 
 Unknown values remain null.
 
-## Regime R5 — Whole-system contemporary market comparison
+## Regime R5: Whole-system contemporary market comparison
 
 Use contemporary complete systems, kits, boards, terminals, and memory products as context rather than component-BOM input.
 

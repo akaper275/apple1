@@ -81,7 +81,7 @@ Unknown is not equivalent to eligible.
 
 ---
 
-# Example — MOS 6501
+# Example: MOS 6501
 
 ## 1975 market evidence
 
@@ -114,7 +114,7 @@ Do not conflate these worlds.
 
 ---
 
-# Example — Signetics 2504 / 2513 / 2519
+# Example: Signetics 2504 / 2513 / 2519
 
 Documentation from the 1971 Signetics MOS data book establishes the families years before the Apple-1. January 1976 retail advertisements establish current market sale close to the March cutoff.
 
@@ -122,7 +122,7 @@ Thus the specific qualifying variants can reach `E1_GENERAL_MARKET` when propert
 
 ---
 
-# Example — Mostek MK4096
+# Example: Mostek MK4096
 
 1974/1975 Mostek advertisements establish commercial availability. Q1-1975 vendor-book pricing establishes quantity-tier procurement.
 

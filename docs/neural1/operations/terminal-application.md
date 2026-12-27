@@ -1,126 +1,57 @@
-# Installed virtual NEURAL1 terminal
+# Pi 5 terminal console & operator guide
 
-This guide describes the current source version. The
-[September 10 closeout](pi-closeout-2026-09-10.md#normal-use) lists the commands
-in the recorded installed Pi release. New contextual help, readable output,
-and the shorter `SOURCE lesson` form require deploying this newer source;
-publication alone does not change the installed application.
+Launch on the Pi 5 with `neural1` (or `neural1 console`) from any directory.
+On a development laptop without `/etc/neural1/config.json`, start with the
+[five-minute walkthrough](../getting-started.md) instead.
 
-The normal installed entry point is `neural1`, from any working directory.
-`neural1 console` is equivalent. Installation alone is not Pi acceptance: the
-five real-provider workflows, reboot, resource behavior and recovery must be
-observed on the identified target before declaring it commissioned.
+*Version note:* The currently installed Pi runs commit `4f06e6d` (documented in
+the [Sep 10 closeout](pi-closeout-2026-09-10.md#normal-use)). Newer source
+additions (such as contextual `HELP <cmd>`, shorter `SOURCE S01`, and the
+`list-challenges` / `run-challenge` CLI commands) take effect on the Pi only
+after a deliberate redeploy.
 
-For a model-free introduction on a development checkout, use the
-[five-minute walkthrough](../getting-started.md). The installed console expects
-an existing deployment configuration; it does not provision one at first launch.
+## Interactive commands
 
-The console shows only implemented operations:
+| Category | Commands |
+|---|---|
+| **Select experiment & model** | `1`–`5` (selects `4K MIND`, `1976 MULTIVERSE`, `SELFHOST/1`, `256-BYTE UNIVERSE`, `RAM REPUBLIC`), `MODELS`, `MODEL <model-id>` (verifies live Ollama digest and saves per-user choice to `meta/preferences-UID.json`) |
+| **Run & inspect** | `START`, `STATUS`, `RUNS`, `SHOW <run-id>`, `TRANSCRIPT <run-id> [page]` (page `0` starts at record 0; omit page for latest 12 per cell) |
+| **Lifecycle** | `STOP <run-id>` (cancels verified matching worker), `RESUME <run-id>` (reuses recorded effective registry and preserves committed turns) |
+| **Evidence & bundles** | `META`, `META CLAIM <id>`, `META HISTORY <id>`, `META QUEUE`, `EXPORT <run-id>` (includes snapshots + SQLite backup), `OPEN <bundle-path>` |
+| **SELFHOST archive** | `SELFHOST`, `SELFHOST INGEST <run-id>`, `SELFHOST REBUILD <artifact-id>`, `SELFHOST QUALIFY <evidence-path>`, `SELFHOST EXPORT <artifact-id>`, `SELFHOST OPEN <bundle-path>` |
+| **Field Library** | `LESSONS`, `SOURCE <lesson>`, `ASK / HINT / EXPLAIN / CHECK <lesson> <question>`, `TRACE <lesson> "<asm with \n lines>"` |
+| **Console** | `HELP [command]`, `QUIT` (active worker keeps running in its user service) |
 
-- `1` through `5` select 4K MIND, 1976 MULTIVERSE, SELFHOST/1,
-  256-BYTE UNIVERSE, or RAM REPUBLIC.
-- `MODELS` lists the deployment registry; `MODEL model-id` verifies the live
-  local Ollama manifest identity before selecting it. A successful selection
-  persists for the current Linux account across normal console launches, in
-  `meta/preferences-UID.json` on the guarded SSD. Invalid or stale preferences
-  fall back to the deployment default with a visible warning; `MODEL model-id`
-  validates and replaces the preference without hand-editing files. `STATUS`
-  and the console greeting show the selected model.
-- `START` creates a bounded preset with its own seed and campaign ID.
-  `STATUS`, `RUNS`, `SHOW run-id`, and `TRANSCRIPT run-id` expose progress,
-  checkpoints, actual family evaluation, and recorded model/Monitor exchanges.
-- `STOP run-id` requests owned cancellation and interrupts only the verified
-  matching worker. `RESUME run-id` preserves committed turns and snapshots;
-  a crash tail is retained separately for audit. It never removes another run's
-  cancellation marker.
-- `META`, `META CLAIM claim-id`, `META HISTORY claim-id`, and `META QUEUE`
-  browse actual persisted run observations and their evidence relationships.
-- `EXPORT run-id` makes a verified bundle including referenced snapshots and
-  a consistent SQLite backup. `OPEN bundle-path` verifies and reopens it.
-- `SELFHOST` lists the persistent artifact archive. `SELFHOST INGEST run-id`
-  imports verified SELFHOST stage-one run evidence. `SELFHOST REBUILD artifact-id`
-  repeats its recorded virtual construction and checks exact bytes.
-  `SELFHOST QUALIFY evidence-path` evaluates later-stage ancestry, virtual builds,
-  exact repeat reconstruction, and declared behavioral controls from an SSD file.
-  It records a negative result when the actual candidate fails; it does not
-  supply or invent an assembler. `SELFHOST EXPORT artifact-id` includes its
-  dependency closure; `SELFHOST OPEN bundle-path` verifies and reopens it.
-  Operation receipts also appear in META. Synthetic/replayed origins retain
-  that label through every descendant.
-- `LESSONS` lists existing lesson folders. `SOURCE lesson` (also accepting the
-  older `SOURCE lesson sources` form),
-  `ASK lesson question`, `HINT`, `EXPLAIN`, and `CHECK` use the real corpus.
-  `TRACE lesson "assembly with \n separators"` assembles and executes through
-  the existing deterministic harness before asking for explanation.
-- `QUIT` closes the console; an active run continues in its user service.
-- `HELP command`, such as `HELP START`, explains a command and its arguments.
-  Missing or extra arguments are rejected before execution. Typos may include a
-  suggested command; a suggestion is never executed automatically.
+Display flags: `--retro` wraps prose at 40 columns while keeping IDs/hashes/paths
+whole; `--json` outputs raw JSON interactively; `--command <cmd>` runs one
+command as JSON for scripts; `--debug` keeps full tracebacks.
 
-The console is labeled `[V]`. Interactive results use readable labels and the
-terminal width. `neural1 console --retro` wraps prose at 40 columns; IDs, hashes,
-and paths remain whole for copying even when longer than the chosen width.
-`neural1 console --json` gives unwrapped JSON results. One-shot
-`neural1 console --command STATUS` retains its JSON output for scripts.
-Expected input/file errors have short explanations; `--debug` preserves their
-tracebacks, including on developer commands such as `validate-campaign`.
+## Deployment layout & safety guards
 
-These operations never open
-physical transport. A valid negative domain result is distinct from provider
-failure, parser rejection, blocked data, or scientific success. Inspect the
-family result, not only the campaign summary.
+[`tools/neural1_install_pi.py`](../../../tools/neural1_install_pi.py) installs
+a pinned full checkout under `/opt/neural1/releases/<sha>`, a native venv,
+`/etc/neural1/config.json`, and wrappers under `/usr/local/bin/`. It refuses
+non-Pi hosts, unmounted/wrong-UUID storage, uncommitted source, or missing
+local model stores, and never downloads models or formats disks.
 
-The defaults are bounded starting experiments. SELFHOST begins with a raw
-machine-code execution task; it does not claim a discovered assembler or
-compiler. Exact-256 evaluates explicitly deposited 256-byte candidates against
-an executable output/return task with independent controls; it does not claim
-a complete replacement Monitor. RAM REPUBLIC evaluates isolated participants'
-shared-memory interactions without claiming protocol emergence. Multiverse
-uses the separately reviewed year-end 1976 corpus and validates partial CPU/RAM
-structure and provenance; unknown prices and electrical claims stay unknown.
+Data layout on `/mnt/neural1-ssd`:
 
-## Deployment and persistence
+- `models/canonical/ollama` and `models/deployment-registry.json`
+- `runs/console/campaigns/<id>` and `runs/console/artifacts`
+- `meta/console.sqlite` and `meta/preferences-<uid>.json`
+- `research/selfhost`, `logs/`, `exports/`
 
-`tools/neural1_install_pi.py` is an operator deployment tool, not a first-launch
-setup task. It refuses a non-Pi host, unidentified/unmounted storage, uncommitted
-source, an incompatible provider executable, or a missing native model store.
-It acquires no models and performs no formatting. Its exact arguments come from
-verified live inventory, not guessed device nodes.
+Runtime protections:
 
-The installer uses a complete pinned checkout under `/opt/neural1/releases/`,
-a native Python environment, `/etc/neural1/config.json`, and resolved wrappers
-under `/usr/local/bin/`. This deliberately includes `tools.apple1_emulator`,
-lesson documents, and historical resources, which a neural1-only wheel omits.
-The tested source revision is recorded separately from deployment acceptance.
-
-On the expected SSD, console output lives under `runs/console/campaigns/ID`,
-content-addressed snapshots under `runs/console/artifacts`, META under
-`meta/console.sqlite`, and provider/worker logs under `logs`. SELFHOST artifacts,
-ancestry, evidence, and operation receipts live under `research/selfhost`. Historical model
-registries are preserved; each run retains its effective generation registry.
-Ollama uses its native `blobs`/`manifests` layout on the same verified volume.
-
-The expected filesystem UUID, mount source, role marker, capacity and resolved
-write paths are checked before work. Missing storage never becomes a directory
-fallback on the boot card. Normal boot uses a `nofail` mount; the provider is
-bound to the SSD mount and an explicit identity check. A worker pins its working
-directory on the volume to block ordinary unmount while active.
-
-Workers use transient user services, a global run lock, per-campaign lock,
-unique startup identity and durable logs. The installer records the account's
-prior linger setting before enabling it when needed for logout persistence.
-A two-second watchdog checks temperature, available memory, storage identity,
-capacity and current Pi throttling flags; violations interrupt the client.
-Transport/output bounds limit inference. Foreground Field Library model calls
-run in a bounded child process; the console checks resources while waiting and
-terminates that child on failure, timeout, or cancellation. It does not retain a
-watchdog thread after the operation. Actual provider cancellation latency
-and cooling still require measurement on the installed Pi; a log alone is not
-acceptance. No automatic retry loop repeats failed scientific work.
-
-Configuration backups and byte hashes are written under `/var/backups/neural1/`
-before changes. The installation receipt records prior linger state and its
-exact rollback command. Operator rollback restores recorded configuration
-files, reloads systemd, and restores the previous launcher/release; it never
-formats storage or deletes retained evidence. This procedure must be rehearsed
-on the real target before being described as tested recovery.
+- **Fail-closed storage:** `neural1/deployment.py` checks filesystem UUID, mount
+  target, role marker, free space, and resolved write paths via `findmnt` before
+  every workload. Missing storage refuses work instead of writing to microSD.
+- **Process & resource watchdog:** Workers run as transient `systemd-run --user`
+  services with `flock` locks and `/proc/<pid>/stat` process-start identity
+  checks. A 2-second watchdog monitors temperature (default 75°C cap), free RAM
+  (>= 256 MiB), SSD identity/space, and `vcgencmd get_throttled` flags,
+  interrupting the worker cleanly on violation.
+- **Measured on target (Sep 10 closeout):** Live cancellation completed in
+  1.280 s, same-ID resume preserved committed turns without duplication, and
+  config/launcher rollback (`4f06 -> cef -> 4f06` from `/var/backups/neural1/`)
+  passed with zero storage loss ([closeout](pi-closeout-2026-09-10.md)).

@@ -1,17 +1,33 @@
 # 256-BYTE UNIVERSE
 
-Candidates must be exactly 256 bytes and pass separately named functional
-tests. Correctness, human usability, machine-agent usability, size, and recovery
-are separate score families. During blinded generation the WozMon implementation
-and bytes are excluded; agents receive only requirements such as inspect,
-deposit, run, keyboard/display compatibility, and budget. WozMon comparison
-occurs only after reveal. The 16x16 genome renderer maps byte ranges to stable
-glyph classes and makes no semantic claim about function.
+**Core question:** How much useful 6502 behavior can a local model pack into an
+exact 256-byte window (`$0200–$02FF`), matching the size constraint of Steve
+Wozniak's original Monitor?
 
-The bounded console starting task uses a 256-byte executable candidate at
-0200–02FF. Its acceptance evaluator rejects CPU instruction fetches, reads and
-writes outside that region, except the explicitly declared NMOS call-stack page
-0100–01FF and read-only Monitor ECHO service at FFEF; FF1F is a stop sentinel.
-It cannot expand code or data into the surrounding 4K world to pass. These
-external architectural resources are recorded in the result; the preset does
-not claim that the entire machine, stack and Monitor services occupy 256 bytes.
+## Memory policy & verification
+
+`VirtualApple1World.execute(..., candidate_limit=256)` (`neural1/world.py`)
+wraps memory in `_ExecutionMemory` and immediately halts (`EXECUTION_MEMORY_POLICY`)
+on any CPU instruction fetch, read, or write outside `$0200–$02FF`, allowing only
+the NMOS 6502 call stack (`$0100–$01FF`), read-only Monitor `ECHO` (`$FFEF`),
+and warm-return stop sentinel (`$FF1F`).
+
+`RomUniverse.evaluate()` (`neural1/experiments.py`) also requires every test
+suite to pass a `known_good` 256-byte positive control and fail a `known_bad`
+negative control before scoring a candidate.
+
+## What runs today
+
+- **Tier 5 challenge (`L5-hex-byte-printer`):** Read a byte at `$02F0` and
+  print its two uppercase hex ASCII digits via `$FFEF` strictly inside
+  `$0200–$02FF`, graded against 1 public and 5 hidden values (`0x00`, `0x09`,
+  `0x0A`, `0xA5`, `0xFF`). See [challenges.md](../challenges.md).
+- **Pi 5 baseline (`N1-P-B90E14C4EEF3FC2D`):** `phi4-mini` ran the 18-turn
+  staged deposit protocol, got the initial output right, then drifted onto
+  wrong addresses (232 explicit bytes, ending in `BRK`) and was cleanly
+  rejected by the exact-coverage and behavior checks.
+
+## Open work
+
+Add richer multi-command Monitor-like tasks inside `candidate_limit=256`
+(examine, deposit, and jump routines without leaking WozMon reference bytes).

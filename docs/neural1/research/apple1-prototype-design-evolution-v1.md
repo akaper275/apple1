@@ -13,7 +13,7 @@ This means a `6501 Apple-1` is not merely a modern thought experiment. It belong
 
 ---
 
-# PEV-001 — supplied production drawing supports alternate 6800-class clock circuitry
+# PEV-001: supplied production drawing supports alternate 6800-class clock circuitry
 
 Apple Drawing `00101 Rev A`, processor-section note 7, states that the supplied unit uses a 6502, has solder jumpers at the points marked for the 6502, and omits the components in the dotted box. If a 6800 is substituted, those components are installed and the relevant bridges are broken.
 
@@ -25,7 +25,7 @@ This is a primary design-source fact.
 
 ---
 
-# PEV-002 — production prototype `Apple Computer A`
+# PEV-002: production prototype `Apple Computer A`
 
 Apple-1 Registry entry #2 documents a pre-production mainboard significantly different from later production boards:
 
@@ -44,7 +44,7 @@ The Registry notes that only the left portion of the surviving board remains tod
 
 ---
 
-# PEV-003 — Wozniak's reported 6501 / 6502 cost reasoning
+# PEV-003: Wozniak's reported 6501 / 6502 cost reasoning
 
 The Apple-1 Registry preserves a 2012 response attributed directly to Steve Wozniak after he was shown a photograph of the prototype. In substance, Wozniak explained that:
 
@@ -69,7 +69,7 @@ Do not encode `$20 6501` or `same cost by production` as a universal market pric
 
 ---
 
-# PEV-004 — Woz Monitor compatibility
+# PEV-004: Woz Monitor compatibility
 
 The Registry reports that the Woz Monitor PROMs work with the 6501 prototype configuration without modification.
 

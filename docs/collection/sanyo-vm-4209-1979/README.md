@@ -1,112 +1,71 @@
-# Sanyo VM-4209 collection accession packet
+# Sanyo VM-4209 arrival record
 
-**Status:** PRE-ARRIVAL / SELLER CLAIMS NOT YET PHYSICALLY VERIFIED
+**Status:** Pre-arrival. Seller listing details are recorded below and will be
+checked directly once the monitor arrives.
 
-This packet begins the provenance chain for the acquired Sanyo VM-4209 without
-turning an online listing into an authentication record.
-
-## Acquisition source
+## Purchase record
 
 - **Listing:** https://www.ebay.com/itm/178435032714
-- **Object represented:** Sanyo VM-4209 monochrome monitor
-- **Seller-stated manufacture date:** February 1979
-- **Seller/listing observations to verify on arrival:** model/date label,
-  condition, controls, any Apple sticker or marking, connectors and accessories.
+- **Item:** Sanyo VM-4209 monochrome monitor
+- **Seller-listed date:** February 1979
+- **To verify on arrival:** model/date label, physical condition, front
+  controls, any Apple sticker/marking, connectors, and power cord.
 
-The listing is evidence of what was represented at sale. It does not authenticate
-an Apple association, date code, sticker age, prior ownership, or originality of
-any applied label.
+Seller listing photos are not copied into the repo; owner-taken arrival photos
+will be added here instead.
 
-## Pre-arrival rights decision
+## Arrival photo checklist (unpowered documentation)
 
-The seller's listing photographs are **not copied into the repository**. Buying
-the monitor does not establish transfer of copyright in the photographs. Keep
-the listing URL and transaction records privately as acquisition evidence; use
-new owner-made photographs for the public collection record.
+Before cleaning, plugging in, or testing:
 
-## Arrival procedure: documentation only
+1. Photograph all sides of the unopened shipping box (redact private address
+   labels) and each packing layer.
+2. Photograph all six faces of the monitor as received.
+3. Take close-ups of the front badge, controls, CRT glass, rear spec/date
+   label, connectors, and power plug.
+4. Photograph any Apple sticker or marking both in context and close up.
+5. Note scratches, corrosion, missing screws, cracks, or replaced knobs before
+   cleaning.
+6. Keep original camera files untouched alongside any resized web copies.
 
-Before cleaning, testing, connecting, opening, or servicing the monitor:
+*Safety reminder: CRT monitors can hold hazardous voltages even when unplugged.
+This checklist is for exterior visual inspection only.*
 
-1. photograph the unopened shipping container from all sides;
-2. record carrier label and visible shipping damage without publishing private
-   address information;
-3. photograph each packing layer during unpacking;
-4. photograph all exterior faces of the monitor as received;
-5. make close photographs of front logo/badge, controls, CRT face, rear label,
-   model, serial/date fields, connectors, cable and plug;
-6. photograph any Apple sticker/marking in overall context and close detail;
-7. record scratches, corrosion, missing fasteners, replaced controls, stains,
-   cracks and other condition evidence before cleaning;
-8. retain the original camera files and create derivatives separately.
-
-This is a documentation checklist, **not** an instruction to power or service a
-vintage CRT.
-
-## Recommended filenames
+Suggested original filenames under `photos/originals/`:
 
 ```text
-photos/originals/
-  YYYYMMDD-001-shipping-box-front.ext
-  YYYYMMDD-002-shipping-box-rear.ext
-  YYYYMMDD-010-monitor-front.ext
-  YYYYMMDD-011-monitor-left.ext
-  YYYYMMDD-012-monitor-right.ext
-  YYYYMMDD-013-monitor-rear.ext
-  YYYYMMDD-014-monitor-top.ext
-  YYYYMMDD-020-front-badge.ext
-  YYYYMMDD-021-controls.ext
-  YYYYMMDD-022-rear-label.ext
-  YYYYMMDD-023-serial-date.ext
-  YYYYMMDD-024-apple-marking-overall.ext
-  YYYYMMDD-025-apple-marking-detail.ext
+YYYYMMDD-001-shipping-box-front.ext    YYYYMMDD-020-front-badge.ext
+YYYYMMDD-002-shipping-box-rear.ext     YYYYMMDD-021-controls.ext
+YYYYMMDD-010-monitor-front.ext         YYYYMMDD-022-rear-label.ext
+YYYYMMDD-011-monitor-left.ext          YYYYMMDD-023-serial-date.ext
+YYYYMMDD-012-monitor-right.ext         YYYYMMDD-024-apple-marking-overall.ext
+YYYYMMDD-013-monitor-rear.ext          YYYYMMDD-025-apple-marking-detail.ext
+YYYYMMDD-014-monitor-top.ext
 ```
 
-## Photo-rights record
+For each photo set, record photographer, date, original filename, SHA-256,
+edits/crops, and chosen license (e.g., CC BY 4.0).
 
-For owner-made photographs, record:
+## Historical note
 
-- photographer;
-- capture date;
-- original filename;
-- SHA-256;
-- whether cropped/color-corrected;
-- chosen public license, if any.
+See [docs/peripherals/displays/sanyo/vm-4209.md](../../peripherals/displays/sanyo/vm-4209.md):
+the VM-4209 is a genuine late-1970s computer monitor (earliest dated specimen:
+Feb 1977; Apple asset-tagged unit: Apr 1978) that became closely paired with
+Apple-1 collections later on, though Apple did not bundle it in 1976.
 
-A recommended permissive choice for project documentation is **CC BY 4.0**,
-but the photographer should make that choice explicitly; no license is assumed
-by this template.
-
-## Historical context
-
-The VM-4209 research dossier is at
-[`../../peripherals/displays/sanyo/vm-4209.md`](../../peripherals/displays/sanyo/vm-4209.md).
-Its core historical finding is deliberately narrower than collector folklore:
-the VM-4209 is a genuine early personal-computer/data monitor with a documented
-Apple corporate association by the 1978 period and a strong later Apple-1
-collector association, but it has not been established as an Apple-supplied
-Apple-1 peripheral in 1976.
-
-## Accession fields to complete on arrival
+## Fields to fill on arrival
 
 | Field | Value |
 |---|---|
 | Date received | `UNFILLED` |
-| Manufacturer badge | `UNOBSERVED` |
-| Model on physical label | `UNOBSERVED` |
+| Front badge | `UNOBSERVED` |
+| Rear label model | `UNOBSERVED` |
 | Serial number | `UNOBSERVED` |
-| Manufacture date on physical label | `UNOBSERVED` |
+| Manufacture date | `UNOBSERVED` |
 | Voltage / frequency / wattage | `UNOBSERVED` |
 | Country of manufacture | `UNOBSERVED` |
-| Front controls present | `UNOBSERVED` |
+| Front controls | `UNOBSERVED` |
 | Apple marking/sticker present | `UNOBSERVED` |
-| Exact wording/graphics of Apple marking | `UNOBSERVED` |
-| Evidence of age/origin of Apple marking | `UNVERIFIED` |
-| Condition at receipt | `UNOBSERVED` |
-| Owner photographs captured | `NO` |
-| Photo manifest created | `NO` |
-
-## Preservation rule
-
-Leave uncertain fields `UNOBSERVED` or `UNVERIFIED`. Do not infer missing
-history from resemblance to auction examples.
+| Marking wording & condition | `UNOBSERVED` |
+| Overall receipt condition | `UNOBSERVED` |
+| Owner photos & manifest added | `NO` |

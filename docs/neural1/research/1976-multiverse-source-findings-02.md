@@ -4,7 +4,7 @@
 **Status:** source-upgrade note  
 **Purpose:** record newly located pre-cutoff retail and whole-system evidence relevant to March-1976 MULTIVERSE experiments.
 
-## Finding 1 — January 1976 BYTE provides a strong hobbyist-retail component snapshot
+## Finding 1: January 1976 BYTE provides a strong hobbyist-retail component snapshot
 
 A James Electronics advertisement in *BYTE*, January 1976, visibly lists period retail prices for several parts central to alternate Apple-1 designs.
 
@@ -29,7 +29,7 @@ This does not establish Apple's procurement cost.
 
 ---
 
-## Finding 2 — January 1976 BYTE also supplies broad glue-logic retail pricing
+## Finding 2: January 1976 BYTE also supplies broad glue-logic retail pricing
 
 A separate International Electronics Unlimited advertisement in the same issue lists a broad TTL catalog.
 
@@ -52,7 +52,7 @@ MULTIVERSE does not need an arbitrary flat "TTL chip cost" assumption. Candidate
 
 ---
 
-## Finding 3 — March 1976 BYTE supplies a contemporaneous complete-system comparator
+## Finding 3: March 1976 BYTE supplies a contemporaneous complete-system comparator
 
 The March 1976 issue advertises the Southwest Technical Products 6800 computer system.
 
@@ -71,13 +71,13 @@ https://vintageapple.org/byte/pdf/197603_Byte_Magazine_Vol_00-07_Cassette_Interf
 
 ### Consequence
 
-This should be stored as economic regime **R5 — whole-system contemporary market comparison**, not decomposed into unsupported component prices.
+This should be stored as economic regime **R5: whole-system contemporary market comparison**, not decomposed into unsupported component prices.
 
 It gives MULTIVERSE a period reference point for what a complete 6800-based system with monitor/serial infrastructure and memory cost immediately around the Apple-1 design date.
 
 ---
 
-## Finding 4 — the March-10 cutoff should remain strict
+## Finding 4: the March-10 cutoff should remain strict
 
 The Henry Ford holds an Apple 1 schematic explicitly dated **10 March 1976**.
 

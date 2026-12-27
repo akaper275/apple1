@@ -1,100 +1,63 @@
-# 7. Understand a local language model before connecting it
+# 7. Understand local language models
 
-A language model turns tokenized context into probable next tokens. Its text is
-not an execution trace. NEURAL1 turns selected output lines into constrained
-machine proposals and checks them independently. The model runs on the modern
-host; the virtual 6502 does not contain its weights.
+A language model maps tokenized text to probable next tokens. It runs on the
+modern host (laptop or Raspberry Pi 5); the virtual 6502 holds only the bytes
+the strict parser lets through.
 
-## The pieces of an inference stack
+## The inference stack
 
-| Piece | What it contributes |
+| Layer | Role |
 |---|---|
-| Model weights | Learned numerical parameters |
-| Tokenizer | Mapping between text and model-specific token sequences |
-| Runtime/provider | Loading, request handling, generation, and accounting |
-| Prompt/context | Current instructions, objective, and allowed observations |
-| Parser | The accepted proposal syntax |
-| World/evaluator | Deterministic execution and task criteria |
-| Recording | Exact requests/responses and their provenance |
+| Weights | Learned parameters (e.g., GGUF blobs) |
+| Tokenizer | Converts text to model-specific token IDs |
+| Runtime | Loads weights and runs generation (Ollama or `llama.cpp`) |
+| Prompt | Instructions, task contract, and allowed observations |
+| Parser | Strict filter accepting only valid WozMon commands |
+| Evaluator | Deterministic `py65` execution and memory/output checks |
+| Recording | Saved prompt/response/hash log for replay |
 
-Run L01 before confusing tokens with words, characters, or Apple-1 bytes. An
-Ollama reply can report prompt and output token counters; the adapter should
-retain them rather than estimate them from word count. The L01 counters are
-explicitly synthetic API metadata supplied by the mock.
+Run `L01` to see why token counts differ from word counts, character counts,
+and Apple-1 bytes.
 
-## Quantization and memory
+## Quantization and memory math
 
-A nominal weight estimate is parameter count times bits per parameter divided
-by eight. L02 computes 750,000,000 nominal bytes for 1.5 billion four-bit weights.
-That is not total process RAM. Quantization metadata/scales, activations, runtime
-buffers, and context/KV storage add overhead. A longer context can increase
-resource use. Measure the identified runtime rather than promising a model will
-fit from this arithmetic alone.
+Rough weight size is `parameters * bits / 8`: `L02` computes `750 MB` for
+1.5 billion 4-bit weights. Real process RAM runs higher once KV cache,
+quantization scales, activations, and runtime buffers are included, and grows
+with context length.
 
-A GGUF file is an artifact format; a quantization label is not a complete model
-identity. A friendly tag such as `latest` may change. A manifest digest and a
-weight digest identify different objects. L05 teaches that distinction without
-inventing licenses or qualified real-model metadata.
+Do not identify a model by a mutable tag like `:latest`. Pin both the Ollama
+manifest digest and GGUF weight digest (`L05`).
 
-## Context is not durable machine memory
+## Context vs. durable RAM
 
-A model's conversation can be reset while virtual RAM persists. That separation
-is an experimental factor in 4K MIND. Preserving a byte is easy to demonstrate;
-showing that a fresh model can recover its meaning needs an actual experiment.
-Run L03 and F15. Keep each agent's private observations separate even when
-agents share weights or an allowed RAM world.
+A model's conversation history can be cleared while virtual 6502 RAM stays
+intact (`L03`, `F15`). Keeping each agent's private transcript isolated while
+sharing one RAM space is the core mechanic behind `4K MIND` and `RAM REPUBLIC`.
 
-## Connect through a bounded interface
+## Talking to local Ollama
 
-The local Ollama API uses the loopback server, normally
-`http://localhost:11434/api`. `/api/tags` lists model records and digests;
-`/api/generate` accepts a model, prompt, generation options, and streaming choice.
-See the primary [API introduction](https://docs.ollama.com/api/introduction),
-[model-list endpoint](https://docs.ollama.com/api/tags), and
-[generation endpoint](https://docs.ollama.com/api/generate), checked October 27, 2026.
-The project adapter validates local endpoints and bounds requests.
+Ollama serves locally at `http://localhost:11434/api`: `/api/tags` returns
+installed models and digests; `/api/generate` and `/api/chat` run inference
+([API intro](https://docs.ollama.com/api/introduction),
+[tags](https://docs.ollama.com/api/tags),
+[generate](https://docs.ollama.com/api/generate)). `neural1/models.py` enforces
+loopback-only URLs, timeouts, and token caps (`F21`).
 
-F21 exercises the actual request constructor with a mock opener. It performs no
-inference. A real local run requires an installed provider, an available model,
-qualified registry identity, resource bounds, and retained recordings. This
-first edition used only retained Pi evidence in F16/L06. The expanded edition
-adds [fresh workstation and Pi recordings](../native/README.md) and offline
-re-evaluation labs. The workstation used a temporary loopback-only server with
-existing cached weights; it did not acquire a new model.
+For real workstation and Pi 5 runs, read [native/README.md](../native/README.md)
+and run `N01` (`F16` and `L06` also read saved Pi records). Notice how `N01`
+splits a tiny arithmetic health check (`2 + 2`) from the 6502 programming task:
+a model can answer `4` cleanly and still fail the strict WozMon task.
 
-On the already commissioned Pi, use `MODELS`, inspect the registry choice, and
-select a qualified ID with `MODEL model-id`; then use a bounded preset. Follow
-the recorded operator guide for its installed revision. Do not download models,
-change storage, or repeat commissioning merely to read this book.
+## Grading proposals
 
-## Work through a real response
-
-Read the [native walkthrough](../native/README.md), then run N01. Its arithmetic
-control and program task are separate questions. A correct arithmetic answer
-shows a responding runtime, while an unaccepted or truncated program response
-fails the declared machine task. Compare the exact prompt, raw text, accepted
-commands, write addresses, memory bytes and stop reason before reading the
-narrative conclusion.
-
-For a fresh run, record model/blob identities, provider API, runtime version,
-seed, sampling options, context/output bounds, source identities and resources.
-Use an authored positive control and an intentionally wrong candidate to test
-the evaluator itself. Retain failed attempts. Changing the prompt after a
-failure is a new condition, not a correction to the original record.
-
-## Evaluate the proposal
-
-L04 demonstrates that prose, assembly mnemonics, and host shell text do not
-become host actions. A syntactically accepted Monitor command can still implement
-the wrong behavior. L08 requires both an authored positive control and a failing
-negative control. A fixed seed is one input, not a guarantee of portability
-across different weights, runtime builds, sampling settings, or hardware.
+`L04` shows the strict parser rejecting prose, assembly mnemonics, and shell
+commands before anything touches RAM. `L08` pairs a passing positive control
+with a failing negative control to verify the grader itself.
 
 ## Practice
 
-Explain the complete path from prompt to accepted command to memory readback.
-Name at least one failure at each boundary. Then compare a fixed-response run,
-a mock-transport run, exact replay, and real-model inference. A good report labels
-which one actually happened.
+Trace one turn from prompt to parser to `py65` execution to memory readback,
+naming one failure mode at each handoff.
 
 [Textbook home](../README.md) · [Previous chapter](06-algorithms-basic-and-creative-computing.md) · [Next chapter](08-experiments-and-controls.md)

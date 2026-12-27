@@ -1,59 +1,36 @@
-# Apple-1 display and Sanyo monitor research
+# Apple-1 display & Sanyo monitor research
 
-This directory separates three questions that are often collapsed into one:
+Separates three questions that often get blurred together:
 
 1. What display hardware did Apple actually document for the Apple-1 in 1976?
 2. What is the documented history of Sanyo's VM-4092 and VM-4209 monitors?
-3. How did the VM-4209 later become visually associated with Apple-1 collections,
-   auctions, and exhibitions?
+3. How did the VM-4209 become visually linked with Apple-1 collections and auctions?
 
-The short answer is that Apple did **not** specify or supply a dedicated Apple-1
-monitor. The 1976 Apple-1 Operation Manual describes a general composite-video
-interface, names Motorola and Ball as example monitor manufacturers, and explains
-using a household television through an RF modulator. The Sanyo VM-4209 is a
-real early personal-computing/data-display monitor, documented by surviving
-specimens in 1977 and in computer-market advertising by early 1978. A surviving
-April 1978 VM-4209 carries Apple property markings. None of that establishes that
-Apple supplied VM-4209s with Apple-1 computers in 1976.
+**Short answer:** Apple didn't supply a dedicated monitor in 1976. The Operation
+Manual describes a composite-video interface, mentions Motorola and Ball as
+examples, and explains using a TV with an RF modulator. The Sanyo VM-4209 is a
+real early data monitor (surviving 1977 units, early-1978 ads, and an April 1978
+unit with Apple property markings) — which still doesn't prove Apple shipped
+VM-4209s with Apple-1 boards in 1976.
 
-## Research files
+## Files
 
-- [Apple-1 display history](apple1-display-history.md)
-- [Evidence ledger](evidence-ledger.md)
-- [Visual chronology](visual-chronology.md)
-- [Image and document rights ledger](image-rights-ledger.md)
-- [Open research questions](open-research.md)
-- [Prepared archival requests](research-requests.md)
-- [Source register](sources.md)
-- [Validation record](validation.md)
-- [Sanyo VM-4092](sanyo/vm-4092.md)
-- [Sanyo VM-4209](sanyo/vm-4209.md)
-- [Sanyo model relationship](sanyo/model-lineage.md)
-- [Sanyo and Apple](sanyo/apple-relationship.md)
+- **Narrative & timeline:** [Apple-1 display history](apple1-display-history.md), [Visual chronology](visual-chronology.md)
+- **Sanyo deep dive:** [VM-4092](sanyo/vm-4092.md), [VM-4209](sanyo/vm-4209.md), [Model lineage](sanyo/model-lineage.md), [Sanyo & Apple](sanyo/apple-relationship.md)
+- **Ledgers & open leads:** [Evidence ledger](evidence-ledger.md), [Image rights ledger](image-rights-ledger.md), [Source register](sources.md), [Open questions](open-research.md), [Archival requests](research-requests.md), [Validation](validation.md)
 
 ## Evidence labels
 
-Every consequential claim should be understandable without guessing how strong
-its support is.
-
 | Label | Meaning |
 |---|---|
-| `CONFIRMED-PRIMARY` | Direct contemporary document or physical-object record supports the claim. |
-| `CONFIRMED-INSTITUTIONAL` | Museum/archive catalog record directly supports the claim. |
-| `STRONG-PROVENANCE` | Specific surviving artifact or original-owner chain supports it, but a contemporary transaction document is absent. |
-| `SECONDARY` | Later scholarly, collector, auction, or institutional narrative. Useful, but not primary evidence. |
-| `INFERENCE` | Reasoned from cited evidence and explicitly identified as inference. |
-| `UNVERIFIED` | Plausible or repeated claim for which the needed primary evidence has not been located. |
-| `REJECTED` | Evidence reviewed contradicts the claim or its cited support does not establish it. |
+| `CONFIRMED-PRIMARY` | Direct contemporary document or physical object |
+| `CONFIRMED-INSTITUTIONAL` | Museum or archive catalog record |
+| `STRONG-PROVENANCE` | Surviving artifact or original-owner chain without contemporary receipt |
+| `SECONDARY` | Later scholarly, collector, or auction narrative |
+| `INFERENCE` | Explicitly reasoned from cited evidence |
+| `UNVERIFIED` | Plausible claim lacking primary evidence so far |
+| `REJECTED` | Contradicted by reviewed evidence |
 
-## Boundaries
-
-This research documents history and provenance. It does not authorize powering,
-opening, servicing, recapping, probing, modifying, or connecting any vintage CRT.
-CRT monitors can retain dangerous voltages after power is removed. Technical
-manuals are linked for historical reference only.
-
-External photographs and scans are not copied into this repository unless their
-reuse status is recorded in [image-rights-ledger.md](image-rights-ledger.md).
-Where rights are unclear or restricted, the repository links to the source rather
-than republishing the image.
+*Note: CRT monitors can hold dangerous voltages after unplugging — this folder is
+historical research only. External photos without cleared reuse rights are
+linked rather than copied (see [image-rights-ledger.md](image-rights-ledger.md)).*

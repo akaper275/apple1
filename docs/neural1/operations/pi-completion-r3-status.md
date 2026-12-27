@@ -1,5 +1,7 @@
 # Revision 3 execution status
 
+> **Historical snapshot (pre-deployment):** Superseded by [pi-closeout-2026-09-10.md](pi-closeout-2026-09-10.md) and [docs/STATUS.md](../../STATUS.md).
+
 This is the preserved pre-deployment checkpoint. It is superseded by
 [native Pi acceptance](pi-acceptance-2026-09-10.md), which records the installed
 application, actual Pi runs and remaining preservation work.

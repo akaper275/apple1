@@ -4,7 +4,7 @@
 **Status:** source-upgrade note  
 **Purpose:** record evidence that changes how MULTIVERSE must model market prices, sales channels, and Apple production economics.
 
-## Finding 1 — market price is time-dependent even across adjacent months
+## Finding 1: market price is time-dependent even across adjacent months
 
 SWTPC advertisements in consecutive BYTE issues show a material change in the advertised price of the 6800 system:
 
@@ -38,7 +38,7 @@ For systems and rapidly falling semiconductors, exact monthly cutoff can materia
 
 ---
 
-## Finding 2 — sales channel can differ dramatically in the same month
+## Finding 2: sales channel can differ dramatically in the same month
 
 The January 1976 BYTE issue contains both a direct JOLT manufacturer advertisement and a JAMES Electronics reseller advertisement.
 
@@ -70,7 +70,7 @@ MULTIVERSE should be able to run channel-sensitive worlds rather than pretending
 
 ---
 
-## Finding 3 — a close March-1976 complete-system comparator exists
+## Finding 3: a close March-1976 complete-system comparator exists
 
 The March 1976 BYTE issue advertises the Micro-Sphere 200 at $860, completely assembled and tested, with:
 
@@ -95,7 +95,7 @@ A capability-vector normalization layer is mandatory for R5 comparisons.
 
 ---
 
-## Finding 4 — Apple-specific supplier cash-flow evidence exists
+## Finding 4: Apple-specific supplier cash-flow evidence exists
 
 A surviving Apple Computer Company check dated July 15, 1976 is payable to Kierulff Electronics for $3,430 and signed by Steve Jobs and Steve Wozniak. The auction catalog identifies the payment as being for Apple-1 parts.
 
@@ -113,7 +113,7 @@ The correct next target is the associated Kierulff invoice/statement/purchase or
 
 ---
 
-## Finding 5 — Cramer and Kierulff need to be modeled separately
+## Finding 5: Cramer and Kierulff need to be modeled separately
 
 Apple-1 Registry historical material states that Jobs obtained the original production components from Cramer Electronics on net-30 terms backed by the Byte Shop order.
 
@@ -132,7 +132,7 @@ The commercial ledger should preserve distinct supplier events and evidence clas
 
 ---
 
-## Finding 6 — primary Apple advertising confirms the base configuration, but not yet the $120 RAM upgrade
+## Finding 6: primary Apple advertising confirms the base configuration, but not yet the $120 RAM upgrade
 
 1976 Apple advertising explicitly gives:
 
@@ -150,7 +150,7 @@ Representative source trail:
 - Apple-1 Registry advertising archive: https://www.apple1registry.com/en/soft.html
 - period Interface Age ad scans and surviving auction material.
 
-The current primary advertising evidence reviewed in this pass does **not** visibly state the commonly repeated $120 price for the second 4K.
+The current primary advertising evidence reviewed in this review does **not** visibly state the commonly repeated $120 price for the second 4K.
 
 ### Consequence
 

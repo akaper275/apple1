@@ -19,7 +19,7 @@ These records must not leak backwards into blind design-world knowledge unless a
 
 ---
 
-## COM-001 — Apple check No. 1 / PCB layout
+## COM-001: Apple check No. 1 / PCB layout
 
 **Date:** 1976-03-16  
 **Amount:** $500  
@@ -35,7 +35,7 @@ This is a real Apple development cost, not a per-unit PCB fabrication price. It 
 
 ---
 
-## COM-002 — Byte Shop purchase order
+## COM-002: Byte Shop purchase order
 
 **Order:** 50 assembled Apple-1 computers  
 **Unit price to Apple:** $500  
@@ -59,7 +59,7 @@ It does **not** directly establish Apple's component cost or gross margin.
 
 ---
 
-## COM-003 — Retail price / base memory
+## COM-003: Retail price / base memory
 
 **Retail price:** $666.66  
 **Base RAM:** 4K  
@@ -75,7 +75,7 @@ Do not represent the base retail product as necessarily populated with all 16 DR
 
 ---
 
-## COM-004 — Additional 4K / $120
+## COM-004: Additional 4K / $120
 
 **Claim:** additional 4K RAM cost $120  
 **Status:** secondary-corroborated / primary price sheet still sought
@@ -84,7 +84,7 @@ Do **not** promote this to the authoritative commercial ledger until a period Ap
 
 ---
 
-## COM-005 — Apple Cassette Interface
+## COM-005: Apple Cassette Interface
 
 **Retail price:** $75  
 **Evidence class:** surviving invoice / historical documentation
@@ -100,7 +100,7 @@ The ACI remains outside the Apple-1 baseboard BOM comparison unless an experimen
 
 ---
 
-## COM-006 — Kierulff Electronics parts payment
+## COM-006: Kierulff Electronics parts payment
 
 **Date:** 1976-07-15  
 **Amount:** $3,430  
@@ -120,7 +120,7 @@ This establishes a real production-era electronics-distributor expenditure. It d
 
 ---
 
-## COM-007 — Ricketts direct Apple transaction
+## COM-007: Ricketts direct Apple transaction
 
 **Date:** 1976-07-27  
 **Payment:** $600 to Apple Computer  
@@ -134,7 +134,7 @@ This is evidence of a real direct Apple-1-era transaction, but must not replace 
 
 ---
 
-## COM-008 — March 1976 Apple bank statement / prototype-business spending
+## COM-008: March 1976 Apple bank statement / prototype-business spending
 
 **Statement period:** March 1976  
 **Evidence class:** surviving Apple Wells Fargo account statement; auction-house catalog record
@@ -162,7 +162,7 @@ The small electronics-distributor payments demonstrate real March procurement ac
 
 ---
 
-## COM-009 — Santa Clara Circuits production PCB payment
+## COM-009: Santa Clara Circuits production PCB payment
 
 **Date:** 1976-07-01  
 **Amount:** $673.36  
@@ -183,7 +183,7 @@ It creates a high-value archival target: the corresponding Santa Clara Circuits 
 
 ---
 
-## COM-010 — July 1976 Apple bank statement / production cash-flow map
+## COM-010: July 1976 Apple bank statement / production cash-flow map
 
 **Statement period:** July 1976  
 **Total checking-account debits:** $6,756.14  
@@ -211,7 +211,7 @@ Preserve individual checks as vendor-payment observations. Do **not** sum every 
 
 ---
 
-## COM-011 — Elmar Electronics production-era payment
+## COM-011: Elmar Electronics production-era payment
 
 **Date:** 1976-07-16  
 **Amount:** $10.52  
@@ -228,7 +228,7 @@ Classification: **electronics-vendor payment / component use plausible, line ite
 
 ---
 
-## COM-012 — Quement Electronics production-era payment
+## COM-012: Quement Electronics production-era payment
 
 **Date:** 1976-07-16  
 **Amount:** $24.75  
@@ -249,15 +249,15 @@ Classification: **electronics-vendor payment / component use plausible, line ite
 
 The research system should distinguish at least:
 
-- `DESIGN_1976_03_10` — blind architecture/design knowledge cutoff;
-- `STARTUP_FINANCE_1976_03` — primary bank-statement evidence including Cantin, Ramlor, Elmar, Zack;
-- `PCB_LAYOUT_1976_03_16` — documented $500 layout expenditure;
-- `BYTE_SHOP_ORDER_1976_SPRING` — 50 units x $500 wholesale;
-- `PRODUCTION_PCB_1976_07_01` — $673.36 Santa Clara Circuits payment;
-- `PRODUCTION_1976_07_15` — $3,430 Kierulff parts payment;
-- `PRODUCTION_CASHFLOW_1976_07` — July bank-statement vendor map;
-- `APPLE1_RETAIL_1976` — $666.66 / 4K configuration;
-- `YEAR_END_1976_12_31` — later-1976 component and market comparison world.
+- `DESIGN_1976_03_10`: blind architecture/design knowledge cutoff;
+- `STARTUP_FINANCE_1976_03`: primary bank-statement evidence including Cantin, Ramlor, Elmar, Zack;
+- `PCB_LAYOUT_1976_03_16`: documented $500 layout expenditure;
+- `BYTE_SHOP_ORDER_1976_SPRING`: 50 units x $500 wholesale;
+- `PRODUCTION_PCB_1976_07_01`: $673.36 Santa Clara Circuits payment;
+- `PRODUCTION_1976_07_15`: $3,430 Kierulff parts payment;
+- `PRODUCTION_CASHFLOW_1976_07`: July bank-statement vendor map;
+- `APPLE1_RETAIL_1976`: $666.66 / 4K configuration;
+- `YEAR_END_1976_12_31`: later-1976 component and market comparison world.
 
 # Derived commercial metrics permitted now
 

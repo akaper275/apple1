@@ -9,10 +9,10 @@ The Apple Computer Company drawing `00101 Rev A` is a primary historical design 
 
 MULTIVERSE must therefore preserve at least four layers:
 
-1. `DRAWING_00101_REV_A` — what Apple's published schematic shows.
-2. `PRODUCTION_AS_BUILT` — topology reconstructed from the production PCB / high-confidence board evidence.
-3. `PRODUCTION_POPULATION` — vendor/package/date-code realization on a specific original board or batch.
-4. `LATER_STATE` — repairs, replacements, upgrades, or collector-era changes.
+1. `DRAWING_00101_REV_A`: what Apple's published schematic shows.
+2. `PRODUCTION_AS_BUILT`: topology reconstructed from the production PCB / high-confidence board evidence.
+3. `PRODUCTION_POPULATION`: vendor/package/date-code realization on a specific original board or batch.
+4. `LATER_STATE`: repairs, replacements, upgrades, or collector-era changes.
 
 Do not silently 'correct' the primary drawing. Record a discrepancy object instead.
 
@@ -22,15 +22,15 @@ Do not silently 'correct' the primary drawing. Record a discrepancy object inste
 
 Apple Computer Company, Drawing No. `00101`, Rev A:
 
-- Sheet 1 of 3 — Terminal Section;
-- Sheet 2 of 3 — Processor Section;
-- Sheet 3 of 3 — Power Supply.
+- Sheet 1 of 3: Terminal Section;
+- Sheet 2 of 3: Processor Section;
+- Sheet 3 of 3: Power Supply.
 
 Title-block evidence:
 
-- design engineer: S. Wozniak — 3-10-76;
-- project engineer: S. Jobs — 3-10-76;
-- drawn by R. Wayne — 4-2-76 on production drawing sheets;
+- design engineer: S. Wozniak: 3-10-76;
+- project engineer: S. Jobs: 3-10-76;
+- drawn by R. Wayne: 4-2-76 on production drawing sheets;
 - Rev A / released for production on the large schematic sheets.
 
 The Henry Ford preserves the Apple-1 schematic as a March 10, 1976 artifact.
@@ -50,20 +50,20 @@ Source:
 
 https://www.willegal.net/appleii/apple1-hardware.htm
 
-## DVA-001 — A2 PROM address A7
+## DVA-001: A2 PROM address A7
 
 Willegal reports that address line 7 is connected to pin 15 of the PROM at location A2 on the actual board.
 
 **Layer affected:** processor section netlist.  
 **Policy:** preserve the original drawing connection separately from the reconstructed as-built connection.
 
-## DVA-002 — A2 PROM address A1
+## DVA-002: A2 PROM address A1
 
 Willegal reports that address line 1 is connected to pin 6 of PROM A2 on the actual board.
 
 **Layer affected:** processor section netlist.
 
-## DVA-003 — counter inputs are not all bussed as drawing implies
+## DVA-003: counter inputs are not all bussed as drawing implies
 
 Willegal reports floating/unbussed inputs on the actual board at:
 
@@ -76,7 +76,7 @@ Willegal reports floating/unbussed inputs on the actual board at:
 
 This is especially important for simulation because replacing a floating TTL input with an explicit logic level can change timing/behavior.
 
-## DVA-004 — VINH naming inconsistency
+## DVA-004: VINH naming inconsistency
 
 The drawing uses `/VINH` in one location and `VINH` in another for what Willegal identifies as the same signal.
 
@@ -84,7 +84,7 @@ The drawing uses `/VINH` in one location and `VINH` in another for what Willegal
 
 The authoritative source record should retain the labels exactly as drawn, plus a normalized-net identity used by the simulator.
 
-## DVA-005 through DVA-009 — 6800/6501 option area
+## DVA-005 through DVA-009: 6800/6501 option area
 
 Willegal reports several differences between the published 6800 option circuit and the actual board, including:
 

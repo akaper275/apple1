@@ -1,18 +1,13 @@
-# Visual assets
+# Display visual assets
 
-The display-history dossier currently uses externally hosted historical images
-from Wikimedia Commons in `../visual-chronology.md` rather than duplicating
-binary media in the repository through this documentation update.
+`../visual-chronology.md` embeds only rights-cleared Wikimedia Commons images
+by URL rather than duplicating large scans in Git:
 
-Only images whose rights were reviewed are embedded:
+- Oct. 1976 Apple-1 ad (US public domain)
+- Dec. 1977 Apple II ad pages (US public domain)
+- 2023 Computer History Museum Apple-1 photo by The wub (CC BY-SA 4.0)
 
-- 1976 Apple-1 advertisement — U.S. public-domain status recorded by Commons;
-- December 1977 Apple II advertisement pages — U.S. public-domain status
-  recorded by Commons;
-- 2023 Apple-1 museum photograph by The wub — CC BY-SA 4.0.
-
-Sanyo museum/auction/seller photographs are intentionally **not** copied because
-reuse permission was not established. See `../image-rights-ledger.md`.
-
-Future owner-made photographs of the acquired VM-4209 should be recorded under
-`../../../collection/sanyo-vm-4209-1979/` with an explicit license.
+Rights-restricted museum, auction, and seller Sanyo photos stay link-only
+([`../image-rights-ledger.md`](../image-rights-ledger.md)). Future owner-taken
+photos of our 1979 VM-4209 will live under
+[`../../../collection/sanyo-vm-4209-1979/`](../../../collection/sanyo-vm-4209-1979/README.md).

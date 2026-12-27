@@ -1,89 +1,72 @@
-# Read the CF-card library
+# CF-card library
 
-The original Lexar card now holds the reviewed lesson library, saved BASIC
-programs, full teaching supplements and the six programs supplied with it.
-The October 28 edition contains **386 files**. Its complete readback matches
-the checked build. [Inventory and evidence](../cf-card/AUDIT-2026-10-28.md).
+The Lexar CompactFlash card holds the October 28 combined edition: **386 files**
+combining 50 core books, six saved BASIC programs, 319 supplemental readers,
+an exact host source archive, and all six original card programs untouched.
+Full readback matches the verified build ([audit](../cf-card/AUDIT-2026-10-28.md)).
 
-## Start with the main books
+## Reading the main books on hardware
 
-On a working Replica 1 Plus/CFFA1, using its keyboard:
+On a working Replica 1 Plus with CFFA1:
 
-1. From Monitor, enter `9000R` for the CFFA1 menu.
-2. Use `P` with an empty name for the root, then `P` with `EDUCATION`.
-3. Use `L` to load `READER`; accept its `$0800` address.
-4. Use `Q` to return to Monitor, then enter `0800R`.
-5. Begin with book **00**. Use **N** next, **P** back, **A** answers,
-   **M** then a number **00–49** to choose, or **Q** to exit.
+1. From Monitor, enter `9000R` to open the CFFA1 menu.
+2. Press `P` with an empty name for root, then `P` with `EDUCATION`.
+3. Press `L` to load `READER` at `$0800`.
+4. Press `Q` to return to Monitor, then run `0800R`.
+5. Start at book **00**. Controls: **N** next, **P** back, **A** answers,
+   **M** + **00–49** to jump to a book, **Q** quit.
 
-The main reader loads each selected book. The 50 books include all 42 lesson
-readings, activities, text worksheets and answers, six lab guides, the index
-and the 39-plate board atlas. The [core page sources](../cf-card/education/pages/)
-and [reader contract](../software/card-reader/README.md) explain what was built.
+The 50 books cover all 42 lesson readings, activities, worksheets, and answers,
+six lab guides, the index, and the 39-plate board atlas. See
+[core page sources](../cf-card/education/pages/) and the
+[reader contract](../software/card-reader/README.md).
 
-## Find the full supporting material
+## Card folders & online mirrors
 
-| You want to read | Card folder | Online route |
+| Contents | Card folder | Repo path |
 |---|---|---|
-| All 15 textbook chapters and course guides | `TEXTBOOK` | [Textbook](../docs/textbook/README.md) |
-| All 42 worked companions | `WORKED` | [Lesson index](../docs/field-library/README.md) |
-| Complete additional labs and their captured outputs | `FEATURES`, `RUNS` | [All 110 examples](../docs/textbook/coverage.md) |
-| Teacher guide, worksheets, visitor tours and annotations | `TEACHERS` | [Teacher material](../docs/field-library/teacher-materials/README.md) |
-| Full source/status notes, shared citations and glossary | `NOTES`, `REFERENCE` | [Review and source records](../docs/field-library/review/README.md) |
-| Text art and portal | `ART` | [Artwork](../art/README.md) |
-| Existing line-input RAM demonstrations | `RAMDEMOS` | [Program guide](../software/ram-only/README.md) |
-| Exact code, text, figures, tools and tests | `HOSTSRC` | [Download the built package](../cf-card/releases/README.md) |
+| 15 textbook chapters & course guides | `TEXTBOOK` | [Textbook](../docs/textbook/README.md) |
+| 42 worked lesson companions | `WORKED` | [Field Library](../docs/field-library/README.md) |
+| Feature labs & captured outputs | `FEATURES`, `RUNS` | [All 110 examples](../docs/textbook/coverage.md) |
+| Teacher guides, worksheets, tours, annotations | `TEACHERS` | [Teacher material](../docs/field-library/teacher-materials/README.md) |
+| Source notes, citations, glossary | `NOTES`, `REFERENCE` | [Review records](../docs/field-library/review/README.md) |
+| ASCII art & portal | `ART` | [Artwork](../art/README.md) |
+| Line-input RAM demos | `RAMDEMOS` | [Program guide](../software/ram-only/README.md) |
+| Exact host source archive | `HOSTSRC` | [Built releases](../cf-card/releases/README.md) |
 
-For a supplemental reader, enter `9000R`, select the root with an empty `P`,
-then choose its folder with `P`. Load `INDEX` with `L`, accept **`$1000`**,
-leave the CFFA menu with `Q`, and enter **`1000R`**. The index lists the files
-to load next. These readers use **Space** next, **B** back and **Q** exit.
-The root `START.HERE` overview uses this same `$1000` sequence.
+To open a supplemental reader (or root `START.HERE`): from `9000R`, set root
+with an empty `P`, enter the folder with `P`, load `INDEX` with `L` at
+**`$1000`**, quit with `Q`, and run **`1000R`**. Controls: **Space** next,
+**B** back, **Q** exit.
 
-`SOURCE.ZIP` and `BUILD.JSON` are **offboard data**, not loadable books or
-programs. Extract them on a modern computer with CiderPress. The ZIP preserves
-exact spelling, case-sensitive code, links and PNG/GIF figures. Display copies
-use uppercase glyphs and `!` borders. Python and local-model inference run on
-the host. Model weights and the large scanned-manual collection remain host
-resources. [Full loading and reconstruction guide](../cf-card/DEPLOYMENT.md).
+`SOURCE.ZIP` and `BUILD.JSON` under `HOSTSRC` are host-side files (extract on a
+modern computer with CiderPress) preserving exact case-sensitive source, links,
+and PNG/GIF figures. Full rebuild instructions: [cf-card/DEPLOYMENT.md](../cf-card/DEPLOYMENT.md).
 
-## Run the saved BASIC lessons
+## Saved BASIC programs & original files
 
-`BASICLABS` contains **HELLO, CONVERT, SUM, SORT, QUIZ and PATTERN** as genuine
-CFFA1 BA1 files. Follow **BASICGUIDE** in the main reader and the
-[Integer BASIC reference](../docs/textbook/reference/basic.md) for startup and
-saved-program loading. These files restore BASIC state; cold-starting BASIC
-after loading would clear the program. Save your work before starting the
-book reader, which replaces the same RAM region.
+- **`BASICLABS`:** `HELLO`, `CONVERT`, `SUM`, `SORT`, `QUIZ`, and `PATTERN`
+  saved as CFFA1 `BA1` files. Load via **BASICGUIDE** or
+  [docs/textbook/reference/basic.md](../docs/textbook/reference/basic.md)
+  (warm-start BASIC after loading; cold-starting clears RAM, and launching the
+  book reader overwrites the same RAM region).
+- **Six untouched originals:** `UTILITIES` (BASIC + CFFA ROM/flasher/updater)
+  and `GAMES` (Lunar, Star Trek) are preserved verbatim
+  ([hashes & downloads](../cf-card/original/README.md)). Full original disk
+  image stays in Git LFS.
 
-## The six original programs
+## Verification summary
 
-`UTILITIES` retains BASIC and the CFFA ROM/flasher/updater artifacts. `GAMES`
-retains Lunar and Star Trek. All six are unchanged and
-[individually downloadable with hashes and ProDOS metadata](../cf-card/original/README.md).
-Maintenance files are preserved legacy objects, not lesson launchers. The
-original full card image remains separately preserved in Git LFS.
+- All **3,374 pages** (1,468 core + 1,906 supplemental) built and verified.
+- Real CFFA1 v1.1 ROM loaded all 321 supplemental binaries on the virtual card
+  with zero card writes; all six saved BASIC programs restored and ran cleanly.
+- Physical Lexar card was backed up, updated, flushed, reopened, and read back
+  byte-for-byte with original files and blocks outside volume 1 untouched.
 
-## What is verified
+Physical display, keyboard, and serial trials on the Replica 1 Plus stay
+tracked in [issue #15](https://github.com/akaper275/apple1/issues/15)
+([handoff](../cf-card/HARDWARE-HANDOFF.md)) and
+[issue #17](https://github.com/akaper275/apple1/issues/17)
+([repair plan](../docs/hardware/replica-repair-plan.md)).
 
-- All **3,374 pages**: 1,468 main-library pages and 1,906 supplemental pages.
-- The actual CFFA1 ROM loaded all 321 supplemental binaries, including the two
-  RAM demonstrations, on the virtual card. All six BASIC programs restored and
-  ran after their saved state was cleared. The readers made zero card writes.
-- The source archive extracted correctly and reproduced all **110 examples**.
-  The combined repository passed **498 tests**.
-- The physical CF card was backed up, updated, flushed, reopened and read in
-  full. Both independent filesystem checks passed; original bytes, metadata,
-  allocated data blocks and the area beyond the first volume remain unchanged.
-
-These storage and firmware-model results do not establish display, keyboard,
-timing, electrical or serial operation on the physical Replica. That acceptance
-remains open, alongside the [physical integration record](../docs/STATUS.md#physical-replica-and-propeller).
-The [next-agent handoff](../cf-card/HARDWARE-HANDOFF.md) gives the exact remaining
-reader/BASIC trials, photo/video checklist and publication steps for the finished
-setup. The card installation is complete; the serial fault remains separate in
-[repair issue #17](https://github.com/akaper275/apple1/issues/17) and the
-[bounded repair plan](../docs/hardware/replica-repair-plan.md).
-
-[Wiki home](Home.md) · [Builder guide](For-Builders.md) ·
-[Installation audit](../cf-card/AUDIT-2026-10-28.md)
+[Wiki home](Home.md) · [Builder guide](For-Builders.md) · [Oct 28 audit](../cf-card/AUDIT-2026-10-28.md)

@@ -10,7 +10,7 @@ images or complete documents. Media rights are reviewed separately in
 
 ## Apple / Apple-1 primary and institutional sources
 
-### A1 — Apple-1 Operation Manual, 1976
+### A1: Apple-1 Operation Manual, 1976
 
 - **Type:** contemporary Apple technical documentation
 - **Host:** Computer History Museum archive
@@ -22,7 +22,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Reuse:** link and short quotation/paraphrase only; no redistribution license
   for the complete scan was established in this review.
 
-### A2 — Apple-1 Registry, Peripherals
+### A2: Apple-1 Registry, Peripherals
 
 - **Type:** specialist secondary reference / registry
 - **URL:** https://www.apple1registry.com/en/peripherals.html
@@ -33,7 +33,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Reuse:** link/paraphrase. Do not copy Registry imagery without separate
   permission/license review.
 
-### A3 — Sotheby's 2026 original-owner Apple-1 listing
+### A3: Sotheby's 2026 original-owner Apple-1 listing
 
 - **Type:** auction provenance / secondary artifact record
 - **URL:** https://www.sothebys.com/en/buy/auction/2026/history-of-science-technology-2/apple-1-computer?locale=en
@@ -43,7 +43,7 @@ images or complete documents. Media rights are reviewed separately in
   document.
 - **Reuse:** link/paraphrase only; photographs not licensed here.
 
-### A4 — The Henry Ford, Apple 1 Computer, 1976
+### A4: The Henry Ford, Apple 1 Computer, 1976
 
 - **Type:** museum object record
 - **URL:** https://www.thehenryford.org/collections/explore/artifact/400080
@@ -52,7 +52,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Does not support:** original 1976 monitor pairing.
 - **Reuse:** object metadata can be cited; image reuse not assumed.
 
-### A5 — Christie's, “The first Apple computer” collection
+### A5: Christie's, “The first Apple computer” collection
 
 - **Type:** auction/collection catalog
 - **URL:** https://onlineonly.christies.com/s/shoulders-giants-making-modern-world/first-apple-computer-50/70080
@@ -60,7 +60,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Does not support:** original 1976 acquisition with that Apple-1.
 - **Reuse:** link/paraphrase only; photographs not licensed here.
 
-### A6 — Retrocomputing Stack Exchange monitor discussion
+### A6: Retrocomputing Stack Exchange monitor discussion
 
 - **Type:** community secondary discussion
 - **URL:** https://retrocomputing.stackexchange.com/questions/11281/did-apple-bundle-a-specific-monitor-with-the-apple-ii-for-schools
@@ -69,7 +69,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Caution:** this research did not recover an authenticated primary ad from the
   cited chain. The claim therefore remains `UNVERIFIED`.
 
-### A7 — Apple II advertisement, December 1977 BYTE
+### A7: Apple II advertisement, December 1977 BYTE
 
 - **Type:** contemporary Apple advertisement; public-domain scan in U.S.
 - **Page 1:** https://commons.wikimedia.org/wiki/File:Apple_II_advertisement_Dec_1977_page_1.jpg
@@ -80,7 +80,7 @@ images or complete documents. Media rights are reviewed separately in
   States because it was published without a separate copyright notice. Other
   jurisdictions may differ. See image-rights ledger.
 
-### A8 — V&A digital-design collecting interview, 2020
+### A8: V&A digital-design collecting interview, 2020
 
 - **Type:** institutional secondary statement
 - **URL:** https://ejournals.eu/pliki_artykulu_czasopisma/pelny_tekst/cc7260c2-efca-4fa9-bc57-70bcffe247e5/pobierz
@@ -91,14 +91,14 @@ images or complete documents. Media rights are reviewed separately in
 
 ## Sanyo sources
 
-### S1 — Jimmy Grewal collection inventory
+### S1: Jimmy Grewal collection inventory
 
 - **Type:** private collector specimen inventory
 - **URL:** https://www.jimmygrewal.com/collection/
 - **Supports:** VM-4209 specimens listed as February 1977 and November 1977.
 - **Caution:** not a Sanyo factory production record.
 
-### S2 — Sanyo VM-4209 service manual, Internet Archive
+### S2: Sanyo VM-4209 service manual, Internet Archive
 
 - **Type:** scan of manufacturer service literature
 - **URL:** https://archive.org/details/manual_VM4209_SM_SANYO_EN
@@ -109,14 +109,14 @@ images or complete documents. Media rights are reviewed separately in
   to U.S. units.
 - **Reuse:** no republication license established; link only.
 
-### S3 — Smithsonian Sanyo VM-4092 object
+### S3: Smithsonian Sanyo VM-4092 object
 
 - **Type:** museum physical-object record
 - **URL:** https://americanhistory.si.edu/collections/object/nmah_1318801
 - **Supports:** label dates monitor February 1976; donor used it with IMSAI 8080.
 - **Rights:** object page states usage conditions apply; image not copied.
 
-### S4 — Smithsonian VM-4092 service-manual collection
+### S4: Smithsonian VM-4092 service-manual collection
 
 - **Type:** museum documentation record
 - **URL:** https://americanhistory.si.edu/collections/object/nmah_1371308
@@ -124,7 +124,7 @@ images or complete documents. Media rights are reviewed separately in
   manual and a revised manual.
 - **Rights:** link to catalog metadata; do not assume scan/image reuse rights.
 
-### S5 — Applefritter, VM-4092 vs VM-4209 discussion
+### S5: Applefritter, VM-4092 vs VM-4209 discussion
 
 - **Type:** collector/restorer testimony and physical observations
 - **URL:** https://www.applefritter.com/content/differences-between-sanyo-vm-4209-and-vm-4092-monitor
@@ -132,7 +132,7 @@ images or complete documents. Media rights are reviewed separately in
   with original-owner Sol-20; observed model differences and date overlap.
 - **Caution:** not factory literature or transaction-level documentation.
 
-### S6 — Ohio Scientific Challenger advertisement, BYTE May 1977
+### S6: Ohio Scientific Challenger advertisement, BYTE May 1977
 
 - **Type:** contemporary computer advertisement
 - **URL:** https://www.worldradiohistory.com/Archive-Byte/70s/Byte-1977-05.pdf
@@ -140,13 +140,13 @@ images or complete documents. Media rights are reviewed separately in
   **Sanyo monitor** for 16 lines x 64 characters at 2400 baud.
 - **Does not support:** monitor model number.
 
-### S7 — Micro Systems Development advertisement, BYTE January 1978
+### S7: Micro Systems Development advertisement, BYTE January 1978
 
 - **Type:** contemporary computer advertisement
 - **URL:** https://vintageapple.org/byte/pdf/197801_Byte_Magazine_Vol_03-01_The_Brains_of_Men_and_Machines.pdf
 - **Supports:** explicit `Sanyo Monitor (VM4209) $150` listing.
 
-### S8 — April 1978 Apple-property VM-4209, RR Auction
+### S8: April 1978 Apple-property VM-4209, RR Auction
 
 - **Type:** auction provenance / physical-marking documentation
 - **URL:** https://www.rrauction.com/auctions/lot-detail/344052206157016-1978-apple-monitor-by-sanyo/
@@ -155,27 +155,27 @@ images or complete documents. Media rights are reviewed separately in
 - **Does not support:** Apple acquisition date, department, or Apple-1 use.
 - **Rights:** auction photos not copied; no reuse grant found.
 
-### S9 — Computer Warehouse advertisement, BYTE May 1978
+### S9: Computer Warehouse advertisement, BYTE May 1978
 
 - **Type:** contemporary computer-market advertisement
 - **URL:** https://vintageapple.org/byte/pdf/197805_Byte_Magazine_Vol_03-05_Graphics_in_Depth.pdf
 - **Supports:** explicit new 9-inch Sanyo VM-4209 at $160 amid personal computer
   equipment.
 
-### S10 — Itty Bitty Machine Company Winter 1977 catalog
+### S10: Itty Bitty Machine Company Winter 1977 catalog
 
 - **Type:** contemporary computer catalog
 - **URL:** https://www.thebattles.net/oddments/ibmc/The_itty_bitty_machine_company_Winter_1977_Catalog.pdf
 - **Supports:** continued VM-4092 computer-market availability during the same
   general period VM-4209 existed.
 
-### S11 — BYTE January 1979 advertisement
+### S11: BYTE January 1979 advertisement
 
 - **Type:** contemporary computer advertisement
 - **URL:** https://www.worldradiohistory.com/Archive-Byte/70s/Byte-1979-01.pdf
 - **Supports:** `Sanyo monitor model VM4209` listed at $109.95.
 
-### S12 — Classiccmp VM-4209 / Hitachi VM-909 comparison
+### S12: Classiccmp VM-4209 / Hitachi VM-909 comparison
 
 - **Type:** vintage-computing technical discussion
 - **URL:** https://classiccmp.org/mailman3/hyperkitty/list/test-drb%40ccmp.vtda.org/thread/3TP22RITJDXUR37Z2XOYFDLALJNOLSRA/?sort=date
@@ -184,13 +184,13 @@ images or complete documents. Media rights are reviewed separately in
 
 ## Archival research targets
 
-### R1 — V&A Archive
+### R1: V&A Archive
 
 - **URL:** https://www.vam.ac.uk/info/va-archive
 - **Purpose:** request accession/curatorial basis for the “same model Jobs took
   to trade fairs” statement.
 
-### R2 — National Diet Library, *Sanyo Technical Review*
+### R2: National Diet Library, *Sanyo Technical Review*
 
 - **URL:** https://ndlsearch.ndl.go.jp/books/R100000002-I000000009550
 - **Catalog facts:** title covers 1969–2008; digitized; 1977/78 holdings fall in
@@ -198,19 +198,19 @@ images or complete documents. Media rights are reviewed separately in
 - **Purpose:** find factory-era launch/product-line evidence for VM-4209 and
   relationship to VM-4092.
 
-### R3 — Stanford Apple Computer, Inc. Records M1007 finding aid
+### R3: Stanford Apple Computer, Inc. Records M1007 finding aid
 
 - **URL:** https://studylib.net/doc/8419287/apple-computer--inc.-records
 - **Target:** Box 10, Folder 12, “Apple Computer booth, West Coast Computer
   Faire, 1977” photograph; adjacent advertising/booth folders are also relevant.
 
-### R4 — Stanford Special Collections duplication service
+### R4: Stanford Special Collections duplication service
 
 - **URL:** https://library.stanford.edu/special-collections-request-copies
 - **Supports:** remote research copies may be supplied as PDF or high-resolution
   TIFF; duplication does not itself grant publication permission.
 
-### R5 — Smithsonian West Coast Computer Faire Collection
+### R5: Smithsonian West Coast Computer Faire Collection
 
 - **URL:** https://americanhistory.si.edu/collections/archival-collection/sova-nmah-ac-1118
 - **Supports:** 1977 Faire series contains product literature, handouts,
@@ -218,7 +218,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Purpose:** search contemporary Apple/Sanyo/dealer material without relying
   on later recollection.
 
-### A9 — Apple-1 advertisement, October 1976, Wikimedia Commons scan
+### A9: Apple-1 advertisement, October 1976, Wikimedia Commons scan
 
 - **Type:** contemporary Apple advertisement; licensed/public-domain visual source
 - **URL:** https://commons.wikimedia.org/wiki/File:Apple_1_Advertisement_Oct_1976.jpg
@@ -228,7 +228,7 @@ images or complete documents. Media rights are reviewed separately in
   States due publication without a separate copyright notice; non-U.S. status
   may differ. Scan credited to Michael Holley.
 
-### A10 — Apple-1 at Computer History Museum, 2023 photograph
+### A10: Apple-1 at Computer History Museum, 2023 photograph
 
 - **Type:** modern artifact photograph / licensed visual source
 - **URL:** https://commons.wikimedia.org/wiki/File:Apple-1,_1976,_Computer_History_Museum.jpg
@@ -237,7 +237,7 @@ images or complete documents. Media rights are reviewed separately in
 - **Use here:** unmodified remote embed as a modern artifact reference, not as
   evidence of a historical monitor pairing.
 
-### S13 — Smithsonian Sanyo VM-4209 object record
+### S13: Smithsonian Sanyo VM-4209 object record
 
 - **Type:** museum object record
 - **URL:** https://americanhistory.si.edu/collections/object/nmah_997623

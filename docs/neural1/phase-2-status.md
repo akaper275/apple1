@@ -1,5 +1,7 @@
 # Next eight units — implementation status
 
+> **Historical snapshot (Aug 30, 2026):** Kept for archive. See [docs/STATUS.md](../STATUS.md) for current status.
+
 1. **Bounded deposited-code execution — implemented.** Py65 NMOS execution,
    deterministic trace, ECHO, warm-entry, BRK, RAM-escape, and instruction-limit
    stops are integrated behind WozMon.

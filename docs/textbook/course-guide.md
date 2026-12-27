@@ -1,88 +1,66 @@
-# Teach or study the course
+# Course & study guide
 
-Start with [chapter 0](chapters/00-how-to-use-this-book.md). You can finish the
-core course on an ordinary computer, without a model download or a connected
-Replica. The native recordings let you inspect real local inference separately.
-A complete study pass takes multiple sessions; the estimates below include
-exercises and discussion, not just reading time.
+Start at [Chapter 0](chapters/00-how-to-use-this-book.md). The whole core
+course runs on any laptop with Python 3.12+ (no model download or physical
+Apple-1 needed); real-model recordings live separately in
+[native/README.md](native/README.md).
 
-## Choose your first route
+## Pick a starting route
 
-| Your starting point | First route | First observable result |
+| Background | Start here | First result |
 |---|---|---|
-| New to programming | Chapters 0–3, S03, C01 | The program stores 42 and you find `$2A` in memory |
-| Comfortable with Python, new to assembly | Chapter 4, T01–T12, A01–A06 | Copy `HELLO` and prove the destination bounds |
-| Interested in local models | Chapter 7, L01–L08, N01 | Distinguish an actual generated response from its independently checked result |
-| Reviewing the engineering | Chapters 8–10, F03–F16, F23–F25 | Reproduce a checkpoint/resume or export-integrity demonstration |
-| Teaching or visiting a collection | Chapters 1, 11–12, H/SP/X packets | Explain what the exhibit establishes and show a sourced, bounded demo |
+| New to programming | Chapters 0–3, `S03`, `C01` | Program stores `42` (`$2A`) in RAM |
+| Know Python, new to assembly | Chapter 4, `T01–T12`, `A01–A06` | Indexed copy of `HELLO` with sentinel checks |
+| Curious about local LLMs | Chapter 7, `L01–L08`, `N01` | Compare raw model text against `py65` verification |
+| Reviewing the systems code | Chapters 8–10, `F03–F16`, `F23–F25` | Checkpoint resume and tampered-bundle rejection |
+| Teaching or demoing hardware | Chapters 1, 11–12, `H`/`SP`/`X` packets | Clear sourced demo with unpowered fallback |
 
-## A twelve-session sequence
+## Twelve-session syllabus
 
-Allow roughly 90–120 minutes per session plus independent practice. Treat the
-B/R/H packet routes as additional seminars when teaching the whole library;
-forty-two complete original packets take longer than twelve short meetings.
-Each session has one thing a learner should be able to show without reciting
-an answer key.
+Plan 90–120 minutes per session plus practice (treat the `B`/`R`/`H` packets as
+extra seminars if covering all 42 lessons):
 
-| Session | Reading / labs | Observable assessment |
+| Session | Reading & labs | Check-off milestone |
 |---|---|---|
-| 1 | Chapters 0–1; S01–S04; C01 | Explain CPU, memory, program, replica and model host; run C01 |
-| 2 | Chapter 2; C02–C04; X01 | Convert `$C8`, decode a character, find an operand boundary |
-| 3 | Chapter 3; M01–M05; C05 | Deposit/read/run in the modeled Monitor and explain the exit |
-| 4 | Chapter 4.1–4.5; T01/T02/T09; A01–A03 | Predict an indexed copy and compute a branch displacement |
-| 5 | Chapter 4.6–4.8; T03–T06 | Explain C versus V and preserve a two-byte carry |
-| 6 | Chapter 4.9–4.11; T07/T08/T10/T12; A04/A06 | Trace the stack, follow a pointer, and expose a boundary bug |
-| 7 | Chapter 5; A05; T11; X02 | Explain empty input, 127/128-character cases and a failing sentinel |
-| 8 | Chapters 6 and 13; B01–B05; U01–U06; selected R packets | Express an algorithm at two levels run real BASIC, compare it with the earlier host analogues |
-| 9 | Chapter 7; L01–L08; N01; native guide | Trace prompt → parser → virtual program → verifier; explain a negative result |
-| 10 | Chapters 8–9; F03/F05/F06/F08–F15/F23 | Recover a run and detect an altered exported byte |
-| 11 | Chapters 10–11; F16/F24/F25/F30; H03/H04/SP01 | Explain deployment identity, storage guards and the physical boundary |
-| 12 | Chapter 12; X03–X05 | Present a reproducible capstone, evidence package and limitations |
+| 1 | Chapters 0–1; `S01–S04`; `C01` | Separate CPU, memory, replica, and model host; run `C01` |
+| 2 | Chapter 2; `C02–C04`; `X01` | Convert `$C8`, decode ASCII, spot operand boundaries |
+| 3 | Chapter 3; `M01–M05`; `C05` | Deposit, inspect, run, and warm-return in WozMon |
+| 4 | Chapter 4.1–4.5; `T01/T02/T09`; `A01–A03` | Predict an indexed copy and calculate a branch offset |
+| 5 | Chapter 4.6–4.8; `T03–T06` | Distinguish `C` vs. `V` and propagate two-byte carry |
+| 6 | Chapter 4.9–4.11; `T07/T08/T10/T12`; `A04/A06` | Trace the stack, follow a zero-page pointer, catch a boundary bug |
+| 7 | Chapter 5; `A05`; `T11`; `X02` | Explain empty input, 127/128-char limits, and sentinel failure |
+| 8 | Chapters 6 & 13; `B01–B05`; `U01–U06`; `R` labs | Run real Integer BASIC and compare with host Python |
+| 9 | Chapter 7; `L01–L08`; `N01`; native guide | Trace prompt -> parser -> `py65` -> verifier and read a failure |
+| 10 | Chapters 8–9; `F03/F05/F06/F08–F15/F23` | Resume a cancelled run and catch a modified export byte |
+| 11 | Chapters 10–11; `F16/F24/F25/F30`; `H03/H04/SP01` | Explain storage UUID guards, Pi release IDs, and physical limits |
+| 12 | Chapter 12; `X03–X05` | Present a reproducible capstone with raw outputs and limits |
 
-The [coverage register](coverage.md) links every original lesson and all 36
-feature demonstrations. Use it for optional projects instead of implying that
-one twelve-session route exhausts the library.
+For the CF-card extension, add Chapter 14 and `K01–K04`. See
+[coverage.md](coverage.md) for all 110 examples.
 
-For the card/build extension, add chapter 14 and K01–K04 after the core route.
-Use the [storyboard kit](../hardware/build-storyboard/README.md) to prepare the
-physical exhibit without presenting planned photos as completed work.
+## Predict before running
 
-## Keep prediction separate from explanation
+Give learners the source and question first; have them write down expected RAM
+bytes, stop reason, or a counterexample before running the command. Any
+mismatch turns into a quick debugging pass: find the first state transition
+that differed, change one thing, and keep both runs.
 
-Give learners the source and the question first. Have them write their expected
-memory, stop reason or counterexample before opening the captured result. Then
-run the command. A discrepancy becomes a small debugging task: identify the
-first state transition that differs, change one thing, and retain both outputs.
+Push for concrete causal explanations ("`CPY #$05` set `Z` when `Y` reached 5,
+so `BNE` fell through") instead of vague summaries ("`BNE` loops" or "the model
+said it worked").
 
-Ask for explanations in plain language. “BNE loops” is incomplete; “CPY set Z
-because Y reached five, so BNE falls through” identifies the cause. For a model
-lab, “the model said it worked” is not an execution result. Ask the learner to
-point to the memory readback, stop reason and boundary checks.
+## Three quick check-in prompts
 
-## Three useful assessment prompts
+1. **Flags:** `A = $7F`, `C = 0`, `D = 0`. What does `ADC #$01` leave in `A`,
+   `C`, and `V`? (`$80`, `C = 0`, `V = 1`: valid unsigned 128, signed overflow.)
+2. **Bounds:** A copy writes the right five letters and returns cleanly, but
+   clobbers the sentinel at `$0405`. Did it pass? (No; out-of-bounds write.)
+3. **Scope:** A local model emits zero valid WozMon commands under a 192-token
+   limit. What does that show? (That prompt/model/budget setup failed the task,
+   nothing broader.)
 
-1. **Instruction reasoning:** A is `$7F`, C=0 and D=0. ADC #$01 gives what A,
-   C and V? Answer: `$80`, C=0, V=1. Explain the signed and unsigned meanings.
-2. **Boundary reasoning:** A routine writes the right five letters and returns,
-   but the upper sentinel changes. Has it met the copy contract? Answer: no;
-   an extra write violates an explicit requirement.
-3. **Evidence reasoning:** A real local model produces no accepted Monitor
-   commands under a 192-token limit. What can you conclude? Answer: this
-   recorded configuration failed this task. It says nothing universal about
-   that model family and does not establish physical Replica behavior.
-
-Use the [capstone rubric](chapters/12-capstone.md#rubric-02-points-each) for a
-review conversation. Scores organize feedback; a peer should also reproduce a
-result from a clean checkout. No automated check can certify that a learner
-understands a historical source or has explained a result correctly.
-
-## Make the work presentable
-
-A capstone README should state the problem, your contribution, an observed
-result, a runnable first step, the important engineering decision and one
-limitation. Show raw evidence beside a readable image. Give source credit and
-identify whether a capture is host execution, real inference on the Pi, or a
-physical measurement. A prospective employer should be able to follow the same
-route as a classmate.
+Score capstones with the
+[Chapter 12 rubric](chapters/12-capstone.md#rubric-02-points-each) and have a
+peer reproduce the run from a fresh checkout.
 
 [Textbook home](README.md) · [Technical review](review.md) · [Native walkthrough](native/README.md)

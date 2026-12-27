@@ -14,7 +14,7 @@ https://vintageapple.org/byte/pdf/197509_Byte_Magazine_Vol_00-01_The_Worlds_Grea
 
 The visually verified advertisement includes:
 
-- `LM323K-5` — **$14.00**;
+- `LM323K-5`: **$14.00**;
 - `LM320` negative-regulator family entries in K / other listed package forms;
 - `LM340` positive-regulator family entries including 12 V forms;
 - multiple TO/package variants with distinct prices.
@@ -43,17 +43,17 @@ This row is strong enough to enter the strict pre-cutoff retail snapshot as a pr
 
 The Apple-1 production-style part records identify:
 
-- `LM320MP-5.0` — -5 V, TO-202 power package;
-- `LM320MP-12` — -12 V, TO-202 power package.
+- `LM320MP-5.0`: -5 V, TO-202 power package;
+- `LM320MP-12`: -12 V, TO-202 power package.
 
 National Semiconductor documentation confirms `MP` as the TO-202 power-package order family for LM320 negative regulators.
 
 Period retail advertisements found so far clearly price several LM320 K/T-family variants, for example April 1975 listings around:
 
-- LM320-5K — $2.90;
-- LM320-5T — $2.50;
-- LM320-12K — $2.90;
-- LM320-12T — $2.50.
+- LM320-5K: $2.90;
+- LM320-5T: $2.50;
+- LM320-12K: $2.90;
+- LM320-12T: $2.50.
 
 Source:
 
@@ -80,8 +80,8 @@ Apple-1 reconstruction sources identify the production-style +12 V device as a N
 
 Period evidence includes:
 
-- December 1974: `LM340-12K` — **$2.60**;
-- April 1975: `LM340-12K` — **$2.60**;
+- December 1974: `LM340-12K`: **$2.60**;
+- April 1975: `LM340-12K`: **$2.60**;
 - September 1975 JAMES table: 12 V LM340 K/T-family entries around **$1.95 / $1.75** depending package.
 
 Representative sources:

@@ -1,92 +1,38 @@
-# Project highlights: engineering and evidence
+# Project highlights
 
-**Project by [Alex Kaper](https://github.com/akaper275).** This page is a
-short technical review of the problem, the implemented work, and the evidence
-available to inspect. Start with the [demonstration](../docs/neural1/getting-started.md)
-if you want to run an example first.
+The concrete engineering choices behind the hardware tooling, the 6502
+textbook, and NEURAL1. Run the
+[five-minute walkthrough](../docs/neural1/getting-started.md) if you want to
+see the runtime execute first.
 
-## The problem
+## Technical decisions you can inspect in code
 
-A language model can describe a successful program without producing one.
-NEURAL1 makes that distinction inspectable: models work through a constrained
-virtual Apple-1 interface, and deterministic execution and family evaluators
-check their proposals. The surrounding collection and lesson material make
-the historical computer understandable to readers as well as to experimenters.
-
-## Project scope and contribution
-
-The work combines a shared Python runtime, local-model adapters, experiment
-policies, recoverable campaign execution, a persistent evidence system,
-Linux/Pi deployment tooling, and a source-grounded educational library.
-Collection preservation, display research, and the R04 enclosure design form
-related workstreams with their own records.
-
-The virtual execution harness uses the third-party Py65 6502 emulator. The
-project's constrained world, campaign/application logic, evidence layer, and
-lesson integration sit around that dependency. Original Apple-1 architecture,
-preserved manuals, model weights, and reference artwork are not claimed as
-original project inventions.
-
-## Decisions you can inspect in the code
-
-| Engineering problem | Approach | Implementation and checks |
+| Engineering problem | Approach | Source & tests |
 |---|---|---|
-| Model text can claim success without valid execution | Restrict the command surface; evaluate actual machine behavior separately | [Virtual world](../neural1/world.py), [family evaluator](../neural1/family_runner.py), [runtime tests](../tests/test_neural1_runtime.py) |
-| Model work may be interrupted or restarted | Save atomic checkpoints, retain transcripts and snapshots, and resume with the recorded effective registry | [Campaign engine](../neural1/campaign.py), [resume regression tests](../tests/test_neural1_resume_protocol.py) |
-| A deployment can lose its storage or exhaust resources | Verify storage identity and paths, supervise bounded workers, and refuse fallback writes | [Deployment checks](../neural1/deployment.py), [application](../neural1/application.py), [storage tests](../tests/test_deployment_storage.py) |
-| A result needs a traceable basis | Link claims to evidence, retain content hashes, and verify export contents | [META persistence](../neural1/meta_store.py), [bundles](../neural1/bundle.py), [bundle tests](../tests/test_neural1_campaign_bundle.py) |
-| New readers need an approachable first step | Provide a model-free walkthrough, ordered lesson packets, contextual help, and readable console output | [Walkthrough](../docs/neural1/getting-started.md), [Field Library](../docs/field-library/README.md), [console tests](../tests/test_neural1_console_usability.py) |
+| Running real 1976 ROMs on a modern host | Execute preserved Apple-1 Integer BASIC and CFFA1 v1.1 binaries on `py65`, releasing BASIC input lines at `$E003` so break-key polling does not eat scripts, and emulating ATA registers with sparse copy-on-write blocks | [apple1_basic.py](../tools/apple1_basic.py), [cffa1_model.py](../tools/cffa1_model.py) |
+| Reading the full course on real Apple-1 flash media | 55-line NMOS 6502 doubly-linked paged reader at `$1000` compiled into a 386-file ProDOS CF card with full readback verification | [reader.s](../cf-card/reader.s), [build_cf_library.py](../tools/build_cf_library.py) |
+| Offline Propeller firmware recovery | Reproducible `SOURCE_DATE_EPOCH` builds of OpenSpin, PropLoader, and `110REV03` with P1 binary/EEPROM header and checksum verification | [replica_recovery.py](../tools/replica_recovery.py), [test_replica_recovery.py](../tests/test_replica_recovery.py) |
+| Separating LLM claims from real execution | Strict WozMon parser, independent `py65` execution, and a 6-tier 6502 challenge ladder with hidden test vectors and trace feedback | [world.py](../neural1/world.py), [challenges.py](../neural1/challenges.py), [test_neural1_challenges.py](../tests/test_neural1_challenges.py) |
+| Crash-safe local-model campaigns | Atomic JSON checkpoints with `fsync`, transcript tail recovery, and immutable per-run effective model registries | [campaign.py](../neural1/campaign.py), [test_neural1_resume_protocol.py](../tests/test_neural1_resume_protocol.py) |
+| Pi storage loss and thermal limits | `findmnt` UUID checks (no silent microSD fallback), `flock` locks, thermal and `vcgencmd` throttle guards, and space/paren-safe `/proc/<pid>/stat` parsing | [deployment.py](../neural1/deployment.py), [application.py](../neural1/application.py), [test_neural1_application_status.py](../tests/test_neural1_application_status.py) |
+| Traceable run records | SQLite META/1 claim graph, content-addressed snapshots, and hash-verified export bundles | [meta_store.py](../neural1/meta_store.py), [bundle.py](../neural1/bundle.py) |
 
-The [architecture guide](Architecture.md) connects these modules into one flow.
-The [off-device CI workflow](../.github/workflows/ci.yml) checks lint, types,
-tests, repository links/schemas/provenance, a deterministic demo, and tracked-file
-cleanliness. [GitHub Actions](https://github.com/akaper275/apple1/actions/workflows/ci.yml)
-provides the run-specific results.
+The off-device [CI workflow](../.github/workflows/ci.yml) runs `ruff` across
+`neural1`, `tools`, `tests`, and textbook examples, `mypy neural1 tools` across
+all 70 modules, the 521-test `pytest` suite, markdown/schema validation,
+offline firmware rebuilds, all 110 textbook capture reruns, and the demo.
 
-## Recorded outcomes
+## Honest outcomes & open items
 
-- **Native local inference:** the September 10 Pi closeout records a post-boot
-  Phi4-mini run with three responses and eight accepted commands. Independent
-  replay matched its recorded program output. See the
-  [run evidence](../docs/neural1/operations/pi-closeout-2026-09-10.md#post-boot-run-and-hashes).
-- **Recovery and startup:** the closeout records cancellation/same-ID resume,
-  persistent META/export reopening, refusal when the expected SSD was absent,
-  and provider startup after the operator connected the SSD. See
-  [storage and recovery](../docs/neural1/operations/pi-closeout-2026-09-10.md#storage-startup-and-recovery).
-- **Honest negative results:** Pilot 001 retained six completed cells out of 45,
-  a thermal stop, and zero strict-parser acceptances across 156 turns. See
-  [the report and its interpretation](../docs/neural1/research/pilot-001/README.md).
-- **Educational material:** the [Field Library](../docs/field-library/README.md)
-  contains 42 packets with source notes, activities, answers, and review status.
-  Catalog presence does not imply all packets passed review or physical deployment.
+- **Pi 5 inference works:** `N1-P-5898735E8998CC35` ran `phi4-mini` end-to-end
+  with 8 accepted commands, matching replay, and a 63.9°C peak
+  ([closeout](../docs/neural1/operations/pi-closeout-2026-09-10.md)).
+- **Failures stay on record:** Pilot 001's 102°C thermal stop and 0/156
+  strict-parser acceptances remain intact
+  ([report](../docs/neural1/research/pilot-001/README.md)).
+- **Open bench work:** Replica 1 Plus serial corruption
+  ([issue #17](https://github.com/akaper275/apple1/issues/17)), physical
+  CF-card trials ([issue #15](https://github.com/akaper275/apple1/issues/15)),
+  and building the R04 wooden enclosure.
 
-These are bounded observations from retained records, not a current hardware
-health check or a broad scientific-discovery claim. Public extracts omit private
-configuration and raw private logs; their
-[evidence index](../docs/neural1/operations/evidence/pi-closeout-2026-09-10/README.md)
-explains the relationship to retained originals.
-
-## Remaining work and tradeoffs
-
-The Apple-1 execution target remains virtual, and the physical Replica serial
-fault is unresolved. Checkout-based installation supplies resources omitted by
-the standalone wheel. Reviewed historical CPU/RAM records are intentionally
-small; missing historical prices stay unknown. The R04 design retains fitting
-checks. Source usability improvements require separate deployment before they
-exist on the commissioned Pi.
-
-The [current-status page](../docs/STATUS.md) distinguishes these workstreams.
-[Negative results](Negative-Results.md) and the
-[researcher guide](For-Researchers.md) explain why successful execution alone
-does not establish a scientific finding.
-
-[Wiki home](Home.md) · [Next: architecture and source tour](Architecture.md) · [Try the demonstration](../docs/neural1/getting-started.md)
-
-## Teaching backed by execution
-
-The expanded [textbook](../docs/textbook/README.md) includes 100 runnable labs,
-raw captures, exercises and worked answers. Its [technical review](../docs/textbook/review.md)
-records assembler, retrieval and teaching corrections discovered during use.
-[Native Pi verification](../docs/textbook/validation/README.md) reproduced every
-lab and passed the full 439-test suite. Fresh model records retain successful
-tutoring, rejected proposals and the source changes behind a corrected answer.
+[Wiki home](Home.md) · [Architecture](Architecture.md) · [Build journal](Development-Journal.md)
