@@ -60,7 +60,7 @@ defines the educational catalog only.
 
 ### 1. Start here
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | S01 | What is an Apple-1? | LOOK | Separates a computer board, a monitor program, and a modern replica. | A three-part labeled diagram. | Tell the Apple-1 story without calling the Replica 1 Plus an original Apple-1. |
 | S02 | A computer is not magic | LOOK | Describes input, processing, memory, and output. | Traces a key press to a displayed character in a conceptual diagram. | Use a friendly analogy, then replace it with the real technical terms. |
@@ -69,7 +69,7 @@ defines the educational catalog only.
 
 ### 2. Inside a computer
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | C01 | The 6502 at work | LEARN | Names the CPU's job and the role of an instruction. | Decodes a simple `LDA` idea in English. | Avoid a full opcode table; teach fetch, decide, act. |
 | C02 | Memory is a map | LEARN | Reads an address and explains a byte. | Locates `$0300`, `$0400`, and a conceptual display/keyboard area on a map. | State that the map is a learning model unless tied to cited machine documentation. |
@@ -79,7 +79,7 @@ defines the educational catalog only.
 
 ### 3. The Woz Monitor and debugging
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | M01 | Meet the Monitor | LOOK | Explains what a monitor program is for. | Labels inspect, change, and run as three monitor jobs. | Present the monitor as a tiny toolset, not an operating system. |
 | M02 | Addresses and byte entry | LEARN | Reads a hypothetical byte listing without entering it on hardware. | Marks the address and first three bytes in a sample listing. | Use a clearly fictional or emulator-only example unless a cited program is used. |
@@ -89,7 +89,7 @@ defines the educational catalog only.
 
 ### 4. Learn 6502 programming
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | A01 | Read an instruction | LEARN | Reads mnemonic, operand, and intent. | Translates three instructions into English. | Start with immediate and absolute addressing only. |
 | A02 | Variables in memory | BUILD | Stores and retrieves a value at a named address. | Completes a memory-before/memory-after table. | Explain the difference between a source label and a numeric address. |
@@ -100,7 +100,7 @@ defines the educational catalog only.
 
 ### 5. BASIC, algorithms, and data
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | B01 | From instructions to BASIC | LEARN | Contrasts assembly and BASIC without ranking them. | Matches a task to the more convenient language. | Use small pseudocode snippets if a runnable BASIC environment is not packaged. |
 | B02 | Variables, input, and output | LEARN | Models a small calculator or quiz. | Completes a program flow diagram. | Keep the first program to one input and one result. |
@@ -110,7 +110,7 @@ defines the educational catalog only.
 
 ### 6. Creative computing
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | R01 | Pictures made of letters | LOOK | Makes a small ASCII picture within a fixed width. | Draws a 40-column banner. | Provide a printable 40-column grid and a design challenge. |
 | R02 | Motion is many pictures | LEARN | Explains animation as a sequence of frames. | Designs three frames of a bouncing symbol. | Discuss timing conceptually; do not claim live timing behavior. |
@@ -120,7 +120,7 @@ defines the educational catalog only.
 
 ### 7. History, preservation, and responsible computing
 
-| ID | Working title | Level | Learner outcome | First visible result | Claude writing brief |
+| ID | Working title | Level | Learner outcome | First visible result | Authoring brief |
 |---|---|---|---|---|---|
 | H01 | The 1976 personal-computing moment | LOOK | Places the Apple-1 in a short timeline. | Orders five landmark events. | Cite primary or reputable historical sources for all dates and claims. |
 | H02 | Original, replica, and reproduction | STUDY | Uses precise words for historically different objects. | Labels three hypothetical artifacts. | Be respectful of collectors; do not make authentication claims. |
@@ -131,7 +131,7 @@ defines the educational catalog only.
 
 ### 8. Challenges and capstones
 
-| ID | Working title | Level | Learner outcome | Evidence of completion | Claude writing brief |
+| ID | Working title | Level | Learner outcome | Evidence of completion | Authoring brief |
 |---|---|---|---|---|---|
 | X01 | Hex scavenger hunt | LEARN | Finds and interprets values in a provided memory map. | Completed answer sheet. | Include hints and a separate answer page. |
 | X02 | Fix the loop | BUILD | Corrects a small paper/emulator-only loop bug. | Before/after trace and explanation. | Make exactly one bug intentional. |
@@ -141,7 +141,7 @@ defines the educational catalog only.
 
 ## Required lesson packet
 
-Claude should create one folder or linked packet per finished lesson containing:
+Each finished lesson packet contains one folder with:
 
 ```text
 NN-title/
@@ -157,7 +157,7 @@ If a lesson has no runnable artifact, say so directly. If it does, its status
 file must name the exact file, expected result, known limitations, and the
 recovery/stop condition that applies.
 
-## Authoring template for Claude
+## Lesson authoring template
 
 Use this outline verbatim for each lesson. Fill every bracketed field before
 marking the lesson ready for review.
@@ -216,9 +216,9 @@ By the end, you can [observable learner action].
 - [What this lesson does not prove or authorize.]
 ```
 
-## Claude writing handoff
+## Lesson authoring checklist
 
-Use the following prompt when starting a content-writing pass. Write lesson
+Follow these guardrails when drafting a new lesson packet. Write lesson
 packets only; do not modify firmware, open serial hardware, create a CF image,
 or claim that an off-device result proves the live Replica 1 Plus works.
 

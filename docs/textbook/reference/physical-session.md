@@ -99,6 +99,6 @@ physical reader and interpreter trials. Add genuine physical evidence beside
 those captures when the finished setup arrives.
 
 For the installed October 28 edition, the
-[next-agent handoff](../../../cf-card/HARDWARE-HANDOFF.md) lists the exact local
+[hardware acceptance checklist](../../../cf-card/HARDWARE-HANDOFF.md) lists the exact local
 reader/BASIC trials, evidence to retain and documentation closeout. Keep that
 acceptance separate from the instrumented serial-fault investigation above.

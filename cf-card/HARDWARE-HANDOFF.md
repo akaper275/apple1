@@ -5,7 +5,7 @@ When the finished enclosure/setup is available, demonstrate the installed
 reading edition and a saved BASIC lesson with the actual keyboard and display.
 Keep photographs/video and a dated acceptance record, then update the public
 documentation from those observations. No new card installation is required.
-Track completion in [GitHub issue #15](https://github.com/SquirmyWormy275/apple1/issues/15).
+Track completion in [GitHub issue #15](https://github.com/akaper275/apple1/issues/15).
 
 ## What is already complete
 
@@ -41,7 +41,7 @@ and [downloadable combined package](releases/README.md) remain preserved.
 3. Use the physical keyboard/display. This acceptance does not require opening
    USB serial. The recorded serial-open display fault remains unresolved;
    its separate [bounded repair plan](../docs/hardware/replica-repair-plan.md)
-   and [issue #17](https://github.com/SquirmyWormy275/apple1/issues/17) track
+   and [issue #17](https://github.com/akaper275/apple1/issues/17) track
    restoration. This CF trial does not require serial repair.
 4. Preserve any new user BASIC work before loading a reader: they share RAM.
    Handle/remove/insert the card only with the assembly unpowered under its
@@ -84,7 +84,7 @@ A garbled display, unexpected reset, load error or output mismatch ends that
 trial. Preserve the failing observation and use the recorded recovery action.
 Do not turn a failure into repeated serial opens, card writes or firmware changes.
 
-## Leave evidence another agent can inspect
+## Leave reproducible evidence
 
 Create a new dated directory such as
 `docs/captures/YYYY-MM-DD-replica-cf-acceptance/` with a README containing:
