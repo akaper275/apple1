@@ -3,8 +3,8 @@ message: "If you use this software or methods, cite the repository and exact rev
 title: "Apple-1 Preservation, Field Library, and NEURAL1"
 type: software
 authors:
-  - name: "akaper275/apple1 contributors"
-repository-code: "https://github.com/akaper275/apple1"
-license: "NOASSERTION"
-version: "0.1.0-neural1-foundation"
-date-released: 2026-08-30
+  - name: "Alex Kaper"
+repository-code: "https://github.com/SquirmyWormy275/apple1"
+license: "Apache-2.0"
+version: "0.2.0"
+date-released: 2026-12-27
