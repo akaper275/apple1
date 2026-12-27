@@ -155,10 +155,10 @@ Package function/count is more stable than manufacturer realization. Surviving o
 
 # Confidence classes
 
-- `P1_DRAWING_DIRECT` — part/count directly visible or explicitly noted on Apple drawing.
-- `P1_MANUAL_DIRECT` — population/capacity directly stated by Apple manual.
-- `RECONCILED` — drawing count agrees with serious board reconstruction / surviving-board evidence.
-- `VARIANT` — function is stable but manufacturer/part-family details vary in production.
+- `P1_DRAWING_DIRECT`: part/count directly visible or explicitly noted on Apple drawing.
+- `P1_MANUAL_DIRECT`: population/capacity directly stated by Apple manual.
+- `RECONCILED`: drawing count agrees with serious board reconstruction / surviving-board evidence.
+- `VARIANT`: function is stable but manufacturer/part-family details vary in production.
 
 The consolidated counts above are intended to be `P1_DRAWING_DIRECT` or `RECONCILED`; production vendor identity is generally `VARIANT` unless a named board is being modeled.
 

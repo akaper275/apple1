@@ -7,8 +7,8 @@
 
 MULTIVERSE needs at least two different historical objects:
 
-1. **Design BOM / functional architecture** — what the schematic requires electrically and logically.
-2. **Production realization** — which compatible manufacturer/package/date-code parts were actually populated in particular production batches/boards.
+1. **Design BOM / functional architecture**: what the schematic requires electrically and logically.
+2. **Production realization**: which compatible manufacturer/package/date-code parts were actually populated in particular production batches/boards.
 
 The first is primarily schematic/manual territory. The second requires surviving-board evidence, production records, photographs, and specialist registry work.
 
@@ -90,8 +90,8 @@ ORIGINALITY = original / suspected original / replacement / unknown
 
 Apple-1 Registry identifies Mostek MK4096-11 as the important Apple-1 DRAM family and documents both:
 
-- `MK4096N-11` — plastic/epoxy package;
-- `MK4096P-11` — ceramic/gold side-brazed package.
+- `MK4096N-11`: plastic/epoxy package;
+- `MK4096P-11`: ceramic/gold side-brazed package.
 
 The Registry notes that Apple used the `-11` speed class; other speed grades found on surviving machines may reflect later replacements/upgrades and must be evaluated board by board.
 
@@ -143,7 +143,7 @@ For MULTIVERSE:
 
 # Example evidence that variation matters
 
-## Registry board #3 — Apple advertisement board
+## Registry board #3: Apple advertisement board
 
 https://www.apple1registry.com/en/3.html
 
@@ -163,7 +163,7 @@ Advertising imagery is primary evidence that *a board existed in that configurat
 
 ---
 
-## Registry board #23 — documented RAM evolution
+## Registry board #23: documented RAM evolution
 
 https://www.apple1registry.com/en/23.html
 
@@ -175,7 +175,7 @@ A current photograph can encode decades of modification. Production-state recons
 
 ---
 
-## Registry board #105 / #106 — preserved 8K examples
+## Registry board #105 / #106: preserved 8K examples
 
 Recent Registry entries document boards with original 8K Mostek MK4096-11 populations and AMI S6820 PIAs.
 
@@ -213,9 +213,9 @@ A component placement should eventually support fields like:
 
 This enables three different questions:
 
-1. **Could the design be built?** — functional architecture.
-2. **What would it cost using a given supplier universe?** — procurement realization.
-3. **What did surviving Apple actually use?** — observed historical realization.
+1. **Could the design be built?**: functional architecture.
+2. **What would it cost using a given supplier universe?**: procurement realization.
+3. **What did surviving Apple actually use?**: observed historical realization.
 
 These must not be collapsed.
 

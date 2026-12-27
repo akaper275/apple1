@@ -1,5 +1,7 @@
 # Native Pi acceptance — 2026-09-10
 
+> **Historical snapshot (Sep 10, 2026):** Consolidated in [pi-closeout-2026-09-10.md](pi-closeout-2026-09-10.md); see [docs/STATUS.md](../../STATUS.md) for current status.
+
 Consolidated publication: [Pi commissioning closeout](pi-closeout-2026-09-10.md).
 
 Status: **DONE**. The final coordinated physical startup and live workflow passed.

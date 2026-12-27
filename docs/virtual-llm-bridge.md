@@ -1,36 +1,32 @@
 # Virtual Apple-1 LLM bridge
 
-`tools/virtual_bridge.py` is the complete software-side rehearsal path for the
-Apple-1 terminal project. It runs a RAM-program in the local 6502 harness,
-obtains a response from either a deterministic demo reply or an explicitly
-selected local Ollama model, formats it for 40 columns in upper-case printable
-ASCII, and records an optional JSONL transcript.
+[`tools/virtual_bridge.py`](../tools/virtual_bridge.py) rehearsals an end-to-end
+Apple-1 terminal loop entirely in software: it runs a `$0300` RAM program in
+`tools/apple1_emulator.py`, sends the prompt to either a fixed demo reply or a
+local Ollama model, wraps the reply into 40-column uppercase ASCII, and logs an
+optional JSONL transcript. It has no serial-port code path (`serial_opened` is
+always `false`).
 
-It never imports `serial_owner`, enumerates a COM/TTY device, opens the FT232R,
-or writes firmware. `serial_opened` is always `false` in its output.
+## Deterministic demo (no model needed)
 
-## Deterministic demo
-
-```powershell
-python .\tools\virtual_bridge.py `
-  --program .\software\ram-only\line-input-0300.hex `
-  --input "ASK`r" `
-  --reply "The virtual terminal is ready." `
-  --transcript .\out\virtual-demo.jsonl
+```bash
+python tools/virtual_bridge.py \
+  --program software/ram-only/line-input-0300.hex \
+  --input $'ASK\r' \
+  --reply "The virtual terminal is ready." \
+  --transcript out/virtual-demo.jsonl
 ```
 
-## Local-model rehearsal
+## Local Ollama run
 
-Only use this after Ollama is intentionally installed and a local model is
-available. The command has no fallback to cloud services or serial hardware.
+Requires a local Ollama installation and pulled model:
 
-```powershell
-python .\tools\virtual_bridge.py `
-  --program .\software\ram-only\line-input-0300.hex `
-  --input "WHAT IS A TRANSISTOR?`r" `
+```bash
+python tools/virtual_bridge.py \
+  --program software/ram-only/line-input-0300.hex \
+  --input $'WHAT IS A TRANSISTOR?\r' \
   --ollama phi4-mini
 ```
 
-The virtual result proves only the software protocol and output presentation.
-It does not establish serial timing, Propeller behavior, an Apple-1 display
-path, or authorization for a live-device session.
+For the main multi-turn WozMon experiment runtime and 6502 challenges, use
+[`neural1`](neural1/README.md).

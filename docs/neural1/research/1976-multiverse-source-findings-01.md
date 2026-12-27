@@ -4,13 +4,13 @@
 **Status:** source-upgrade note  
 **Purpose:** record newly located period evidence that changes which component families can safely enter the strict `DESIGN_1976_03_10` world.
 
-## Finding 1 — Apple-1 video-device families are documented years before 1976
+## Finding 1: Apple-1 video-device families are documented years before 1976
 
 The 1971 Signetics MOS data book indexed by Bitsavers contains explicit entries for:
 
-- `2502/2503/2504` — 1024-bit-capacity multiplexed dynamic shift registers;
-- `2513/2514` — high-speed character generator / ROM family;
-- `2518/2519` — hex 32 / hex 40-bit static shift registers.
+- `2502/2503/2504`: 1024-bit-capacity multiplexed dynamic shift registers;
+- `2513/2514`: high-speed character generator / ROM family;
+- `2518/2519`: hex 32 / hex 40-bit static shift registers.
 
 Source:
 
@@ -36,7 +36,7 @@ This materially strengthens the source basis for a blind reconstruction of the A
 
 ---
 
-## Finding 2 — period trade pricing exists for the 2519 family, but must not be treated as 1976 pricing
+## Finding 2: period trade pricing exists for the 2519 family, but must not be treated as 1976 pricing
 
 An *Electronic Design* item from January 1972 describes Signetics 2518B and 2519B shift registers and reports:
 
@@ -56,7 +56,7 @@ It is **not** valid evidence for a March-1976 component price. The price must be
 
 ---
 
-## Finding 3 — Mostek MK4096 availability is directly supported before the Apple-1 design
+## Finding 3: Mostek MK4096 availability is directly supported before the Apple-1 design
 
 Period *Electronic Design* material documents the Mostek MK4096 before 1976.
 
@@ -91,7 +91,7 @@ Exact Apple-1-installed speed-grade/package properties still require Apple-speci
 
 ---
 
-## Finding 4 — strict cutoff should distinguish availability from exact production variant
+## Finding 4: strict cutoff should distinguish availability from exact production variant
 
 These findings expose an important schema requirement.
 

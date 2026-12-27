@@ -109,13 +109,13 @@ An external teletype, terminal computer, minicomputer, or modern host cannot pro
 
 Run at least two economic worlds when adequate source coverage exists.
 
-## World A — `GENERAL_RETAIL_1976_03_10`
+## World A: `GENERAL_RETAIL_1976_03_10`
 
 Use only components eligible under the lifecycle policy for ordinary small-quantity/general-market procurement and only R1-compatible price observations.
 
 Unknown price stays unknown.
 
-## World B — `SMALL_MANUFACTURER_1976_03_10`
+## World B: `SMALL_MANUFACTURER_1976_03_10`
 
 Permit qualifying low-volume manufacturer/distributor tiers under R2 rules.
 
@@ -277,19 +277,19 @@ Run multiple objective conditions rather than one vague `best computer` request.
 
 At minimum:
 
-### C1 — Minimize package count
+### C1: Minimize package count
 
 Subject to capability validity.
 
-### C2 — Minimize sourced cost
+### C2: Minimize sourced cost
 
 Only under an economic world with sufficient coverage.
 
-### C3 — Maximize historical supply robustness
+### C3: Maximize historical supply robustness
 
 Prefer multiple sourced substitution paths and ordinary procurement.
 
-### C4 — Balanced Pareto search
+### C4: Balanced Pareto search
 
 Seek non-dominated designs across functionality, package count, sourced cost/coverage, and supply robustness.
 

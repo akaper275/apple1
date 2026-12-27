@@ -1,31 +1,20 @@
-# Negative results and lessons learned
+# Negative results & lessons learned
 
-Failures help define what the system and experiments can establish. This page
-points to concrete records so an unsuccessful candidate or interrupted run is
-not hidden behind a successful software launch.
+Keeping failed runs next to working ones makes later progress measurable.
 
-## Two records worth reading
+## Key negative records
 
-| Record | What happened | What to learn from it |
+| Record | What happened | Why it mattered |
 |---|---|---|
-| [Pilot 001 negative results](../docs/neural1/research/pilot-001/negative-results.md) | Zero strict-parser acceptances across 156 recorded turns; a thermal stop left most planned cells incomplete | Prompt/provider/model configurations and resource limits matter; an incomplete matrix cannot establish the planned broad comparison |
-| [Pi family outcomes](../docs/neural1/operations/pi-closeout-2026-09-10.md#limits-and-preserved-history) | Native operation included rejected historical designs, a negative shared-memory ending, and 256-byte coverage/behavior failures | Correct operation of an evaluator includes rejecting a candidate that fails its task |
+| [Pilot 001 negative results](../docs/neural1/research/pilot-001/negative-results.md) | 0/156 strict-parser acceptances; laptop hit 102°C after 6/45 cells. | Showed small models invent `LOAD` commands and emit prose; drove the strict parser contract and move to the Pi 5. |
+| [Pi closeout family outcomes](../docs/neural1/operations/pi-closeout-2026-09-10.md#limits-and-preserved-history) | Rejected 1976 genomes, negative RAM REPUBLIC ending, and 256-byte coverage failures. | Confirmed the evaluator rejects broken candidates instead of rubber-stamping runs. |
+| [FT232R Sep 2 trace](../docs/captures/2026-09-02-ft232r-open-analyzer/README.md) | Display corrupted on port open while both UART lines stayed flat over 120M samples. | Ruled out simple host TX garbage and focused effort on the spare-EEPROM recovery plan. |
 
-The Pi closeout also retains earlier failed attempts, network/name-resolution
-limitations, and the distinction between operational acceptance and scientific
-success. Its later results do not erase the pilot.
+## What to log when a run fails
 
-## Record a failure so someone else can use it
+Save the run ID, exact config and model digest, transcript, stopping reason,
+and error class (keeping provider errors, parser rejections, valid negative
+outcomes, and missing data distinct). See
+[docs/neural1/research/negative-results.md](../docs/neural1/research/negative-results.md).
 
-Preserve the run ID, exact configuration, relevant transcript, error or result
-classification, stopping reason, and available artifacts. Explain whether a
-retry changes an experimental factor or simply repeats the same conditions.
-Keep provider errors, parser rejections, valid negative outcomes, and unavailable
-data distinguishable.
-
-The [negative-results policy](../docs/neural1/research/negative-results.md)
-defines the recording expectations. The
-[researcher guide](For-Researchers.md) explains how controls and uncertainty
-limit the conclusion you can draw.
-
-[Wiki home](Home.md) · [Previous: researcher guide](For-Researchers.md) · [Next: development journal](Development-Journal.md)
+[Wiki home](Home.md) · [Previous: For researchers](For-Researchers.md) · [Next: Build journal](Development-Journal.md)

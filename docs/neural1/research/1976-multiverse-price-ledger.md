@@ -128,11 +128,11 @@ This is a strong exact-family observation for the Apple-1's high-current +5 V re
 
 Period retail advertisements establish the market scale for related regulator packages before the cutoff, including records such as:
 
-- LM320-5K — $2.90;
-- LM320-5T — $2.50;
-- LM320-12K — $2.90;
-- LM320-12T — $2.50;
-- LM340-12K — $2.60;
+- LM320-5K: $2.90;
+- LM320-5T: $2.50;
+- LM320-12K: $2.90;
+- LM320-12T: $2.50;
+- LM340-12K: $2.60;
 - September 1975 JAMES listings for LM340 12 V forms around $1.75–$1.95 depending package.
 
 However, the exact Apple production-style `MP` suffix/package rows remain unresolved. Family-level observations may be used for alternative-design sensitivity studies but must not be silently assigned to the exact Apple production package.
@@ -190,7 +190,7 @@ Repeated targeted searches have located the product documentation but not a suff
 
 ---
 
-# H. Product / commercial records — separate from component cost
+# H. Product / commercial records: separate from component cost
 
 These belong to R4/R5 commercial analysis, not the strict component-price table:
 
@@ -205,14 +205,14 @@ See `apple1-commercial-economics-ledger-v1.md` and `apple1-procurement-cashflow-
 
 ---
 
-# I. Late-1976 records — later cutoff only
+# I. Late-1976 records: later cutoff only
 
 Example November 1976 Motorola commercial-temperature family prices:
 
-- MC6800CL — $49;
-- MC6820CL — $23;
-- MC6850CL — $24;
-- MC6810ACL — $9.25.
+- MC6800CL: $49;
+- MC6820CL: $23;
+- MC6850CL: $24;
+- MC6810ACL: $9.25.
 
 These are useful for `YEAR_END_1976_12_31` but must never leak into the strict March-10 world.
 

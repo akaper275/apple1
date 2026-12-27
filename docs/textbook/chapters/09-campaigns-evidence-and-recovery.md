@@ -1,68 +1,47 @@
-# 9. Make a run recoverable and a claim inspectable
+# 9. Make runs recoverable and results verifiable
 
-Research work becomes useful to another person when its identity, state, and
-evidence can be reconstructed. A successful launch is only the start.
+A run is much more useful when you can stop it mid-flight, resume without
+duplicating turns, and prove later that exported artifacts were not altered.
 
-## Manifest, transcript, snapshot, checkpoint
+## Manifests, transcripts, snapshots, and checkpoints
 
-A manifest records canonical inputs. The transcript records model/Monitor
-exchanges. A snapshot records machine state. A checkpoint records progress and
-the snapshot/transcript identities needed for recovery. An export packages
-retained evidence with a manifest of file hashes.
+- **Manifest:** canonical inputs and model identity.
+- **Transcript:** append-only JSONL of prompts, replies, parsed commands, and outputs.
+- **Snapshot:** content-addressed (SHA-256) copy of virtual RAM (`F14`).
+- **Checkpoint:** atomic JSON record pointing to the latest verified snapshot
+  and transcript hash.
+- **Bundle:** self-contained export directory with a SHA-256 manifest.
 
-Run F14 to snapshot and restore a changed world. A fork records its parent,
-fork point, and changed factor. Neither a restoration nor a fork should be an
-invisible correction of a failed experiment.
+## Cancel and resume without duplicating work
 
-## Resume the same work
+`F05` cancels a run after turn 1 and resumes it through `CampaignEngine`,
+confirming the committed turn stays intact and the final transcript has 3 turns
+(not 4). On the Pi console, `RUNS`, `STATUS`, `SHOW <id>`, and
+`TRANSCRIPT <id> [page]` inspect progress; `STOP <id>` cancels cleanly and
+`RESUME <id>` reuses the saved effective model registry.
 
-F05 requests cancellation after the first synthetic provider call, then resumes
-with the actual campaign engine. The committed prefix must remain intact and
-the final transcript must contain three turns, not a duplicated first turn.
-This is a host fixture, not a demonstration of a Pi service surviving logout.
-Native lifecycle observations remain in the commissioning closeout.
+## Verify exports
 
-In the operator application, `RUNS`, `STATUS`, `SHOW run-id`, and
-`TRANSCRIPT run-id [page]` answer different questions. Page 0 begins a transcript;
-without a page, the command shows the latest bounded slice. `STOP run-id` requests
-owned cancellation; `RESUME run-id` continues recorded work with the effective
-registry. `QUIT` leaves active workers running.
+`F06` exports a bundle, flips one byte in a temp copy, and confirms
+`verify_bundle` catches the tamper. Use `EXPORT <id>` / `OPEN <path>` in the Pi
+console or `neural1 export-bundle` / `neural1 verify-bundle` on the host.
 
-## Verify an export before interpreting it
+## Tracking claims in META/1
 
-F06 verifies an export, alters a disposable copy, and observes verification fail.
-A matching hash supplies byte identity, not truth or authenticity. Keep raw
-records and derived interpretations distinguishable. A report may summarize an
-export; it must not silently replace it.
+`F07` writes a claim, links supporting evidence, queries claim history, and
+tests rule-based tribunal thresholds in SQLite (`neural1/meta_store.py`). Browse
+stored claims via `META` / `META CLAIM` / `META HISTORY` / `META QUEUE` or the
+standalone `neural1-meta` CLI.
 
-`EXPORT run-id` and `OPEN bundle-path` work with the commissioned SSD in the
-operator console. Developer `export-bundle` and `verify-bundle` operate on named
-host directories. The synthetic F06 example supplies safe temporary paths.
+## SELFHOST archives
 
-## Read META as evidence relationships
-
-F07 creates a synthetic claim, persists evidence and a supporting edge, queries
-history, and compares rule-based tribunal thresholds. The verdict changes when
-the required evidence level changes. An authored fixture causal level is not a
-causal discovery. Human review of the evidence still matters.
-
-`META`, `META CLAIM`, `META HISTORY`, and `META QUEUE` expose stored records.
-The separate `neural1-meta` CLI also supports tribunal and historical-sequence
-queries. Review the full command coverage register before choosing an operator
-path instead of a host fixture.
-
-## Rebuilding a SELFHOST artifact
-
-F23 builds a deliberately synthetic stage-one archive, reconstructs its bytes,
-and verifies an export. Later `SELFHOST QUALIFY` work requires qualified parents,
-a retained builder, repeat reconstruction, and declared behavioral controls.
-A stage-one pass is not an assembler. `INGEST`, `REBUILD`, `QUALIFY`, `EXPORT`,
-and `OPEN` have distinct evidence roles; keep their operation receipts.
+`F23` builds a Stage 1 `SelfHostArchive`, replays its bytes, and verifies an
+export bundle. Stages 2–4 require passing parent artifacts, exact repeat
+reconstruction, and behavioral controls via `SELFHOST QUALIFY`.
 
 ## Practice
 
-Hand a reviewer your prediction, source revision, exact command, raw output,
-and capture manifest. Ask them to reproduce it. Then alter one disposable byte
-and confirm that verification notices. Preserve the original reference.
+Give a friend your command, raw output, and bundle manifest; have them verify
+it, then alter one byte in a copy and watch verification fail.
 
 [Textbook home](../README.md) · [Previous chapter](08-experiments-and-controls.md) · [Next chapter](10-pi-operation-and-feature-reference.md)

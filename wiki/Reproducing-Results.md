@@ -1,51 +1,39 @@
 # Reproducing results
 
-There are three different activities here: running a software demonstration,
-checking a saved evidence package, and repeating a model experiment. Choose the
-one that matches your goal.
+Pick the level that matches what you want to check:
 
-## 1. Try the repeatable software demonstration
-
-Follow the [setup walkthrough](../docs/neural1/getting-started.md). With its
-virtual environment active, run this from the checkout root:
+## 1. Software demo and 6502 challenges (no model required)
 
 ```bash
 python -m neural1.demos --out out/my-first-demo
+neural1 list-challenges
+python -m pytest tests/test_neural1_challenges.py -v
 ```
 
-Read `summary.json` in that folder. It records `serial_opened: false` and labels
-itself a deterministic prototype demonstration. Choose a new folder for a
-separate demo. Fixed responses exercise the software without running a model.
+`out/my-first-demo/summary.json` records `serial_opened: false` using fixed
+fixture replies. Use a new `--out` directory for each demo you want to keep.
 
 ## 2. Verify a saved evidence bundle
-
-For a bundle you already have, replace `BUNDLE_PATH` with its directory:
 
 ```bash
 neural1 verify-bundle BUNDLE_PATH
 ```
 
-Inspect the returned validity and errors. Verification checks recorded file
-hashes and bundle structure; it does not rerun the model or prove a research
-claim. Keep the exact source revision and reproduction instructions with the
-package. Raw private Pi logs and model weights are not included in this repo.
+Checks file hashes and bundle structure without rerunning a model. Private Pi
+logs and model weights stay off GitHub.
 
-## 3. Repeat a real-model experiment
+## 3. Repeat a real-model run
 
-A real campaign requires a qualified local provider and model registry. Preserve
-its exact model identity, generation settings, seed, prompts, runtime revision,
-snapshots, and analysis version. A template registry intentionally lacks the
-metadata needed to execute a real campaign.
+Preserve the model digest, generation settings, seed, prompt/protocol, runtime
+revision, and snapshots. See the
+[reproducibility guide](../docs/neural1/research/reproducibility.md) and
+[Pilot 001 reproduction notes](../docs/neural1/research/pilot-001/reproducibility.md).
+Exact replay fails closed on any unrecorded `(prompt, agent_id, seed)` tuple.
 
-Begin with the [reproducibility procedure](../docs/neural1/research/reproducibility.md)
-and [model qualification](../docs/neural1/research/pilot-001/reproducibility.md).
-Review the [experimental controls](../docs/neural1/research/experimental-controls.md)
-before making changes. Exact replay uses recorded prompt/agent/seed tuples;
-missing recordings must fail rather than invent a replacement response.
+Run a challenge against a local model registry:
 
-The Pi's [acceptance record](../docs/neural1/operations/pi-closeout-2026-09-10.md)
-identifies its installed release. A fresh source checkout does not include the
-private deployment configuration, SSD state, or model store and is not a request
-to repeat commissioning.
+```bash
+neural1 run-challenge L2-ram-sum --registry /path/to/registry.json --model MODEL_ID --output out/l2.json
+```
 
-[Wiki home](Home.md) · [Previous: experiments](Experiments-and-Discoveries.md) · [Next: researcher guide](For-Researchers.md)
+[Wiki home](Home.md) · [Previous: Experiments](Experiments-and-Discoveries.md) · [Next: For researchers](For-Researchers.md)

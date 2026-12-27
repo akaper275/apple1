@@ -37,7 +37,7 @@ Do not price all 16 DRAM sockets as the historical base $666.66 configuration.
 | 555 timer | 1 | 1 | primary terminal drawing | Jan-1976 NE555 $0.49 comparator |
 | DS0025 two-phase MOS clock driver | 1 | 1 | primary schematic + 1975 National data book | price unresolved |
 
-## TTL population — primary drawing reconciled
+## TTL population: primary drawing reconciled
 
 | Part | Qty | Pre-cutoff price each | Extended |
 |---|---:|---:|---:|
@@ -144,9 +144,9 @@ This tier sensitivity is why MULTIVERSE preserves economic regimes rather than c
 
 Distinguish:
 
-1. **Drawing-permitted alternative** — explicitly allowed by Apple Drawing `00101`.
-2. **Historically market-available alternative** — eligible under a declared cutoff/procurement policy.
-3. **Observed production part** — documented on a specific surviving original board/batch.
+1. **Drawing-permitted alternative**: explicitly allowed by Apple Drawing `00101`.
+2. **Historically market-available alternative**: eligible under a declared cutoff/procurement policy.
+3. **Observed production part**: documented on a specific surviving original board/batch.
 
 Examples:
 

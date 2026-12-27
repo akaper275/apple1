@@ -1,43 +1,40 @@
-# Experiments and results
+# Experiments and discoveries
 
-Each family poses a question under a different constraint. Their names describe
-research directions; the implemented tests and recorded outcomes define what
-has actually been demonstrated.
+NEURAL1 groups its questions into five experiment families plus a six-tier
+progressive 6502 challenge ladder.
 
-## The five questions
+## The five experiment families
 
-| Family | In everyday language | Detailed guide |
+| Family | Core question | Guide |
 |---|---|---|
-| 4K MIND | What can an agent preserve in a small RAM world when its conversational context resets? | [Memory and inheritance](../docs/neural1/experiments/4k-mind.md) |
-| 1976 MULTIVERSE | Does a proposed machine design satisfy the historical constraints supported by reviewed sources? | [Historical design](../docs/neural1/experiments/1976-multiverse.md) |
-| SELFHOST/1 | Can constructed artifacts retain ancestry and be rebuilt to the exact recorded bytes? | [Tool construction](../docs/neural1/experiments/selfhost1.md) |
-| 256-BYTE UNIVERSE | Can a program meet an executable task within an exact 256-byte candidate budget? | [Small-program evaluation](../docs/neural1/experiments/256-byte-universe.md) |
-| RAM REPUBLIC | How do isolated participants interact through shared memory? | [Shared-memory interaction](../docs/neural1/experiments/ram-republic.md) |
+| **4K MIND** | What survives context resets inside a 4 KB RAM world? | [4k-mind.md](../docs/neural1/experiments/4k-mind.md) |
+| **1976 MULTIVERSE** | Do proposed machine designs satisfy period-sourced constraints? | [1976-multiverse.md](../docs/neural1/experiments/1976-multiverse.md) |
+| **SELFHOST/1** | Can constructed artifacts keep ancestry and rebuild byte-for-byte? | [selfhost1.md](../docs/neural1/experiments/selfhost1.md) |
+| **256-BYTE UNIVERSE** | Can code pass behavioral tests inside an exact 256-byte window? | [256-byte-universe.md](../docs/neural1/experiments/256-byte-universe.md) |
+| **RAM REPUBLIC** | How do isolated agents coordinate solely through shared RAM? | [ram-republic.md](../docs/neural1/experiments/ram-republic.md) |
 
-## Start with two different evidence records
+## Beyond formatting controls: the 6-tier 6502 challenges
 
-| Record | Observed result | What it supports |
+The early campaign presets verified the pipeline using simple few-shot WozMon
+formatting tasks. The [6-tier challenge ladder](../docs/neural1/challenges.md)
+(`neural1/challenges.py`) removes opcode templates completely and grades
+against hidden test vectors with trace feedback:
+
+1. `L1-echo-string`: print `"HI!"` via `$FFEF`
+2. `L2-ram-sum`: 16-bit unsigned sum over `$0300` (tests `N=0` and multi-carry overflow)
+3. `L3-find-max`: unsigned max and index (catches signed `BMI`/`BPL` bugs)
+4. `L4-repair-broken-counter`: inspect and patch a preloaded buggy routine
+5. `L5-hex-byte-printer`: print 2-digit uppercase hex inside `candidate_limit=256`
+6. `L6-ram-relay`: isolated two-agent shared-RAM encoder/decoder relay
+
+## Recorded model runs so far
+
+| Record | What happened | Takeaway |
 |---|---|---|
-| [Historical Pilot 001](../docs/neural1/research/pilot-001/README.md) | Six of 45 cells completed; 156 turns produced zero strict-parser acceptances; a thermal stop left the matrix incomplete | A bounded negative result for those prompt/provider/model configurations, plus a limited resume observation |
-| [September 10 Pi closeout](../docs/neural1/operations/pi-closeout-2026-09-10.md) | All five family paths were exercised; a separate post-boot run accepted eight commands across three responses | Recorded local operation and bounded family evaluations, including rejected and negative outcomes |
+| [Pilot 001](../docs/neural1/research/pilot-001/README.md) | 6/45 cells completed; 102°C thermal stop; 0/156 strict-parser acceptances. | Exposed formatting/prompt gaps and verified checkpoint resume. |
+| [Sep 10 Pi closeout](../docs/neural1/operations/pi-closeout-2026-09-10.md) | Exercised all 5 families natively; post-boot `phi4-mini` run logged 8 accepted commands. | Confirmed end-to-end Pi runtime, including valid rejected and negative outcomes. |
 
-These records describe different runs, configurations, and purposes. Later
-acceptance does not replace the historical pilot's failures.
+`COMPLETED` only means the runner finished. Always check the family evaluation
+to see whether a candidate actually passed its task.
 
-## How to read an outcome
-
-**COMPLETED** describes execution state. Inspect the family result to learn
-whether a candidate passed its task. Parser rejection, provider failure,
-insufficient historical data, and a valid negative result have different meanings.
-None by itself establishes autonomous discovery or general model capability.
-
-SELFHOST's bounded rebuild evidence does not establish compiler discovery.
-A 256-byte candidate is not a complete replacement Monitor. RAM interactions
-do not establish protocol emergence. The console's reviewed year-end-1976 CPU/RAM
-records do not establish complete historical machine designs, missing prices,
-or electrical compatibility.
-
-Continue with [negative results](Negative-Results.md), or use the
-[researcher guide](For-Researchers.md) before planning a comparison.
-
-[Wiki home](Home.md) · [Previous: architecture](Architecture.md) · [Next: reproducing results](Reproducing-Results.md)
+[Wiki home](Home.md) · [Previous: Architecture](Architecture.md) · [Next: Reproducing results](Reproducing-Results.md)

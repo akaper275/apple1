@@ -1,70 +1,43 @@
 # Sanyo monitors and Apple
 
-This file separates direct Apple evidence from later Apple-1 collecting culture.
+How direct Apple evidence separates from later collector tradition. Source IDs
+map to [../sources.md](../sources.md).
 
-## 1976: no Sanyo prescription in Apple-1 documentation
+## 1976: Apple-1 manual names Motorola and Ball, not Sanyo
 
-Apple's Operation Manual describes a generic composite-video interface, names
-Motorola and Ball as example monitor makers, and describes TV use through an RF
-modulator. Sanyo is not named. [A1]
+The 1976 Operation Manual specifies composite video for a standard monitor
+(citing Motorola and Ball as examples) or a home TV with an RF modulator [A1].
+Meanwhile, the Sanyo VM-4092 was genuinely in hobbyist use in 1976 (confirmed
+by the Smithsonian's Feb. 1976 unit and Corey Cohen's June 1976 original-owner
+Apple-1 setup [S3][S5]).
 
-## 1976: VM-4092 is historically plausible and has strong owner provenance
+## 1977: VM-4209 appears; Apple usage is the open question
 
-The VM-4092 was already a real microcomputer monitor in 1976, independently
-confirmed by Smithsonian provenance. A June 1976 VM-4092 also survives in an
-original-owner Apple-1 provenance chain reported by Corey Cohen. [S3][S5]
+- **Feb. 1977:** Earliest located surviving VM-4209 specimen. [S1]
+- **V&A interview (2020):** Notes the museum acquired an Apple II with *"the
+  same model of the Sanyo monitor that Steve Jobs used to take to trade fairs,"*
+  without citing the underlying photo or record. Strong lead, not primary proof. [A8]
+- **Stanford archive (M1007, Box 10, Folder 12):** Lists a 1977 West Coast
+  Computer Faire Apple booth photo available via remote scan request; monitor
+  models are not listed in the finding aid. [R3][R4]
 
-This is stronger evidence for Sanyo/Apple-1-period use than a later auction
-aesthetic, while still stopping short of a Byte Shop transaction document.
+## 1978: direct Apple property-tagged VM-4209
 
-## 1977: VM-4209 exists; Apple-specific use remains the missing link
+An April 1978 VM-4209 sold at RR Auction carries multiple Apple Computer Inc.
+asset tags, giving the earliest direct physical tie located between the VM-4209
+and Apple [S8].
 
-The earliest located VM-4209 specimen is dated February 1977. [S1]
+## Later collector canon
 
-The V&A's 2020 curatorial interview says the museum collected an Apple II with
-“the same model of the Sanyo monitor that Steve Jobs used to take to trade
-fairs.” This is a specific institutional secondary statement, but the published
-interview does not identify the event, photograph, or archival evidence behind
-it. It remains a high-value research lead rather than a primary proof. [A8]
+The Apple-1 Registry explains that high-profile auction photos repeatedly
+paired Apple-1 boards with VM-4209 and VM-4509 monitors, creating the myth that
+they were the uniquely authentic Apple-1 display [A2].
 
-Stanford's Apple Computer, Inc. Records finding aid identifies an Apple booth
-photograph from the 1977 West Coast Computer Faire in M1007, Box 10, Folder 12.
-Stanford offers remote digital-surrogate requests, but the finding aid itself
-cannot establish which monitors appear in the image. [R3][R4]
+## The real open question
 
-## 1978: direct Apple property-marked VM-4209
-
-A surviving April 1978 VM-4209 documented by RR Auction has multiple Apple
-property/asset markings. This is the strongest currently located physical
-link between this exact Sanyo model and Apple during the early company period.
-[S8]
-
-## Later Apple-1 visual canon
-
-The Apple-1 Registry explicitly describes the later phenomenon: famous auction
-pictures repeatedly used VM-4209/VM-4509 monitors, creating a widespread belief
-that the square Sanyo was the uniquely correct Apple-1 monitor. The Registry
-rejects that interpretation and notes that many displays were used. [A2]
-
-That later cultural association is historically real. The repository preserves
-it as a later layer rather than projecting it back into 1976.
-
-## Current narrow research question
-
-The strongest unresolved question is no longer “Was the VM-4209 the Apple-1
-monitor?” It was not.
-
-The useful question is:
-
-> When is the earliest primary evidence that Apple itself used a VM-4209, and
-> for what purpose?
-
-The evidence window is presently bounded by:
-
-- February 1977: VM-4209 exists. [S1]
-- April 1978: an Apple-property-marked VM-4209 exists. [S8]
-
-The Stanford booth photograph and V&A accession research are the most direct
-next steps. See [../research-requests.md](../research-requests.md).
-
-Source IDs are defined in [../sources.md](../sources.md).
+We already know the VM-4209 was not an official 1976 Apple-1 monitor. The
+useful question now is narrower: **what is the earliest primary evidence of
+Apple itself using a VM-4209, and how was it used?** Right now the window sits
+between February 1977 [S1] and April 1978 [S8]. Requesting Stanford's 1977
+booth scan and V&A accession notes is the fastest way to narrow it
+([../research-requests.md](../research-requests.md)).

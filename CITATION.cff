@@ -4,7 +4,7 @@ title: "Apple-1 Preservation, Field Library, and NEURAL1"
 type: software
 authors:
   - name: "Alex Kaper"
-repository-code: "https://github.com/SquirmyWormy275/apple1"
+repository-code: "https://github.com/akaper275/apple1"
 license: "Apache-2.0"
 version: "0.2.0"
 date-released: 2026-12-27

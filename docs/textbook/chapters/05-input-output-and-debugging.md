@@ -1,84 +1,65 @@
-# 5. Connect input, memory, and visible output
+# 5. Connect input, memory, and screen output
 
-The line-input lesson is an end-to-end program small enough to trace completely.
-Its 26-byte artifact reads a high-bit keyboard stream, saves each byte in an
-indexed buffer, echoes it, and reaches Monitor warm entry on the defined exit.
+The 26-byte line-input program (`software/ram-only/line-input-0300.hex`) is
+small enough to trace instruction by instruction: it polls keyboard status,
+stores high-bit characters into `$0400,Y`, echoes them via `$FFEF`, and exits
+to `$FF1F` on Return.
 
-## Read the pipeline
+## The loop
 
-1. Initialize Y, the buffer index.
-2. Poll the keyboard status convention represented by the harness.
-3. Read a character when ready.
+1. Clear `Y` (buffer index).
+2. Poll keyboard status (`$D011`) until bit 7 is set.
+3. Read the character from `$D010`.
 4. Store it at `$0400,Y`.
-5. Call the Monitor ECHO stub.
-6. Compare with high-bit carriage return and either exit or advance Y.
+5. Call Monitor `ECHO` (`$FFEF`).
+6. Compare against high-bit Return (`$8D`): exit to `$FF1F` if equal, otherwise
+   increment `Y` and loop while `BPL`.
 
-Read [A05's original activity](../../field-library/A05-keyboard-to-screen/ACTIVITY.md)
-and the [program annotations](../../field-library/program-annotations/README.md).
-The host harness supplies readiness/input bytes; it does not measure a physical
-keyboard, PIA, Propeller, USB serial connection, or display timing.
+See [A05's activity](../../field-library/A05-keyboard-to-screen/ACTIVITY.md)
+and [program annotations](../../field-library/program-annotations/README.md).
 
-## A complete test case
+## Tracing `HI` + Return
 
-For `HI` plus Return, predict the screen and buffer before running M03.
-The recorded output contains `"HI\r"` for both fields, `returned_to_monitor`
-true, and 30 instructions in this harness. The carriage return is stored because
-the store occurs before the exit comparison.
+Run `M03` with `HI\r`: both `screen_text` and `buffer_text` record `"HI\r"`,
+`returned_to_monitor` is `True`, and the harness executes **30 instructions**.
+The Return byte lands in the buffer because the store happens before the exit
+comparison. An empty line (`\r` alone) is still a real 1-byte input (`A05`).
 
-The empty line still contains Return. Treat it as a real case, not the absence
-of an input event. A05 runs both cases. To investigate long input, derive the
-index and branch limits from the listing and compare actual harness results;
-do not assume unrestricted buffer growth.
+## Exact instruction count and the 128-byte boundary
 
-## Derive the work and test the boundary
-
-Run [T11](../features/T11.md). For an ordinary character the harness counts
-status load, readiness branch, data load, store, JSR, ECHO-stub RTS, compare,
-exit branch, INY and loop branch: ten instructions. The CR path omits the last
-two. Include the one-instruction setup and final JMP:
+Run [T11](../features/T11.md). Each normal character takes 10 instructions in
+the harness (status load, branch, data load, store, `JSR`, stub `RTS`, compare,
+branch, `INY`, loop branch); Return takes 8, plus 1 setup and 1 final `JMP`:
 
 ```text
-1 + 10*n + 8 + 1 = 10*(n+1), for 0 <= n <= 127
+instructions = 1 + 10*n + 8 + 1 = 10*(n + 1), for 0 <= n <= 127
 ```
 
-This count assumes supplied input is immediately ready; it does not measure
-physical polling delays or cycles. At 127 ordinary characters plus CR, all 128
-bytes fit and the count is 1280. At 128 ordinary characters plus CR, Y becomes
-$80 after the 128th store; BPL falls through before reading Return. The count
-becomes 1282 and the returned buffer has no CR terminator. A consumer must not
-search beyond the declared buffer merely because it expects Return to exist.
+- **127 chars + Return:** All 128 bytes fit (`1,280` instructions).
+- **128 chars + Return:** After the 128th store, `INY` moves `Y` to `$80`
+  (negative), so `BPL` exits *before* reading Return (`1,282` instructions, no
+  `$8D` terminator in `$0400–$047F`).
 
-The harness extracts at most 128 buffer bytes. That extraction bound is
-different from proving an arbitrary program stayed within that memory range.
-A new routine needs its own sentinel/write checks, as T02 demonstrates.
+Never assume a buffer has a terminator past its 128-byte limit, and add
+sentinel bytes (as in `T02`) whenever you write new buffer code.
 
-## Display output and an output log
+## Screen log vs. terminal emulator
 
-The CPU produces a character through the modeled ECHO entry point. The harness
-records the character as text. Its `screen_text` is a log of emitted characters,
-not a full terminal emulator supporting arbitrary cursor motion, scrolling, or
-screen editing. The `buffer_text` is read from the modeled data area.
+The harness records emitted bytes as plain text in `screen_text` (no cursor
+motion or screen editing) and reads `$0400–$047F` into `buffer_text`. Keep the
+separate echo-twice variant (`line-input-echo-0300.hex`) distinct rather than
+altering it in place.
 
-The longer echo variant has different observed control flow. Keep it a separate
-artifact and do not silently "fix" it during a lesson. Its behavior and intended
-purpose are separate questions in the existing verification register.
+## Writing a clean bug report
 
-## Build a useful bug report
-
-Write the exact input, source artifact/hash, load address, expected output,
-actual output, stop reason, instruction bound, and minimal changed bytes.
-Include a negative case. A clean Monitor return does not prove that every byte
-was written to the correct location.
+Include input bytes, hex/source file, load address, expected vs. actual output,
+stop reason, instruction count, and a failing boundary case. A clean exit to
+`$FF1F` never guarantees the right bytes landed at the right addresses.
 
 ## Practice
 
-Predict `A` plus Return, then run a scratch variation of M03. Explain the change
-in work from the additional ordinary character. A timing claim would require
-more than an instruction count: the physical implementation and measurement
-procedure would also matter.
-
-For a different output exercise, R01 constructs a 40-column banner; R02 treats
-animation as state transitions. Neither activity assumes a physical video driver
-or a working serial connection.
+Predict `"A\r"`, run a scratch tweak of `M03`, and explain why the instruction
+count changed by 10. For two more output patterns, try `R01` (40-column banner)
+and `R02` (state-transition animation).
 
 [Textbook home](../README.md) · [Previous chapter](04-assembly-and-control-flow.md) · [Next chapter](06-algorithms-basic-and-creative-computing.md)

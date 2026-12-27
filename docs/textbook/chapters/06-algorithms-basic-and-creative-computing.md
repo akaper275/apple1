@@ -1,59 +1,43 @@
 # 6. Express the same idea at different levels
 
-Machine code exposes operations that higher-level languages package together.
-A BASIC interpreter handles parsing, variables, arithmetic, and output. The
-original B-series companions use marked Python analogues. The new
-[BASIC chapter](../reference/basic.md) and U01–U06 execute the identified
-Apple-1 interpreter on a modeled NMOS 6502. Compare both modes deliberately;
-a Python calculation does not validate BASIC syntax or representation.
+Assembly puts every register and byte in your hands; an interpreter like
+Apple-1 Integer BASIC trades that control for faster program authoring. The
+`B01–B05` companions show Python analogues, while Chapter 13 and `U01–U06` run
+the actual preserved Integer BASIC ROM on `py65` ([BASIC reference](../reference/basic.md)).
 
-## Compare a task rather than ranking languages
+## Compare the exact task
 
-Storing the constant 42 is not the same task as computing 6 times 7 for arbitrary
-inputs. B01 compares the represented result and explicitly states that boundary.
-An honest comparison accounts for interpreter/runtime storage, development time,
-execution cost, and the control the task requires.
+Storing the constant `42` (`B01`) is a different task from multiplying two
+inputs. When comparing assembly against BASIC, track code size, interpreter RAM
+overhead, author time, and numeric limits (16-bit signed integers in Apple-1
+BASIC vs. arbitrary-precision integers in Python). `B02` breaks a program into
+input, state, computation, and output so you can port the same structure across
+languages cleanly.
 
-B02 separates input, state, computation, and output. Before translating its flow
-into any language, define the accepted numeric range and error behavior.
-Python's numbers and strings do not establish Apple-1 BASIC syntax, integer
-limits, or allocation rules. Use the original lesson's source notes for those.
+## Trace algorithms by hand
 
-## Make an algorithm executable in your head
+- **`B03`:** Turn an informal sum into an exact step-by-step accumulator trace.
+- **`B04`:** Bubble sort swaps out-of-order neighbors and stops only after a
+  full clean pass (remember that final pass still does comparisons).
 
-An algorithm needs a definite next step and stopping rule. B03 replaces an
-ambiguous sum with a finite item-by-item trace. B04 compares adjacent items,
-swaps out-of-order pairs, and stops after a pass without swaps. The final
-no-swap pass still performs work.
+Test any sort on empty, 1-element, sorted, reverse-sorted, and duplicate inputs
+before optimizing.
 
-Before optimizing a sort, test an empty sequence, one item, already-sorted and
-reverse-sorted inputs, and repeated values. State whether preserving the order
-of equal items matters. A sorted final list alone does not reveal the algorithm
-or its comparison cost.
+## Creative programs are still state + rules
 
-## Creative work is also state and rules
+- **`R01`:** Fixed 40-column banner with printable ASCII validation.
+- **`R02`:** Animation modeled as position and direction state updates.
+- **`R03`:** Rule-generated triangle comparing code size against stored art.
+- **`R04`:** Room/exit/inventory state machine with defined invalid-move handling.
+- **`R05`:** Rhythm bits mapped to beat/rest slots.
 
-- R01 uses a fixed-width grid and checks printable characters.
-- R02 represents animation with position and direction; it does not implement
-  physical frame timing or cursor addressing.
-- R03 generates a triangle from a rule and lets you compare code size with a
-  stored picture.
-- R04 makes rooms, exits, and inventory state explicit; an invalid action has a
-  defined result.
-- R05 interprets bits as clap/rest slots. Tempo and sound generation are extra
-  parameters and hardware mechanisms, not properties of the bit pattern alone.
-
-Each example has a recorded host result. These patterns make good later assembly
-projects once you can state memory layout, input contract, stop conditions, and
-tests. A host prototype is a design aid, not evidence that the same feature is
-already implemented on the Replica.
+Each of these makes a clean future 6502 project once you pin down memory layout,
+input handling, and exit conditions.
 
 ## Practice
 
-Choose a two-room story. Draw the transition graph, include one unavailable exit,
-and trace three actions. Then write a design card for its assembly implementation:
-state bytes, program range, input interpretation, display routine, and exit.
-Use A06 and R04 as starting points. Keep an honest list of features you have not
-implemented; it is part of a good project explanation.
+Design a two-room text adventure, sketch its transition graph (including one
+blocked exit), trace three moves, and write an assembly memory/exit spec
+starting from `A06` and `R04`.
 
 [Textbook home](../README.md) · [Previous chapter](05-input-output-and-debugging.md) · [Next chapter](07-local-models.md)

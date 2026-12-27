@@ -1,36 +1,32 @@
-# Emulator and demo preparation
+# Emulator and host demo guide
 
-Use an Apple-1 emulator as an off-device rehearsal environment for Monitor
-syntax, 6502 byte sequences, program flow, screenshots, and presentation
-scripts. Emulator results are useful software evidence but never prove a
-Replica 1 Plus electrical, Propeller, PS/2, FT232R, or timing behavior.
+[`tools/apple1_emulator.py`](../tools/apple1_emulator.py) is a small,
+ROM-free `py65` harness for running the `$0300` RAM-only programs on a modern
+machine. It models Apple-1 high-bit keyboard input (`$D010`/`$D011`), Monitor
+`ECHO` (`$FFEF`), and warm return (`$FF1F`), without touching serial ports or
+needing an Apple-1 ROM image.
 
-The repository now includes `tools/apple1_emulator.py`: a pinned Py65-backed,
-ROM-free harness that executes the RAM-only `$0300` programs with Apple-1
-keyboard high-bit input and a Monitor ECHO stub. It is deliberately narrower
-than a complete Apple-1 machine emulator: it does not ship a Woz Monitor ROM,
-emulate the Propeller, or open serial hardware.
-
-```powershell
-python -m pip install -r requirements-dev.txt
-python -m pytest tests\test_apple1_emulator.py -q
-python .\tools\apple1_emulator.py .\software\ram-only\line-input-0300.hex --input "HI`r"
+```bash
+python -m pytest tests/test_apple1_emulator.py -q
+python tools/apple1_emulator.py software/ram-only/line-input-0300.hex --input $'HI\r'
 ```
 
-## Repeatable rehearsal packet
+For full Integer BASIC and CFFA1 ROM execution on the host, see
+[`tools/apple1_basic.py`](../tools/apple1_basic.py) and
+[`tools/cffa1_model.py`](../tools/cffa1_model.py). For 6502 LLM benchmarks,
+see [NEURAL1 challenges](neural1/challenges.md).
 
-- Emulator name/version and ROM image provenance
-- Exact program bytes and load address
-- Input transcript and screen capture
-- Expected exit path: Monitor warm entry at `$FF1F`, not `RTS` after the
-  Monitor's `R` command
-- Any discrepancy from the RAM-only library, retained as a software issue
+## Text formatting for 40-column output
 
-For host-generated demonstrations, use `tools.apple1_text.format_for_apple1`.
-It produces deterministic upper-case seven-bit printable text with visible `?`
-substitution for unsupported characters and fixed-width wrapping. It has no
-serial or model dependency, which keeps demo work separate from the blocked
-hardware path.
+`tools.apple1_text.format_for_apple1` formats host text into deterministic
+7-bit uppercase printable ASCII wrapped to 40 columns (substituting `?` for
+unsupported glyphs). It has no serial or model dependency.
 
-Do not connect an emulator to the physical serial device, and do not use a
-successful emulator run to waive a hardware evidence gate.
+## Rehearsal checklist
+
+When comparing an emulated run against future physical hardware, record:
+
+- Exact program bytes and load address.
+- Input transcript and screen output.
+- Exit path (`JMP $FF1F` Monitor warm entry, not `RTS` after Monitor `R`).
+- Any behavioral difference between host `py65` and the physical board.

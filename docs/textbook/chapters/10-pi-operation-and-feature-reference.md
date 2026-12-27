@@ -1,68 +1,49 @@
-# 10. Understand deployment without confusing it with a lab
+# 10. Understand Pi deployment
 
-The worked examples run in a checkout. The commissioned Pi is a pinned,
-configured deployment with an identified SSD, native model store, resource
-guards, and user-service workers. Installing the Python package alone does not
-create that environment.
+The textbook labs run inside any local checkout. The Raspberry Pi 5 box is a
+pinned deployment with a dedicated 1 TB SSD, local Ollama store, resource
+watchdogs, and `systemd` user-service workers.
 
-## Read the installed identity first
+## Pinned releases vs. repo head
 
-The [September closeout](../../neural1/operations/pi-closeout-2026-09-10.md)
-identifies the actual Pi application and installer revisions. Publishing a new
-GitHub source version does not update it. The current source adds contextual
-help, shorter SOURCE syntax, and readable output options; use the closeout's
-command list for the recorded installed release.
+The [Sep 10 closeout](../../neural1/operations/pi-closeout-2026-09-10.md) logs
+the exact installed Pi release (`4f06e6d`). Pushing code to GitHub never
+updates the Pi automatically. Launch the Pi console with `neural1` and check
+`HELP`, `STATUS`, `MODELS`, and `LESSONS` first; `MODEL <id>` verifies the live
+Ollama digest before saving your account preference.
 
-On that existing installation the entry point is `neural1`. Begin with HELP,
-STATUS, MODELS, and LESSONS. These discover capabilities and current state before
-a run. Model selection validates its live identity; a remembered preference is
-not permission to replace the registry or weights.
+## Fail-closed storage checks
 
-## Storage is part of correctness
+If an external SSD fails to mount, writing to `/mnt/neural1-ssd` silently fills
+the boot microSD card instead. `neural1/deployment.py` (`F25`) prevents that by
+checking filesystem UUID, mount target, role marker, free space, and resolved
+write paths through `findmnt` before doing any work.
 
-A missing mount can leave an ordinary directory with the same path. Writing
-there would put state on the wrong disk. F25 shows the storage guard rejecting
-such a directory without creating fallback files. Free space alone cannot
-establish identity. The configured UUID, mount source, role, capacity, and
-resolved paths are checked before work.
+`F17` and `F24` exercise disk-image inspection and migration copy/verify plans
+safely on tiny temp fixtures.
 
-F17 inspects an authored tiny image file; it never opens a real disk. F24 plans,
-copies, and verifies tiny files between disposable fixture directories. It
-retains the source. Those examples teach formats and integrity without claiming
-a dedicated SSD was commissioned.
+## Workers and resource watchdogs
 
-## Worker lifecycle and resource stops
+Pi runs execute in transient `systemd-run --user` services guarded by `flock`
+locks and `/proc/<pid>/stat` process-start checks. A 2-second watchdog monitors
+temperature (75°C limit), free RAM, SSD mount health, and `vcgencmd
+get_throttled` flags, stopping the worker cleanly if any check trips. `F16` and
+`L06` inspect the saved Sep 10 logs offline.
 
-Installed workers use systemd user services, task identities, locks, durable
-logs, and watchdog checks. Temperature, available memory, storage identity,
-capacity, and current Pi throttling conditions can stop work. A worker log is
-not proof of a successful scientific task, and repeated retries can duplicate
-work or hide an unresolved resource problem.
+## Operator-only tools
 
-The native closeout records actual cancellation/resume and late-SSD startup.
-F16/L06 read that retained evidence. They do not newly test power behavior,
-network reliability, service ownership, or cooling.
-
-## What belongs to an operator procedure
-
-`neural1-storage` can inspect images, baseline a mounted rootfs, initialize role
-markers, plan/copy/verify a migration, and finalize verified temporary-source
-deletion. The last step is destructive and deliberately separate. The Pi
-installer changes a pinned deployment and makes backups; it is not first-launch
-setup for a lesson. Physical serial, firmware, EEPROM, CFFA1, GPIO, and wiring
-procedures remain outside this automatic course.
-
-Use the [operator guide](../../neural1/operations/terminal-application.md),
-[SSD commissioning record](../../neural1/operations/ssd-commissioning.md), and
-[Replica investigation](../../troubleshooting.md) for those environments.
-The [coverage register](../coverage.md) marks operator-only surfaces explicitly.
-It does not turn a syntax example or a retained record into a newly executed test.
+`neural1-storage` handles SSD baselining, role markers, and verified migrations
+(keeping temporary-source cleanup as a separate final step).
+`tools/neural1_install_pi.py` manages pinned releases under
+`/opt/neural1/releases/` and config backups in `/var/backups/neural1/`. See the
+[terminal guide](../../neural1/operations/terminal-application.md),
+[SSD commissioning](../../neural1/operations/ssd-commissioning.md),
+[troubleshooting](../../troubleshooting.md), and [coverage.md](../coverage.md).
 
 ## Practice
 
-Explain the difference between a directory, a mounted volume, its identity,
-a model store, and a qualified model record. Then explain how you would recognize
-an interrupted run without editing its cancellation files. Use the documented
-STATUS/SHOW/TRANSCRIPT outputs and the saved evidence relationships.
+Explain the difference between a plain directory, a mounted volume, its
+filesystem UUID, an Ollama blob store, and a verified registry entry, and show
+how `STATUS`/`SHOW`/`TRANSCRIPT` let you spot an interrupted run safely.
 
 [Textbook home](../README.md) · [Previous chapter](09-campaigns-evidence-and-recovery.md) · [Next chapter](11-preservation-and-teaching.md)

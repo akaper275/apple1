@@ -1,85 +1,34 @@
 # NEURAL1
 
-NEURAL1 uses the Apple-1 architecture as a constrained experimental world for
-small local language models. Models propose commands; deterministic execution
-checks what those commands actually do. Persistent RAM, lineage, and META/1
-make the resulting behavior inspectable rather than relying on a model's
-account of its own success.
-
-## Working state
-
-**Virtual Apple-1 execution; native Pi operation recorded; physical Replica
-integration not qualified.** These describe different parts of the system.
-
-The repository includes the terminal application, shared runtime, five
-experiment families, deterministic demonstrations, campaign tools, and META/1.
-The [native Pi closeout](operations/pi-closeout-2026-09-10.md) records the
-installed application's identity and acceptance results. On the commissioned
-Pi, launch with `neural1`; the [operator guide](operations/terminal-application.md)
-explains its commands. A GitHub merge does not reinstall the Pi or reproduce
-its private configuration and SSD state in a fresh development checkout.
+NEURAL1 constrains small local language models to an Apple-1 interface: WozMon
+commands, 1–4 KB of RAM (or a strict 256-byte window), and deterministic `py65`
+execution. Models propose; `py65` checks what actually happened; META/1 links
+results to artifact hashes.
 
 ```text
-PORTAL -> COMPUTER       NO MODEL CALLS
-       -> FIELD LIBRARY  SOURCES + DETERMINISTIC RESULTS -> EXPLANATION
-       -> NEURAL1        SHARED RUNTIME -> FIVE EXPERIMENTS -> META/1
+PORTAL -> COMPUTER       ordinary Apple-1, no AI needed
+       -> FIELD LIBRARY  42 lessons + deterministic traces
+       -> NEURAL1        virtual 6502 -> 5 families + 6-tier challenges -> META/1
 ```
 
-## The five experiments
+## Experiments & benchmarks
 
-| Family | Implemented foundation |
+| Track | Focus |
 |---|---|
-| [4K MIND](experiments/4k-mind.md) | WozMon-only deposits/examines, persistent RAM, context-reset rehearsal, lineage, and recorded catastrophes |
-| [1976 MULTIVERSE](experiments/1976-multiverse.md) | Provenance-aware component and machine-genome schemas with deterministic validation |
-| [SELFHOST/1](experiments/selfhost1.md) | Ancestry-checked stages and an exact rebuild criterion |
-| [256-BYTE UNIVERSE](experiments/256-byte-universe.md) | Exact 256-byte enforcement and deterministic acceptance tests |
-| [RAM REPUBLIC](experiments/ram-republic.md) | Isolated participants using one shared RAM world, without an agent-to-agent chat channel |
+| **[6-tier 6502 challenges](challenges.md)** | `L1`–`L6` machine-code benchmarks with no solution bytes in prompts, hidden test vectors, trace feedback, `candidate_limit=256`, and two-agent RAM relay. |
+| [4K MIND](experiments/4k-mind.md) | Persistent RAM across context resets, snapshots, lineage, and disturbances. |
+| [1976 MULTIVERSE](experiments/1976-multiverse.md) | Period-sourced 1976 hardware genomes and schema validation. |
+| [SELFHOST/1](experiments/selfhost1.md) | Multi-stage bootstrap ancestry and byte-exact rebuild checks. |
+| [256-BYTE UNIVERSE](experiments/256-byte-universe.md) | Strict `$0200–$02FF` memory confinement and positive/negative controls. |
+| [RAM REPUBLIC](experiments/ram-republic.md) | Isolated multi-agent coordination solely through shared RAM. |
 
-All families share providers, run manifests, virtual worlds, WozMon sessions,
-artifact hashes, event records, snapshots, forks, lineage, and evidence
-conventions. [META/1](meta1/claim-graph.md) records claims, supporting evidence,
-relations, falsification definitions, and proof capsules.
+## Guides
 
-An exercised family is not automatically a successful scientific result. The
-Pi closeout preserves positive controls and rejected/negative outcomes.
-[Historical Pilot 001](research/pilot-001/README.md) remains separate, with its
-original incomplete matrix, thermal stop, and parser failures.
+- **Quickstart:** [Five-minute walkthrough](getting-started.md)
+- **Design:** [System overview](architecture/system-overview.md), [META/1 claim graph](meta1/claim-graph.md), [data schemas](data/schemas.md), [portal interface](interface/portal.md)
+- **Pi 5 box:** [Terminal guide](operations/terminal-application.md), [Sep 10 closeout](operations/pi-closeout-2026-09-10.md), [storage layout](architecture/storage-layout.md), [recovery](operations/pi-recovery.md)
+- **Research & records:** [Pilot 001](research/pilot-001/README.md), [methodology](research/methodology.md), [controls](research/experimental-controls.md), [reproducibility](research/reproducibility.md), [threats to validity](research/threats-to-validity.md), [technical report](publications/technical-report.md)
+- **1976 corpus:** [Source ingestion](history/source-ingestion.md), [console corpus review](history/console-corpus-review.md)
 
-## Find the right guide
-
-- **Try it for the first time:** [five-minute walkthrough](getting-started.md),
-  with a model-free demonstration and a first lesson.
-- **Understand the design:** [system overview](architecture/system-overview.md),
-  [research agenda](research/research-agenda.md), [data formats](data/schemas.md),
-  and [portal interface](interface/portal.md).
-- **Operate the Pi:** [terminal commands](operations/terminal-application.md),
-  [current status](../STATUS.md#neural1-on-the-pi),
-  [closeout and recovery context](operations/pi-closeout-2026-09-10.md),
-  [storage lifecycle](architecture/storage-lifecycle.md), and
-  [SSD layout](architecture/storage-layout.md).
-- **Read preservation and setup history:** [Pi image baseline](operations/pi-image-baseline.md),
-  [image archaeology](preservation/pi-image-archaeology-2026-08-30.md),
-  [Pi recovery](operations/pi-recovery.md), and
-  [SSD commissioning](operations/ssd-commissioning.md).
-- **Run or review research:** [methodology](research/methodology.md),
-  [controls](research/experimental-controls.md),
-  [reproducibility](research/reproducibility.md),
-  [threats to validity](research/threats-to-validity.md), and
-  [initial technical report](publications/technical-report.md).
-- **Develop and test:** [off-device validation commands](../../README.md#development-and-validation)
-  and the [project map](../PROJECT-MAP.md).
-
-## Interpret the evidence
-
-`[V]` means virtual Apple-1 execution. `[P]` is reserved for explicitly
-commissioned physical qualification; a real Pi host alone does not earn that
-label. `[M]` identifies a META result.
-
-A model response is not execution evidence. Fake-provider demonstrations are
-software tests, not LLM research findings. Synthetic fixtures are not historical
-facts. The broad staged historical corpus and the console's reviewed year-end
-CPU/RAM records have separate [provenance scopes](history/console-corpus-review.md).
-Unknown prices remain null.
-
-Development and CI do not authorize serial opens, firmware/EEPROM/CFFA1 writes,
-GPIO, or physical Replica commissioning.
+Status and off-device safety rules: [docs/STATUS.md](../STATUS.md) and
+[docs/repository/architecture.md](../repository/architecture.md).
