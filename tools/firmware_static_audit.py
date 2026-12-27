@@ -6,9 +6,8 @@ import argparse
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
-
 
 MAIN_SOURCE = "replica 110REV03.spin"
 

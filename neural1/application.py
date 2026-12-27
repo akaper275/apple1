@@ -255,6 +255,13 @@ def ingest(config: ApplicationConfig, root: Path) -> str:
         database.close()
 
 
+def _proc_state_and_start(stat_text: str) -> tuple[str, str]:
+    # Linux comm can contain spaces or ')'; fields after the final ') '
+    # start at field 3 (state), so starttime (field 22) is index 19.
+    fields = stat_text.rsplit(') ', 1)[1].split()
+    return fields[0], fields[19]
+
+
 def _verified_worker_running(root: Path, config_path: Path, *, proc_root: Path = Path('/proc')) -> bool:
     """Read-only identity check; stale PID/summary files are never liveness proof."""
     try:
@@ -262,11 +269,8 @@ def _verified_worker_running(root: Path, config_path: Path, *, proc_root: Path =
         if not isinstance(info, dict) or info.get('status') != 'RUNNING' or type(info.get('pid')) is not int or info['pid'] <= 0:
             return False
         proc = proc_root / str(info['pid'])
-        stat = proc.joinpath('stat').read_text()
-        # Linux comm can contain spaces; fields after its closing parenthesis
-        # start at field 3 (state), so starttime field 22 is index 19 here.
-        fields = stat.rsplit(') ', 1)[1].split()
-        if fields[0] in {'Z', 'X'} or fields[19] != str(info.get('process_start', '')):
+        state, start = _proc_state_and_start(proc.joinpath('stat').read_text())
+        if state in {'Z', 'X'} or start != str(info.get('process_start', '')):
             return False
         arguments = proc.joinpath('cmdline').read_bytes().split(b'\0')
 
@@ -390,16 +394,16 @@ class Application:
             time.sleep(0.1)
         raise Neural1Error(f'worker startup unconfirmed; inspect {log}')
 
-    def cancel(self, campaign_id: str) -> dict[str, Any]:
+    def cancel(self, campaign_id: str, *, proc_root: Path = Path('/proc')) -> dict[str, Any]:
         self.config.storage_check()
         root = self.root(campaign_id)
         CampaignEngine(self.config.output, self.registry, {}).cancel(campaign_id)
         info_path = root / 'worker.json'
         if info_path.exists():
             info = json.loads(info_path.read_text())
-            proc = Path('/proc') / str(info['pid'])
+            proc = proc_root / str(info['pid'])
             try:
-                same_start = proc.joinpath('stat').read_text().split()[21] == info['process_start']
+                same_start = _proc_state_and_start(proc.joinpath('stat').read_text())[1] == str(info.get('process_start', ''))
                 arguments = proc.joinpath('cmdline').read_bytes().split(b'\0')
                 if same_start and b'neural1.application' in arguments and campaign_id.encode() in arguments:
                     os.kill(info['pid'], signal.SIGTERM)
@@ -670,7 +674,7 @@ def worker(config: ApplicationConfig, campaign_id: str, resume: bool, launch_id:
         identity = check_model(run_registry, spec.model_ids[0])
         if not resume:
             run_registry.save(root / 'effective-registry.json')
-        (root / 'worker.json').write_text(json.dumps({'pid': os.getpid(), 'process_start': Path('/proc/self/stat').read_text().split()[21], 'started_at': time.time(), 'model': identity, 'launch_id': launch_id, 'status': 'RUNNING'}, indent=2))
+        (root / 'worker.json').write_text(json.dumps({'pid': os.getpid(), 'process_start': _proc_state_and_start(Path('/proc/self/stat').read_text())[1], 'started_at': time.time(), 'model': identity, 'launch_id': launch_id, 'status': 'RUNNING'}, indent=2))
         stop = threading.Event()
         violations: list[str] = []
 

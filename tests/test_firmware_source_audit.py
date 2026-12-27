@@ -6,7 +6,6 @@ import hashlib
 import json
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VENDOR_DIR = REPO_ROOT / "firmware" / "vendor" / "110REV03"
 MANIFEST_PATH = VENDOR_DIR / "provenance.json"

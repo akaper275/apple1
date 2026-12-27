@@ -121,9 +121,9 @@ def _validate_sha256sums(packet_dir: Path) -> None:
     }
     if set(listed) != expected:
         raise TracePacketError("SHA256SUMS must cover every local regular file except itself")
-    for relative, digest in listed.items():
-        if hashlib.sha256((packet_dir / relative).read_bytes()).hexdigest() != digest:
-            raise TracePacketError(f"SHA256SUMS mismatch for {relative}")
+    for rel_key, digest in listed.items():
+        if hashlib.sha256((packet_dir / rel_key).read_bytes()).hexdigest() != digest:
+            raise TracePacketError(f"SHA256SUMS mismatch for {rel_key}")
 
 
 def validate_trace_packet(packet: Mapping[str, object], *, packet_dir: Path | None = None) -> None:
@@ -145,8 +145,10 @@ def validate_trace_packet(packet: Mapping[str, object], *, packet_dir: Path | No
     if reset_channels:
         if not any(channel.get("safe") and channel.get("physical_point_evidence") for channel in reset_channels):
             raise TracePacketError("a recorded RESn channel must be safe and physically evidenced")
-    elif not isinstance(packet.get("resn_unavailable_reason"), str) or not packet["resn_unavailable_reason"].strip():
-        raise TracePacketError("record a safe RESn channel or resn_unavailable_reason")
+    else:
+        reason = packet.get("resn_unavailable_reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise TracePacketError("record a safe RESn channel or resn_unavailable_reason")
     raw_files = packet["raw_capture_files"]
     if not isinstance(raw_files, list) or not raw_files:
         raise TracePacketError("at least one native raw capture file is required")

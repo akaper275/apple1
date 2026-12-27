@@ -15,7 +15,6 @@ from tools.virtual_bridge import (
     write_transcript,
 )
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 

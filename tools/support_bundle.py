@@ -10,9 +10,9 @@ import argparse
 import hashlib
 import json
 import zipfile
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Sequence
 
 
 class SupportBundleError(ValueError):

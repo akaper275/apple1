@@ -37,18 +37,25 @@
       "evaluate-campaign",
       "export-bundle",
       "history-status",
+      "list-challenges",
       "pilot-report",
       "qualify-models",
       "run-campaign",
+      "run-challenge",
       "validate-campaign",
       "verify-bundle"
     ],
     "flags": [
       "--debug",
+      "--fake-script",
+      "--max-turns",
       "--meta-database",
+      "--model",
       "--output",
+      "--registry",
       "--reproduce",
       "--runtime-metadata",
+      "--seed",
       "--thermal-log"
     ],
     "teaching_route": "F04, F05, F06, F26; developer campaign/report commands use explicit artifacts"

@@ -5,17 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable, Protocol, Sequence
+from typing import Protocol
 
 try:  # Support both ``python -m tools.virtual_bridge`` and documented script use.
     from tools.apple1_emulator import Apple1RamHarness
     from tools.apple1_text import format_for_apple1
 except ModuleNotFoundError:  # pragma: no cover - exercised by the direct-script smoke test
-    from apple1_emulator import Apple1RamHarness
-    from apple1_text import format_for_apple1
+    from apple1_emulator import Apple1RamHarness  # type: ignore[import-not-found,no-redef]
+    from apple1_text import format_for_apple1  # type: ignore[import-not-found,no-redef]
 
 
 class BridgeError(RuntimeError):
@@ -53,7 +54,7 @@ class OllamaModelClient:
     @staticmethod
     def _run(command: list[str]) -> str:
         try:
-            completed = subprocess.run(command, check=True, capture_output=True, text=True)
+            completed = subprocess.run(command, check=True, capture_output=True, text=True)  # noqa: S603 - explicit local ollama command vector; shell disabled
         except (OSError, subprocess.CalledProcessError) as error:
             raise BridgeError("Ollama invocation failed") from error
         return completed.stdout

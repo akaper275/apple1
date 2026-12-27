@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pytest
@@ -9,7 +8,6 @@ from tools.archive_manifest import ArchiveInput, build_archive_manifest
 from tools.firmware_static_audit import audit_vendor_source
 from tools.propeller_preflight import preflight_toolchain
 from tools.trace_packet import TracePacketError, validate_trace_packet
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

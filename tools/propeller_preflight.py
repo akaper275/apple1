@@ -6,8 +6,8 @@ import argparse
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 
 def preflight_toolchain(source_root: str | Path, tool_path: str | Path | None = None) -> dict[str, object]:

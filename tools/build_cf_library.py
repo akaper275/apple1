@@ -300,7 +300,7 @@ def build(output: Path, *, supplements: bool = False) -> dict:
     b.document("RAMDEMOS/READ.FIRST", ROOT / "software/ram-only/README.md")
 
     # Deterministic ZIP: exact original bytes, paths, images and host sources.
-    archive_paths = []
+    archive_paths: list[Path] = []
     for folder in ("docs", "software", "art", "tools", "tests", "neural1", "schemas", "configs", "data", "cf-card", "firmware", "wiki", "preservation/software"):
         archive_paths.extend(p for p in (ROOT / folder).rglob("*")
                              if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
