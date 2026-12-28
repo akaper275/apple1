@@ -30,9 +30,9 @@ authenticity of a physical object, or correctness of every sentence in a source.
 
 | Preserved source | Pages checked | What the check establishes |
 |---|---|---|
-| [Apple-1 Operation Manual](../../preservation/manuals/2026-08-28/files/Apple1%20Manual.pdf) | PDF p. 2 visually; p. 3 OCR corroboration | Original specification: 40 characters per line, 24 lines, automatic scrolling |
-| [Replica 1 Plus manual](../../preservation/manuals/2026-08-28/files/Replica_One_Plus_Manual_-_June_2014.pdf) | Printed/PDF pp. 24, 30–32 visually | 9600 8N1/no flow-control reference; Monitor input buffer; R dispatch; documented register and vector locations |
-| [Owad](../../preservation/manuals/2026-08-28/files/AppleIReplicaCreationTomOwad.pdf) | Printed/PDF pp. 216 and 218 visually | The scan contains the reset-vector, stack-description and inclusive-range discrepancies discussed below |
+| [Apple-1 Operation Manual](../../preservation/manuals/2026-08-28/manuals-manifest.json) (offline archive) | PDF p. 2 visually; p. 3 OCR corroboration | Original specification: 40 characters per line, 24 lines, automatic scrolling |
+| [Replica 1 Plus manual](../../preservation/manuals/2026-08-28/manuals-manifest.json) (offline archive) | Printed/PDF pp. 24, 30–32 visually | 9600 8N1/no flow-control reference; Monitor input buffer; R dispatch; documented register and vector locations |
+| [Owad](../../preservation/manuals/2026-08-28/manuals-manifest.json) (offline archive) | Printed/PDF pp. 216 and 218 visually | The scan contains the reset-vector, stack-description and inclusive-range discrepancies discussed below |
 
 The original Operation Manual is image-only in this scan. OCR helped locate
 text; visual inspection of its Specifications page supplied the display check.

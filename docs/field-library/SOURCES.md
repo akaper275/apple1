@@ -91,7 +91,7 @@ This corrects the teaching claim without identifying this board's installed ROM.
 (Specifications) and page 3, specifies 40 characters per line and 24 lines with
 automatic scrolling. Its file identity is SHA-256
 `8f5e595ea6c0c91fdd4206a4b2c2333be8990178db2600392af185ec63f9a1c2`.
-[Preserved scan](../../preservation/manuals/2026-08-28/files/Apple1%20Manual.pdf).
+[Provenance manifest](../../preservation/manuals/2026-08-28/manuals-manifest.json) (PDF moved to private offline archive).
 This establishes the original specification; it does not measure the Plus,
 identify its installed display firmware, or make every printable ASCII code a
 supported glyph. V-7 is resolved for the original design only.
