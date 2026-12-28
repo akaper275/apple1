@@ -1,13 +1,11 @@
-# Apple1 manuals archive
+# Apple1 manuals archive (metadata only)
 
-This directory preserves the five PDF files supplied in the collection's
-`Manuals and Documentation` folder. They were copied byte-for-byte into
-`files/` on 2026-08-29 UTC after the repository owner authorized public GitHub
-preservation.
+The five third-party PDF files originally supplied in the collection's
+`Manuals and Documentation` folder were removed from this public repository on
+2026-12-28 and moved to private offline archival storage pending rights review.
 
-`manuals-manifest.json` records each original filename, byte count, and
-SHA-256 value. The copied files matched their source hashes at capture time.
+`manuals-manifest.json` retains each original filename, byte count, and
+SHA-256 value as an integrity and provenance record only.
 
 This record does not establish authorship, publication rights, authenticity, or
-that any document describes the current Replica 1 Plus hardware. It is an
-integrity and provenance record for the supplied working copies only.
+that any document describes the current Replica 1 Plus hardware.

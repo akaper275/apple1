@@ -101,6 +101,17 @@ def verify_local_source(path: str | Path, expected_sha256: str) -> bool:
     return sha256_bytes(Path(path).read_bytes()).lower() == expected_sha256.lower()
 
 
+def _verify_archived_manifest(artifact: Path, expected_sha256: str) -> bool:
+    manifest_path = artifact.parent.parent / "manuals-manifest.json"
+    if not manifest_path.is_file():
+        return False
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for entry in manifest.get("artifacts", ()):
+        if entry.get("filename") == artifact.name:
+            return str(entry.get("sha256", "")).lower() == expected_sha256.lower()
+    return False
+
+
 def load_console_corpus(path: str | Path | None = None) -> HistoricalCorpus:
     """Load reviewed runtime records; research staging is never a fallback."""
     destination = Path(path) if path is not None else Path(__file__).resolve().parents[1] / "data/neural1/history/console-corpus.json"
@@ -112,7 +123,10 @@ def load_console_corpus(path: str | Path | None = None) -> HistoricalCorpus:
     for record in payload["sources"]:
         source = HistoricalSource(**record)
         artifact = (source_root / source.url_or_archive_path).resolve()
-        if not artifact.is_relative_to(source_root) or not artifact.is_file() or not verify_local_source(artifact, source.sha256):
+        if not artifact.is_relative_to(source_root):
+            raise Neural1Error("console historical source artifact identity mismatch or missing")
+        valid = verify_local_source(artifact, source.sha256) if artifact.is_file() else _verify_archived_manifest(artifact, source.sha256)
+        if not valid:
             raise Neural1Error("console historical source artifact identity mismatch or missing")
         corpus.add_source(source)
     for record in payload["components"]:
