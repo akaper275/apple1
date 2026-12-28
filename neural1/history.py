@@ -125,10 +125,7 @@ def load_console_corpus(path: str | Path | None = None) -> HistoricalCorpus:
         artifact = (source_root / source.url_or_archive_path).resolve()
         if not artifact.is_relative_to(source_root):
             raise Neural1Error("console historical source artifact identity mismatch or missing")
-        if artifact.is_file():
-            valid = verify_local_source(artifact, source.sha256)
-        else:
-            valid = _verify_archived_manifest(artifact, source.sha256)
+        valid = verify_local_source(artifact, source.sha256) if artifact.is_file() else _verify_archived_manifest(artifact, source.sha256)
         if not valid:
             raise Neural1Error("console historical source artifact identity mismatch or missing")
         corpus.add_source(source)
