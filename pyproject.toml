@@ -46,9 +46,3 @@ no_implicit_optional = true
 [[tool.mypy.overrides]]
 module = ["py65.*", "PIL.*", "serial.*", "jsonschema.*"]
 ignore_missing_imports = true
-
-# tools/card_book.py is SHA-256 pinned in cf-card/education/manifest.json and
-# docs/textbook/validation/card-build.json (Oct 28 card build).
-[[tool.mypy.overrides]]
-module = ["tools.card_book"]
-disable_error_code = ["var-annotated"]

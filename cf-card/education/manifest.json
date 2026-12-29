@@ -811,7 +811,7 @@
     "docs/field-library/X05-invent-the-next-lesson/assets/author-card.txt": "2e99241a0f7dd6813e38cc496af5282613903d00ea4f6d16eb9c8669d338f636",
     "docs/textbook/catalog.json": "34eac11fcc59b21276b0fb8164276f33bef267f975b8f4fbcba54a1692606811",
     "software/card-reader/reader.asm": "34d11632320d496aabccd885fcc31b01b2c282f0d0275d9293306aa0b918503e",
-    "tools/card_book.py": "c47e7edd08f4afac659e1b24ed305c9ade64bbc01a10f932e3da5883bcb3df36"
+    "tools/card_book.py": "50a87bae2bd8b46c6ab2be5b3b0e7f949493eb70c40a32602a628176a4ed3a3a"
   },
   "reader_sha256": "3577e0152a2a3150ee0cf179a1ba4296424f8e92d6184d8be5e087f1c35a2b0c"
 }

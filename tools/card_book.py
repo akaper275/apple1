@@ -130,7 +130,7 @@ def decode_book(data: bytes) -> tuple[list[str], int | None]:
     answer = int.from_bytes(data[7:9], "little")
     if not 1 <= count <= 127 or answer != 0xFFFF and answer >= count or 9 + 2 * count >= len(data):
         raise ValueError("invalid card-book header")
-    pages = []
+    pages: list[str] = []
     expected = 9 + count * 2
     for i in range(count):
         offset = int.from_bytes(data[9 + 2 * i:11 + 2 * i], "little")
@@ -139,7 +139,7 @@ def decode_book(data: bytes) -> tuple[list[str], int | None]:
         end = data.find(b"\0", offset)
         if end == -1:
             raise ValueError("unterminated page")
-        lines = []
+        lines: list[str] = []
         line = ""
         for char in data[offset:end].decode("ascii"):
             if char == "\r":
@@ -161,7 +161,7 @@ def decode_book(data: bytes) -> tuple[list[str], int | None]:
 
 
 def paginate(identifier: str, title: str, parts: list[tuple[str, str]]) -> tuple[list[str], int | None]:
-    pages = []
+    pages: list[str] = []
     answer = None
     for section, text in parts:
         body = reading_lines(text, preserve_layout=section.startswith("WORKSHEET "))
@@ -172,7 +172,7 @@ def paginate(identifier: str, title: str, parts: list[tuple[str, str]]) -> tuple
             pages.append("\n".join([header, ascii_reading(section)[:38], "", *body[start:start + 18],
                                     "N NEXT P BACK A ANSWER M BOOK Q EXIT"]))
     # Replace the section line with its page number; retain section context.
-    result = []
+    result: list[str] = []
     for i, page in enumerate(pages, 1):
         rows = page.splitlines()
         rows[1] = f"{i:03}/{len(pages):03} {rows[1]}"[:38]
@@ -206,9 +206,9 @@ def compile_books() -> tuple[dict[str, bytes], dict[str, list[str]], dict]:
         "Do not format or overwrite the preserved original. Build a new host image.\n\nBOOK INDEX\n"
     )
     introduction += "\n".join(f"{i:02} {name}" for i, name in enumerate(order))
-    payloads = {}
-    display = {}
-    metadata = []
+    payloads: dict[str, bytes] = {}
+    display: dict[str, list[str]] = {}
+    metadata: list[dict[str, object]] = []
     source_paths = {BOOK / "catalog.json", ROOT / "software/card-reader/reader.asm", Path(__file__)}
 
     def add(name: str, title: str, parts: list[tuple[str, str]]) -> None:
@@ -222,7 +222,7 @@ def compile_books() -> tuple[dict[str, bytes], dict[str, list[str]], dict]:
     add("READFIRST", "START HERE", [("READ FIRST", introduction)])
     for r in lessons:
         packet = ROOT / r["lesson"]
-        parts = []
+        parts: list[tuple[str, str]] = []
         for filename, label in [("README.md", "LEARN"), ("ACTIVITY.md", "TRY"), ("ANSWERS.md", "ANSWERS")]:
             path = packet / filename
             text = path.read_text()

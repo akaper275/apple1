@@ -7,7 +7,7 @@ serial-open fault.
 
 [Loading procedure](LOADING.md) · [Build record](build-record.json) ·
 [Checksums](SHA256SUMS) · [Download bundle](../releases/README.md) ·
-[Repair issue #17](https://github.com/SquirmyWormy275/apple1/issues/17)
+[Repair issue #17](https://github.com/akaper275/apple1/issues/17)
 
 ## Ready files
 
@@ -83,7 +83,7 @@ can differ across host/compiler versions; firmware image equality is the check.
 - A fresh vendor RAR download is retained with a hash. It is a source-provenance
   reference, not the build input or a proof of the installed EEPROM contents.
 
-See [notices](NOTICE.md) for third-party attribution. [The main repair plan](https://github.com/SquirmyWormy275/apple1/blob/main/docs/hardware/replica-repair-plan.md)
+See [notices](NOTICE.md) for third-party attribution. [The main repair plan](https://github.com/akaper275/apple1/blob/main/docs/hardware/replica-repair-plan.md)
 retains the time/cost limits, optional diagnostics, substitution and vendor exits.
 The physical session still needs current board/interface matching, power readings,
 a verified programming reset route, a compatible spare EEPROM and operator

@@ -1,6 +1,7 @@
 # Ready-built recovery bundle
 
-[Download APPLE1-RECOVERY-110REV03-2026-10-28.zip](APPLE1-RECOVERY-110REV03-2026-10-28.zip)
+[Download APPLE1-RECOVERY-110REV03-2026-10-28.zip](https://github.com/akaper275/apple1/releases/download/recovery-110rev03-2026-10-28/APPLE1-RECOVERY-110REV03-2026-10-28.zip)
+· [Release](https://github.com/akaper275/apple1/releases/tag/recovery-110rev03-2026-10-28)
 · [ZIP SHA-256](SHA256SUMS) · [Package guide](../110REV03-2026-10-28/README.md)
 
 Extract into a new directory and start with `firmware/recovery/110REV03-2026-10-28/README.md`.

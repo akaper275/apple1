@@ -2,8 +2,8 @@
 
 **Staged instructions; no board was loaded or qualified.** The software is built.
 Physical setup/power/reset checks remain for the next bounded repair session.
-Use the [repair plan](https://github.com/SquirmyWormy275/apple1/blob/main/docs/hardware/replica-repair-plan.md)
-for decision branches and the [recovered photographs](https://github.com/SquirmyWormy275/apple1/tree/main/docs/hardware/repair-context-2026-10-28/photos)
+Use the [repair plan](https://github.com/akaper275/apple1/blob/main/docs/hardware/replica-repair-plan.md)
+for decision branches and the [recovered photographs](https://github.com/akaper275/apple1/tree/main/docs/hardware/repair-context-2026-10-28/photos)
 for identification. Inventory the existing meter/puller/spare before buying more.
 
 ## 1. Record the setup before running a loader
@@ -140,7 +140,7 @@ actual bytes in both directions, a small Monitor RAM transaction and read-only
 CFFA1 operation. Expected startup garbage is separate from unexpected corruption.
 A failure ends acceptance; preserve it rather than repeating until a pass.
 
-Then use the [CF hardware handoff](https://github.com/SquirmyWormy275/apple1/blob/main/cf-card/HARDWARE-HANDOFF.md)
+Then use the [CF hardware handoff](https://github.com/akaper275/apple1/blob/main/cf-card/HARDWARE-HANDOFF.md)
 for reader/saved-BASIC acceptance under issue #15. Do not rewrite the installed
 CF edition to troubleshoot this recovery.
 

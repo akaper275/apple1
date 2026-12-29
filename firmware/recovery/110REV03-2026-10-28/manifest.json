@@ -6,16 +6,16 @@
   "loader_commit": "a1b4cd87cedfb1141d9be888335bca130b486425",
   "files": {
     "firmware/recovery/110REV03-2026-10-28/LOADING.md": {
-      "bytes": 8421,
-      "sha256": "cf8ac4b766c38617985f9a11aec78eca503ba19cfe4377ac8ecb17bf537df37f"
+      "bytes": 8403,
+      "sha256": "1d5286a1db48d4d6d3f1033fa0ccc83d2500b3a22e85bebe8f4cda528d96862b"
     },
     "firmware/recovery/110REV03-2026-10-28/NOTICE.md": {
       "bytes": 1318,
       "sha256": "16cfa75e5056ee2236aec8df31413789f3ea7881f682e0f16bce8d10bfa63448"
     },
     "firmware/recovery/110REV03-2026-10-28/README.md": {
-      "bytes": 5192,
-      "sha256": "6d0cc639a121aa98b717fc098de8a30d90e839eb98df5cad780187c589319b81"
+      "bytes": 5180,
+      "sha256": "50829621d523f9040124a91f6c9ede0871a4ae94753ff0c9e5197bd64a031780"
     },
     "firmware/recovery/110REV03-2026-10-28/bench-session-template.json": {
       "bytes": 1277,
